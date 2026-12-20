@@ -210,7 +210,7 @@
               <div class="font-extrabold text-slate-900 mt-1">Famosos</div>
               <div class="text-xs text-slate-500 font-semibold">Preguntas rápidas</div>
             </button>
-            <button type="button" data-topic="mixto" class="topic-card col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 hover:border-emerald-600 text-left btn-pop">
+            <button type="button" data-topic="mixto" class="topic-card col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 hover:border-emerald-600 text-left btn-pop ring-4 ring-blue-400">
               <div class="text-2xl">🎲</div>
               <div class="font-extrabold text-emerald-900 mt-1">Mixto</div>
               <div class="text-xs text-emerald-700 font-semibold">Todos los temas</div>
@@ -392,7 +392,7 @@
           <div class="space-y-2.5">
             <h3 class="font-extrabold text-slate-900 text-lg">1. Elige un tema</h3>
             <div id="imp-topic-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-              <button type="button" data-imp-topic="mixto" class="imp-topic-card p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:border-emerald-600 text-left btn-pop">
+              <button type="button" data-imp-topic="mixto" class="imp-topic-card p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:border-emerald-600 text-left btn-pop ring-2 ring-indigo-500">
                 <div class="text-xl">🎲</div>
                 <div class="font-extrabold text-slate-900 text-sm mt-0.5">Mixto</div>
               </button>
@@ -430,7 +430,7 @@
           <div class="border-t border-slate-200 pt-5 space-y-2.5">
             <h3 class="font-extrabold text-slate-900 text-lg">2. Elige la dificultad (palabra y pista)</h3>
             <div id="imp-difficulty-grid" class="grid grid-cols-3 gap-2.5">
-              <button type="button" data-imp-diff="facil" class="imp-diff-card p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:border-emerald-600 text-left btn-pop">
+              <button type="button" data-imp-diff="facil" class="imp-diff-card p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:border-emerald-600 text-left btn-pop ring-2 ring-emerald-500">
                 <div class="text-lg">🟢</div>
                 <div class="font-extrabold text-slate-900 text-sm mt-0.5">Fácil</div>
                 <div class="text-[11px] font-semibold text-emerald-700">Pista suave</div>
@@ -505,7 +505,7 @@
           </div>
 
           <div class="grid sm:grid-cols-3 gap-2.5">
-            <button type="button" data-tod-mode="normal" class="tod-mode-btn p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-emerald-900 btn-pop">🟢 Normal</button>
+            <button type="button" data-tod-mode="normal" class="tod-mode-btn p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-black text-emerald-900 btn-pop ring-2 ring-emerald-400">🟢 Normal</button>
             <button type="button" data-tod-mode="picante" class="tod-mode-btn p-3.5 rounded-2xl border-2 border-rose-200 bg-white font-black text-rose-800 btn-pop">🌶️ Picante</button>
             <button type="button" data-tod-mode="fiesta" class="tod-mode-btn p-3.5 rounded-2xl border-2 border-amber-200 bg-white font-black text-amber-900 btn-pop">🎉 Fiesta</button>
           </div>
@@ -550,7 +550,7 @@
             <div class="space-y-2.5">
               <h3 class="font-extrabold text-slate-900 text-lg">1. Presupuesto inicial por jugador</h3>
               <div id="auc-budget-grid" class="grid grid-cols-3 gap-2.5">
-                <button type="button" data-budget="20" class="auc-budget-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-center btn-pop">
+                <button type="button" data-budget="20" class="auc-budget-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-center btn-pop ring-4 ring-emerald-400">
                   <div class="text-2xl font-black text-emerald-800">$20</div>
                   <div class="text-xs font-bold text-slate-600">Rápida</div>
                 </button>
@@ -579,26 +579,31 @@
 
           <div class="space-y-2.5">
             <h3 class="font-extrabold text-slate-900 text-lg">3. Elige el tema de la subasta</h3>
-            <div id="auc-topic-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <button type="button" data-auc-topic="interior" class="auc-topic-btn p-4 rounded-2xl border-2 border-blue-500 bg-blue-50 text-left btn-pop">
+            <div id="auc-topic-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              <button type="button" data-auc-topic="interior" class="auc-topic-btn p-4 rounded-2xl border-2 border-blue-500 bg-blue-50 text-left btn-pop ring-4 ring-blue-400">
                 <div class="text-2xl">🛋️</div>
                 <div class="font-black text-slate-900 mt-1">Interior</div>
-                <div class="text-xs font-semibold text-slate-600">Hogar y decoración</div>
+                <div class="text-xs font-semibold text-slate-600">50 lotes únicos</div>
               </button>
               <button type="button" data-auc-topic="exterior" class="auc-topic-btn p-4 rounded-2xl border-2 border-emerald-200 bg-white text-left btn-pop">
                 <div class="text-2xl">🏕️</div>
                 <div class="font-black text-slate-900 mt-1">Exterior</div>
-                <div class="text-xs font-semibold text-slate-600">Patio y aventura</div>
+                <div class="text-xs font-semibold text-slate-600">50 lotes únicos</div>
               </button>
               <button type="button" data-auc-topic="parque" class="auc-topic-btn p-4 rounded-2xl border-2 border-amber-200 bg-white text-left btn-pop">
                 <div class="text-2xl">🧺</div>
                 <div class="font-black text-slate-900 mt-1">Parque</div>
-                <div class="text-xs font-semibold text-slate-600">Picnic y juegos</div>
+                <div class="text-xs font-semibold text-slate-600">50 lotes únicos</div>
               </button>
               <button type="button" data-auc-topic="restaurant" class="auc-topic-btn p-4 rounded-2xl border-2 border-rose-200 bg-white text-left btn-pop">
                 <div class="text-2xl">🍽️</div>
                 <div class="font-black text-slate-900 mt-1">Restaurant</div>
-                <div class="text-xs font-semibold text-slate-600">Mesa, barra y cocina</div>
+                <div class="text-xs font-semibold text-slate-600">50 lotes únicos</div>
+              </button>
+              <button type="button" data-auc-topic="mixto" class="auc-topic-btn col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-indigo-300 bg-indigo-50/70 text-left btn-pop">
+                <div class="text-2xl">🎲</div>
+                <div class="font-black text-indigo-950 mt-1">Mixto</div>
+                <div class="text-xs font-semibold text-indigo-700">200 al azar</div>
               </button>
             </div>
           </div>
@@ -707,6 +712,7 @@
       if (params.get('embed') === '1') document.documentElement.classList.add('is-embedded');
       if (params.get('hideHeader') === '1') document.documentElement.classList.add('embed-hide-header');
 
+      // Sonido simple con WebAudio API
       let soundEnabled = true;
       let audioCtx = null;
       function playTone(freq = 520, duration = 0.12, type = 'sine') {
@@ -726,6 +732,7 @@
         } catch (_) {}
       }
 
+      // Notificación Toast
       const toastEl = document.getElementById('toast');
       let toastTimer = null;
       function showToast(msg) {
@@ -739,6 +746,79 @@
         }, 2300);
       }
 
+      // ---------------- UTILIDADES ALEATORIAS SIN REPETICIÓN ----------------
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      class DeckManager {
+        constructor(items = [], notifyFn = null) {
+          this.source = items.slice();
+          this.notifyFn = notifyFn;
+          this.deck = [];
+          this.refill(false);
+        }
+
+        setItems(items) {
+          this.source = items.slice();
+          this.refill(false);
+        }
+
+        refill(notify = true) {
+          this.deck = shuffleArray(this.source);
+          if (notify && this.notifyFn) {
+            this.notifyFn('¡Se completaron todas las opciones! Barajando de nuevo');
+          }
+        }
+
+        draw() {
+          if (!this.source.length) return null;
+          if (this.deck.length === 0) {
+            this.refill(true);
+          }
+          return this.deck.pop();
+        }
+
+        reset() {
+          this.refill(false);
+        }
+      }
+
+      // Helpers de jugadores (requeridos antes de inicializar los juegos)
+      function makePlayers(count) {
+        return Array.from({ length: count }, (_, i) => ({
+          name: `Jugador ${i + 1}`,
+          score: 0,
+          money: 0,
+          items: []
+        }));
+      }
+
+      function renderPlayerInputs(containerId, players, onChange) {
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        box.innerHTML = '';
+        players.forEach((p, idx) => {
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = 18;
+          input.value = p.name;
+          input.className = 'w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 bg-white font-bold text-slate-900 focus:outline-none focus:border-blue-600';
+          input.addEventListener('input', () => {
+            p.name = input.value.trim() || `Jugador ${idx + 1}`;
+            if (onChange) onChange();
+          });
+          box.appendChild(input);
+        });
+      }
+
       const SCREENS = [
         'menu', 'quiz-menu', 'quiz', 'victory',
         'hangman-menu', 'hangman-play',
@@ -748,7 +828,7 @@
       ];
 
       function goScreen(name) {
-        clearInterval(quizState.timerId);
+        if (typeof quizState !== 'undefined') clearInterval(quizState.timerId);
         SCREENS.forEach((s) => {
           const el = document.getElementById('screen-' + s);
           if (el) el.classList.toggle('hidden', s !== name);
@@ -770,53 +850,74 @@
         if (soundEnabled) playTone(660, 0.1);
       });
 
-      function makePlayers(count) {
-        return Array.from({ length: count }, (_, i) => ({
-          name: `Jugador ${i + 1}`,
-          score: 0,
-          money: 0,
-          items: []
-        }));
-      }
-
-      function renderPlayerInputs(containerId, players, onChange) {
-        const box = document.getElementById(containerId);
-        box.innerHTML = '';
-        players.forEach((p, idx) => {
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.maxLength = 18;
-          input.value = p.name;
-          input.className = 'w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 bg-white font-bold text-slate-900 focus:outline-none focus:border-blue-600';
-          input.addEventListener('input', () => {
-            p.name = input.value.trim() || `Jugador ${idx + 1}`;
-            if (onChange) onChange();
-          });
-          box.appendChild(input);
-        });
-      }
-
-      // ---------------- QUIZ ----------------
+      // ---------------- QUIZ (50 PREGUNTAS ÚNICAS) ----------------
       const QUIZ_BANK = {
         futbol: [
           { q: '¿Qué selección ganó el Mundial de Catar 2022?', opts: ['Argentina', 'Francia', 'Brasil', 'Croacia'], a: 0 },
           { q: '¿Cuántos jugadores hay en cancha por equipo en fútbol?', opts: ['9', '10', '11', '12'], a: 2 },
-          { q: '¿En qué país nació Lionel Messi?', opts: ['España', 'Argentina', 'Uruguay', 'Brasil'], a: 1 }
+          { q: '¿En qué país nació Lionel Messi?', opts: ['España', 'Argentina', 'Uruguay', 'Brasil'], a: 1 },
+          { q: '¿Qué país ha ganado más Copas del Mundo masculinas?', opts: ['Alemania', 'Italia', 'Brasil', 'Argentina'], a: 2 },
+          { q: '¿Cómo se llama el máximo torneo de clubes en Europa?', opts: ['Copa Libertadores', 'Champions League', 'Europa League', 'Mundial de Clubes'], a: 1 },
+          { q: '¿Cuántos minutos dura un partido oficial sin tiempo extra?', opts: ['80 minutos', '90 minutos', '100 minutos', '75 minutos'], a: 1 },
+          { q: '¿Qué futbolista es conocido como "CR7"?', opts: ['Neymar', 'Cristiano Ronaldo', 'Mbappé', 'Benzema'], a: 1 },
+          { q: '¿Qué país organizó el primer Mundial de fútbol en 1930?', opts: ['Brasil', 'Italia', 'Uruguay', 'Francia'], a: 2 },
+          { q: '¿Qué selección ganó el Mundial de Rusia 2018?', opts: ['Croacia', 'Francia', 'Bélgica', 'Alemania'], a: 1 },
+          { q: '¿En qué club español hizo historia Diego Maradona y Lionel Messi?', opts: ['Real Madrid', 'FC Barcelona', 'Atlético', 'Valencia'], a: 1 },
+          { q: '¿Qué tarjeta indica la expulsión directa de un jugador?', opts: ['Amarilla', 'Azul', 'Verde', 'Roja'], a: 3 },
+          { q: '¿Qué estadio es la casa del Real Madrid?', opts: ['Camp Nou', 'Santiago Bernabéu', 'San Siro', 'Old Trafford'], a: 1 },
+          { q: '¿Qué país ganó la Eurocopa 2024?', opts: ['Inglaterra', 'España', 'Francia', 'Alemania'], a: 1 }
         ],
         historia: [
           { q: '¿En qué año llegó Cristóbal Colón a América?', opts: ['1492', '1521', '1776', '1810'], a: 0 },
           { q: '¿Qué civilización construyó Machu Picchu?', opts: ['Maya', 'Azteca', 'Inca', 'Olmeca'], a: 2 },
-          { q: '¿Quién pintó La última cena?', opts: ['Miguel Ángel', 'Leonardo da Vinci', 'Donatello', 'Rafael'], a: 1 }
+          { q: '¿Quién pintó La última cena?', opts: ['Miguel Ángel', 'Leonardo da Vinci', 'Donatello', 'Rafael'], a: 1 },
+          { q: '¿En qué año terminó la Segunda Guerra Mundial?', opts: ['1943', '1945', '1948', '1939'], a: 1 },
+          { q: '¿Qué imperio construyó el Coliseo?', opts: ['Griego', 'Romano', 'Egipcio', 'Persa'], a: 1 },
+          { q: '¿En qué año cayó el Muro de Berlín?', opts: ['1985', '1989', '1991', '1994'], a: 1 },
+          { q: '¿Quién fue el primer presidente de Estados Unidos?', opts: ['Abraham Lincoln', 'Thomas Jefferson', 'George Washington', 'John Adams'], a: 2 },
+          { q: '¿En qué país se originaron los Juegos Olímpicos antiguos?', opts: ['Italia', 'Grecia', 'Egipto', 'Turquía'], a: 1 },
+          { q: '¿Qué invento de Gutenberg revolucionó la difusión de libros?', opts: ['Teléfono', 'Brújula', 'Imprenta de tipos móviles', 'Pólvora'], a: 2 },
+          { q: '¿Qué civilización antigua levantó las pirámides de Guiza?', opts: ['Mesopotamia', 'Egipto', 'Fenicia', 'Roma'], a: 1 },
+          { q: '¿En qué año se firmó la independencia de México (consumación)?', opts: ['1810', '1821', '1857', '1910'], a: 1 },
+          { q: '¿Qué nave llevó a los primeros humanos a la Luna en 1969?', opts: ['Apolo 11', 'Challenger', 'Voyager 1', 'Sputnik 2'], a: 0 },
+          { q: '¿Quién lideró la Revolución Francesa de 1789? (líder jacobino célebre)', opts: ['Napoleón', 'Maximilien Robespierre', 'Luis XVI', 'Voltaire'], a: 1 }
         ],
         geografia: [
           { q: '¿Cuál es el océano más grande del planeta?', opts: ['Atlántico', 'Índico', 'Pacífico', 'Ártico'], a: 2 },
           { q: '¿Cuál es la capital de Canadá?', opts: ['Toronto', 'Vancouver', 'Ottawa', 'Montreal'], a: 2 },
-          { q: '¿En qué continente está Egipto?', opts: ['Asia', 'Europa', 'África', 'Oceanía'], a: 2 }
+          { q: '¿En qué continente está Egipto?', opts: ['Asia', 'Europa', 'África', 'Oceanía'], a: 2 },
+          { q: '¿Cuál es el río más largo de América del Sur?', opts: ['Paraná', 'Orinoco', 'Amazonas', 'Magdalena'], a: 2 },
+          { q: '¿Cuál es la capital de Japón?', opts: ['Kioto', 'Osaka', 'Tokio', 'Nagoya'], a: 2 },
+          { q: '¿Qué cordillera recorre el oeste de Sudamérica?', opts: ['Alpes', 'Himalaya', 'Andes', 'Rocosas'], a: 2 },
+          { q: '¿En qué país se encuentra el monte Everest (frontera principal)?', opts: ['India', 'Nepal y China', 'Japón', 'Mongolia'], a: 1 },
+          { q: '¿Cuál es el desierto cálido más grande del mundo?', opts: ['Gobi', 'Atacama', 'Sahara', 'Sonora'], a: 2 },
+          { q: '¿Cuál es la capital de Australia?', opts: ['Sídney', 'Melbourne', 'Canberra', 'Perth'], a: 2 },
+          { q: '¿Qué país tiene forma de bota en el mapa de Europa?', opts: ['España', 'Grecia', 'Italia', 'Portugal'], a: 2 },
+          { q: '¿Cuál es el país más grande del mundo por superficie?', opts: ['Canadá', 'China', 'Estados Unidos', 'Rusia'], a: 3 },
+          { q: '¿En qué continente se encuentra el desierto de Atacama?', opts: ['África', 'América del Sur', 'Asia', 'Oceanía'], a: 1 }
         ],
         famosos: [
           { q: '¿Quién dirigió Pulp Fiction?', opts: ['Steven Spielberg', 'Quentin Tarantino', 'Christopher Nolan', 'Martin Scorsese'], a: 1 },
-          { q: '¿Qué banda interpretó Bohemian Rhapsody?', opts: ['Queen', 'The Beatles', 'Coldplay', 'Nirvana'], a: 0 }
+          { q: '¿Qué banda interpretó Bohemian Rhapsody?', opts: ['Queen', 'The Beatles', 'Coldplay', 'Nirvana'], a: 0 },
+          { q: '¿Qué cantante es conocido como "El Rey del Pop"?', opts: ['Elvis Presley', 'Michael Jackson', 'Prince', 'Bruno Mars'], a: 1 },
+          { q: '¿Quién escribió la saga de Harry Potter?', opts: ['Suzanne Collins', 'J. K. Rowling', 'George R. R. Martin', 'Tolkien'], a: 1 },
+          { q: '¿Qué actriz protagonizó la película Barbie (2023)?', opts: ['Emma Stone', 'Margot Robbie', 'Scarlett Johansson', 'Zendaya'], a: 1 },
+          { q: '¿Quién creó el personaje de Mickey Mouse?', opts: ['Stan Lee', 'Walt Disney', 'Matt Groening', 'Hayao Miyazaki'], a: 1 },
+          { q: '¿Qué pintor se cortó parte de una oreja?', opts: ['Pablo Picasso', 'Vincent van Gogh', 'Salvador Dalí', 'Claude Monet'], a: 1 },
+          { q: '¿Qué banda británica integraban John, Paul, George y Ringo?', opts: ['The Rolling Stones', 'The Beatles', 'Pink Floyd', 'Oasis'], a: 1 },
+          { q: '¿Quién interpretó a Iron Man en el Universo Marvel?', opts: ['Chris Evans', 'Robert Downey Jr.', 'Mark Ruffalo', 'Chris Hemsworth'], a: 1 },
+          { q: '¿Qué cantante colombiana interpreta "Hips Don\'t Lie"?', opts: ['Karol G', 'Shakira', 'Rosalía', 'Becky G'], a: 1 },
+          { q: '¿Quién fundó la empresa Tesla (co-líder/CEO famoso)?', opts: ['Bill Gates', 'Elon Musk', 'Jeff Bezos', 'Mark Zuckerberg'], a: 1 },
+          { q: '¿Quién pintó "La noche estrellada"?', opts: ['Frida Kahlo', 'Vincent van Gogh', 'Diego Rivera', 'Goya'], a: 1 }
         ]
+      };
+
+      const quizDecks = {
+        futbol: new DeckManager(QUIZ_BANK.futbol, showToast),
+        historia: new DeckManager(QUIZ_BANK.historia, showToast),
+        geografia: new DeckManager(QUIZ_BANK.geografia, showToast),
+        famosos: new DeckManager(QUIZ_BANK.famosos, showToast),
+        mixto: new DeckManager(Object.values(QUIZ_BANK).flat(), showToast)
       };
 
       const quizState = {
@@ -858,10 +959,8 @@
       });
 
       function pickQuizQuestion() {
-        const pool = quizState.topic === 'mixto'
-          ? Object.values(QUIZ_BANK).flat()
-          : (QUIZ_BANK[quizState.topic] || Object.values(QUIZ_BANK).flat());
-        return pool[Math.floor(Math.random() * pool.length)];
+        const deck = quizDecks[quizState.topic] || quizDecks.mixto;
+        return deck.draw();
       }
 
       function renderQuizScoreboard() {
@@ -943,6 +1042,7 @@
       document.getElementById('btn-start-quiz').addEventListener('click', () => {
         quizState.players.forEach((p) => (p.score = 0));
         quizState.turn = 0;
+        (quizDecks[quizState.topic] || quizDecks.mixto).reset();
         goScreen('quiz');
         loadQuizQuestion();
       });
@@ -953,6 +1053,7 @@
       document.getElementById('btn-play-again-quiz').addEventListener('click', () => {
         quizState.players.forEach((p) => (p.score = 0));
         quizState.turn = 0;
+        (quizDecks[quizState.topic] || quizDecks.mixto).reset();
         goScreen('quiz');
         loadQuizQuestion();
       });
@@ -1043,16 +1144,85 @@
       });
       document.getElementById('btn-hm-new-round').addEventListener('click', () => goScreen('hangman-menu'));
 
-      // ---------------- IMPOSTOR ----------------
+      // ---------------- IMPOSTOR (50 ENTRADAS ÚNICAS) ----------------
       const IMP_BANK = {
-        deportes: [{ w: '⚽ Fútbol', easy: 'Balón y portería', mid: '11 por lado', hard: 'Caño y fuera de lugar' }],
-        comida: [{ w: '🍕 Pizza', easy: 'Masa con queso', mid: 'Rebanadas triangulares', hard: 'Horno de piedra' }],
-        objetos: [{ w: '🔑 Llave', easy: 'Abre puertas', mid: 'Dientes metálicos', hard: 'Llavero' }],
-        nombres: [{ w: '🧑 Mateo', easy: 'Nombre común', mid: 'Cuatro vocales/letras', hard: 'Apóstol' }],
-        juegos: [{ w: '♟️ Ajedrez', easy: 'Tablero 8x8', mid: 'Jaque mate', hard: 'Apertura siciliana' }],
-        animales: [{ w: '🐶 Perro', easy: 'Ladra', mid: 'Mejor amigo', hard: 'Olfato' }],
-        lugares: [{ w: '🏖️ Playa', easy: 'Arena y mar', mid: 'Bloqueador solar', hard: 'Marea baja' }]
+        deportes: [
+          { w: '⚽ Fútbol', easy: 'Balón y portería', mid: '11 por lado', hard: 'Caño y fuera de lugar' },
+          { w: '🏀 Básquetbol', easy: 'Canasta y duela', mid: 'Triple desde lejos', hard: 'Pívot y tapón' },
+          { w: '⚾ Béisbol', easy: 'Bate y guante', mid: 'Nueve entradas', hard: 'Squeeze play' },
+          { w: '🎾 Tenis', easy: 'Raqueta y red', mid: 'Ventaja y deuce', hard: 'Tie-break' },
+          { w: '🥊 Boxeo', easy: 'Guantes en el ring', mid: 'Doce asaltos', hard: 'Uppercut' },
+          { w: '🏐 Voleibol', easy: 'Red alta y remate', mid: 'Seis en cancha', hard: 'Líbero' },
+          { w: '🏊 Natación', easy: 'Alberca y carriles', mid: 'Estilo mariposa', hard: 'Viraje' }
+        ],
+        comida: [
+          { w: '🍕 Pizza', easy: 'Masa con queso', mid: 'Rebanadas triangulares', hard: 'Horno de piedra' },
+          { w: '🌮 Tacos', easy: 'Tortilla y salsa', mid: 'Limón y cebolla', hard: 'Trompo al pastor' },
+          { w: '🍔 Hamburguesa', easy: 'Pan y carne', mid: 'Con papas fritas', hard: 'Término medio' },
+          { w: '🍣 Sushi', easy: 'Arroz y alga', mid: 'Salsa de soya', hard: 'Wasabi' },
+          { w: '🍝 Pasta', easy: 'Harina y salsa roja', mid: 'Se hierve al dente', hard: 'Parmigiano' },
+          { w: '🍦 Helado', easy: 'Frío y dulce', mid: 'Cono o vaso', hard: 'Bola napolitana' },
+          { w: '🥑 Guacamole', easy: 'Verde y cremoso', mid: 'Se come con totopos', hard: 'Molcajete' }
+        ],
+        objetos: [
+          { w: '🔑 Llave', easy: 'Abre puertas', mid: 'Dientes metálicos', hard: 'Llavero' },
+          { w: '⏰ Reloj', easy: 'Da la hora', mid: 'Manecillas o digital', hard: 'Alarma pospuesta' },
+          { w: '🎧 Audífonos', easy: 'Para oír música', mid: 'Aislamiento acústico', hard: 'Cancelación' },
+          { w: '☂️ Paraguas', easy: 'Cubre de la lluvia', mid: 'Varillas doblables', hard: 'Chubasco' },
+          { w: '🕶️ Lentes de sol', easy: 'Protegen tus ojos', mid: 'Filtro UV', hard: 'Polarizado' },
+          { w: '🎒 Mochila', easy: 'Va en la espalda', mid: 'Cierres y correas', hard: 'Útiles' },
+          { w: '🔦 Linterna', easy: 'Da luz portátil', mid: 'Pila o recarga', hard: 'Lúmenes' }
+        ],
+        nombres: [
+          { w: '🧑 Mateo', easy: 'Nombre común', mid: 'Cinco letras', hard: 'Apóstol' },
+          { w: '👩 Sofía', easy: 'Nombre popular', mid: 'Significa sabiduría', hard: 'Filosofía' },
+          { w: '🧑 Diego', easy: 'Nombre clásico', mid: 'Cinco letras', hard: 'Muralista mexicano' },
+          { w: '👩 Valentina', easy: 'Nombre largo', mid: 'Valiente', hard: '14 de febrero' },
+          { w: '🧑 Alejandro', easy: 'Nombre histórico', mid: 'Magno', hard: 'Defensor' },
+          { w: '👩 Camila', easy: 'Nombre moderno', mid: 'Tres sílabas', hard: 'Clásico romano' },
+          { w: '🧑 Santiago', easy: 'Nombre de ciudad', mid: 'Capital chilena', hard: 'Camino' }
+        ],
+        juegos: [
+          { w: '♟️ Ajedrez', easy: 'Tablero 8x8', mid: 'Jaque mate', hard: 'Apertura siciliana' },
+          { w: '🎲 Parchís', easy: 'Dados y fichas', mid: 'Casilla segura', hard: 'Comerse a un rival' },
+          { w: '🃏 Póker', easy: 'Cartas y apuestas', mid: 'Escalera de color', hard: 'Farol' },
+          { w: '🎮 Minecraft', easy: 'Bloques y pico', mid: 'Sobrevivir de noche', hard: 'Creeper' },
+          { w: '🧩 Rompecabezas', easy: 'Muchas piezas', mid: 'Bordes primero', hard: '1000 piezas' },
+          { w: '🎯 Dardos', easy: 'Diana circular', mid: 'Puntería fina', hard: 'Centro rojo' },
+          { w: '🎳 Boliche', easy: 'Pinos y bola', mid: 'Diez líneas', hard: 'Chuza' }
+        ],
+        animales: [
+          { w: '🐶 Perro', easy: 'Ladra', mid: 'Mejor amigo', hard: 'Olfato' },
+          { w: '🐱 Gato', easy: 'Maúlla', mid: 'Cae de pie', hard: 'Bigotes' },
+          { w: '🦁 León', easy: 'Melena grande', mid: 'Rey de la sabana', hard: 'Rugido' },
+          { w: '🐧 Pingüino', easy: 'No vuela', mid: 'Vive en el hielo', hard: 'Esmoquin natural' },
+          { w: '🐬 Delfín', easy: 'Inteligente en el mar', mid: 'Salta en olas', hard: 'Ecolocalización' },
+          { w: '🦅 Águila', easy: 'Vuela muy alto', mid: 'Garras fuertes', hard: 'Vista aguda' },
+          { w: '🐘 Elefante', easy: 'Trompa larga', mid: 'Orejas enormes', hard: 'Memoria' },
+          { w: '🦊 Zorro', easy: 'Cola esponjosa', mid: 'Astuto', hard: 'Madriguera' }
+        ],
+        lugares: [
+          { w: '🏖️ Playa', easy: 'Arena y mar', mid: 'Bloqueador solar', hard: 'Marea baja' },
+          { w: '🏥 Hospital', easy: 'Médicos y camillas', mid: 'Sala de urgencias', hard: 'Triage' },
+          { w: '📚 Biblioteca', easy: 'Silencio y libros', mid: 'Préstamo con credencial', hard: 'Catálogo' },
+          { w: '🎬 Cine', easy: 'Palomitas y pantalla', mid: 'Estreno en sala', hard: 'Créditos finales' },
+          { w: '✈️ Aeropuerto', easy: 'Aviones y maletas', mid: 'Puerta de embarque', hard: 'Torre de control' },
+          { w: '🏔️ Montaña', easy: 'Cima muy alta', mid: 'Clima frío arriba', hard: 'Senderismo' },
+          { w: '🏟️ Estadio', easy: 'Gradas llenas', mid: 'Partido o concierto', hard: 'Césped' }
+        ]
       };
+
+      const impDecks = {
+        mixto: new DeckManager(Object.values(IMP_BANK).flat(), showToast),
+        deportes: new DeckManager(IMP_BANK.deportes, showToast),
+        comida: new DeckManager(IMP_BANK.comida, showToast),
+        objetos: new DeckManager(IMP_BANK.objetos, showToast),
+        nombres: new DeckManager(IMP_BANK.nombres, showToast),
+        juegos: new DeckManager(IMP_BANK.juegos, showToast),
+        animales: new DeckManager(IMP_BANK.animales, showToast),
+        lugares: new DeckManager(IMP_BANK.lugares, showToast)
+      };
+
       const impState = { players: makePlayers(3), topic: 'mixto', diff: 'facil', round: 1, impostorIdx: 0, entry: null, revealed: new Set() };
 
       function refreshImpMenu() {
@@ -1070,12 +1240,26 @@
         impState.players.pop();
         refreshImpMenu();
       });
-      document.querySelectorAll('.imp-topic-card').forEach((c) => c.addEventListener('click', () => { impState.topic = c.dataset.impTopic; showToast(`Tema: ${impState.topic}`); }));
-      document.querySelectorAll('.imp-diff-card').forEach((c) => c.addEventListener('click', () => { impState.diff = c.dataset.impDiff; showToast(`Dificultad: ${impState.diff}`); }));
+      document.querySelectorAll('.imp-topic-card').forEach((c) => {
+        c.addEventListener('click', () => {
+          impState.topic = c.dataset.impTopic;
+          document.querySelectorAll('.imp-topic-card').forEach((el) => el.classList.remove('ring-2', 'ring-indigo-500'));
+          c.classList.add('ring-2', 'ring-indigo-500');
+          showToast(`Tema: ${impState.topic}`);
+        });
+      });
+      document.querySelectorAll('.imp-diff-card').forEach((c) => {
+        c.addEventListener('click', () => {
+          impState.diff = c.dataset.impDiff;
+          document.querySelectorAll('.imp-diff-card').forEach((el) => el.classList.remove('ring-2', 'ring-emerald-500'));
+          c.classList.add('ring-2', 'ring-emerald-500');
+          showToast(`Dificultad: ${impState.diff}`);
+        });
+      });
 
       function startImpostorRound() {
-        const pool = impState.topic === 'mixto' ? Object.values(IMP_BANK).flat() : IMP_BANK[impState.topic];
-        impState.entry = pool[Math.floor(Math.random() * pool.length)];
+        const deck = impDecks[impState.topic] || impDecks.mixto;
+        impState.entry = deck.draw();
         impState.impostorIdx = Math.floor(Math.random() * impState.players.length);
         impState.revealed = new Set();
         document.getElementById('imp-play-topic').textContent = impState.topic;
@@ -1107,7 +1291,12 @@
         });
       }
 
-      document.getElementById('btn-start-impostor').addEventListener('click', () => { impState.round = 1; goScreen('impostor-play'); startImpostorRound(); });
+      document.getElementById('btn-start-impostor').addEventListener('click', () => {
+        impState.round = 1;
+        (impDecks[impState.topic] || impDecks.mixto).reset();
+        goScreen('impostor-play');
+        startImpostorRound();
+      });
       document.getElementById('btn-imp-next-round').addEventListener('click', () => { impState.round += 1; startImpostorRound(); });
       document.getElementById('btn-imp-reveal-all').addEventListener('click', () => {
         const box = document.getElementById('imp-reveal-box');
@@ -1115,21 +1304,93 @@
         box.innerHTML = `<div>Impostor: <span class="text-amber-300">${impState.players[impState.impostorIdx].name}</span></div><div class="text-xs text-slate-300">Palabra secreta: ${impState.entry.w}</div>`;
       });
 
-      // ---------------- VERDAD O RETO ----------------
+      // ---------------- VERDAD O RETO (50 OPCIONES ÚNICAS) ----------------
       const TOD_BANK = {
         normal: {
-          truth: ['¿Cuál es tu peor manía?', '¿Qué mentira piadosa dijiste esta semana?'],
-          dare: ['Haz tu mejor imitación de un locutor durante 15 segundos.', 'Muestra la última foto de tu galería.']
+          truth: [
+            '¿Cuál es tu peor manía?',
+            '¿Qué mentira piadosa dijiste esta semana?',
+            '¿Qué película te hace llorar siempre?',
+            '¿Cuál es tu comida más rara favorita?',
+            '¿Qué es lo más tonto que buscaste en internet?',
+            '¿A quién llamaste por última vez?',
+            '¿Cuál es tu mayor talento oculto?',
+            '¿Qué hábito te gustaría dejar este año?',
+            '¿Cuál ha sido tu peor corte de cabello?'
+          ],
+          dare: [
+            'Haz tu mejor imitación de un locutor durante 15 segundos.',
+            'Muestra la última foto de tu galería.',
+            'Habla con acento extranjero hasta tu siguiente turno.',
+            'Di el abecedario al revés lo más rápido que puedas.',
+            'Haz 15 segundos de baile sin música.',
+            'Cuenta un chiste sin reírte.',
+            'Envía un saludo amable a alguien que no ves hace tiempo.',
+            'Mantén el equilibrio en un pie durante 20 segundos.'
+          ]
         },
         picante: {
-          truth: ['¿Quién de aquí te parece más atractivo/a?', '¿Cuál es tu crush secreto más improbable?'],
-          dare: ['Mira fijamente a la persona a tu derecha sin reír 15 segundos.', 'Envía un emoji de fuego a tu último chat.']
+          truth: [
+            '¿Quién de aquí te parece más atractivo/a?',
+            '¿Cuál es tu crush secreto más improbable?',
+            '¿Alguna vez te arrepentiste de un beso?',
+            '¿Qué es lo primero que miras en alguien?',
+            '¿Has stalkeado en redes a alguien que te gusta?',
+            '¿Cuál ha sido tu cita más incómoda?',
+            '¿Te han bateado alguna vez? ¿Cómo fue?',
+            '¿Cuál es tu red flag personal?'
+          ],
+          dare: [
+            'Mira fijamente a la persona a tu derecha sin reír 15 segundos.',
+            'Envía un emoji de fuego a tu último chat.',
+            'Manda un mensaje que diga "Tenemos que hablar" a un amigo.',
+            'Haz un cumplido sincero y exagerado a quien elija el grupo.',
+            'Lee en voz alta el penúltimo mensaje que recibiste.',
+            'Cambia tu foto de perfil 5 minutos por una graciosa.',
+            'Susurra un secreto inofensivo a la persona a tu izquierda.',
+            'Baila pegado al aire durante 10 segundos.'
+          ]
         },
         fiesta: {
-          truth: ['¿Cuál es tu canción culpable favorita?', '¿Qué cosa ridícula hiciste en una fiesta?'],
-          dare: ['Brinda con un vaso de agua como si fuera discurso de Óscar.', 'Haz 10 sentadillas narrando un partido.']
+          truth: [
+            '¿Cuál es tu canción culpable favorita?',
+            '¿Qué cosa ridícula hiciste en una fiesta?',
+            '¿Cuál fue tu peor oso en público?',
+            '¿Has cantado karaoke terriblemente mal?',
+            '¿Cuál es tu anécdota más loca de viaje?',
+            '¿Qué reto jamás aceptarías?',
+            '¿Quién del grupo arma mejor el ambiente?',
+            '¿Cuál ha sido tu compra más impulsiva?',
+            '¿Qué comida salvarías en una fiesta?'
+          ],
+          dare: [
+            'Brinda con un vaso de agua como si fuera discurso de Óscar.',
+            'Haz 10 sentadillas narrando un partido.',
+            'Canta el coro de tu canción favorita a todo pulmón.',
+            'Camina en cámara lenta por la habitación 10 segundos.',
+            'Imita al jugador a tu derecha durante un minuto.',
+            'Toma una foto grupal con la pose más dramática.',
+            'Inventa un rap de 4 líneas sobre el grupo.',
+            'Haz 5 lagartijas o paga un cumplido a todos.'
+          ]
         }
       };
+
+      const todDecks = {
+        normal: {
+          truth: new DeckManager(TOD_BANK.normal.truth, showToast),
+          dare: new DeckManager(TOD_BANK.normal.dare, showToast)
+        },
+        picante: {
+          truth: new DeckManager(TOD_BANK.picante.truth, showToast),
+          dare: new DeckManager(TOD_BANK.picante.dare, showToast)
+        },
+        fiesta: {
+          truth: new DeckManager(TOD_BANK.fiesta.truth, showToast),
+          dare: new DeckManager(TOD_BANK.fiesta.dare, showToast)
+        }
+      };
+
       const todState = { players: makePlayers(3), mode: 'normal', turn: 0 };
 
       function refreshTodMenu() {
@@ -1150,11 +1411,18 @@
         todState.players.pop();
         refreshTodMenu();
       });
-      document.querySelectorAll('.tod-mode-btn').forEach((b) => b.addEventListener('click', () => { todState.mode = b.dataset.todMode; showToast(`Modo: ${todState.mode}`); }));
+      document.querySelectorAll('.tod-mode-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          todState.mode = b.dataset.todMode;
+          document.querySelectorAll('.tod-mode-btn').forEach((el) => el.classList.remove('ring-2', 'ring-emerald-400'));
+          b.classList.add('ring-2', 'ring-emerald-400');
+          showToast(`Modo: ${todState.mode}`);
+        });
+      });
 
       function pickTod(type) {
-        const list = TOD_BANK[todState.mode][type];
-        const item = list[Math.floor(Math.random() * list.length)];
+        const deck = todDecks[todState.mode][type];
+        const item = deck.draw();
         const current = todState.players[todState.turn % todState.players.length].name;
         document.getElementById('tod-prompt-text').textContent = `${type === 'truth' ? 'VERDAD' : 'RETO'} para ${current}: ${item}`;
         todState.turn += 1;
@@ -1164,36 +1432,224 @@
       document.getElementById('btn-tod-dare').addEventListener('click', () => pickTod('dare'));
       document.getElementById('btn-tod-random').addEventListener('click', () => pickTod(Math.random() < 0.5 ? 'truth' : 'dare'));
 
-      // ---------------- SUBASTA $20 / $50 / $100 ----------------
+      // ---------------- SUBASTA $20 / $50 / $100 (50 LOTES POR TEMA = 200 TOTAL) ----------------
       const AUCTION_ITEMS = {
         interior: [
           { emoji: '🛋️', name: 'Cojín Terciopelo', desc: 'Suave y decorativo para el sofá.' },
           { emoji: '💡', name: 'Lámpara Cálida', desc: 'Luz ambiente para lectura nocturna.' },
           { emoji: '🕰️', name: 'Reloj Retro', desc: 'Marca la hora con estilo en la sala.' },
           { emoji: '🪴', name: 'Maceta Cerámica', desc: 'Ideal para plantas de interior.' },
-          { emoji: '🖼️', name: 'Cuadro Abstracto', desc: 'Le da vida a cualquier pared.' }
+          { emoji: '🖼️', name: 'Cuadro Abstracto', desc: 'Le da vida a cualquier pared.' },
+          { emoji: '🪞', name: 'Espejo Ovalado', desc: 'Agranda visualmente tu habitación.' },
+          { emoji: '🕯️', name: 'Vela Aromática', desc: 'Aroma relajante de vainilla y madera.' },
+          { emoji: '🪑', name: 'Silla Minimalista', desc: 'Diseño cómodo para estudio o comedor.' },
+          { emoji: '🛏️', name: 'Cobija Polar', desc: 'Calientita para noches de película.' },
+          { emoji: '📚', name: 'Repisa Flotante', desc: 'Perfecta para libros y figuras.' },
+          { emoji: '🧺', name: 'Cesto Tejido', desc: 'Organiza mantas o ropa con estilo.' },
+          { emoji: '🪟', name: 'Cortina Blackout', desc: 'Bloquea la luz para dormir mejor.' },
+          { emoji: '☕', name: 'Taza Artesanal', desc: 'Cerámica gruesa hecha a mano.' },
+          { emoji: '📺', name: 'Soporte de TV', desc: 'Ajustable y resistente para sala.' },
+          { emoji: '🔊', name: 'Bocina Bluetooth', desc: 'Sonido nítido para todo el cuarto.' },
+          { emoji: '🌬️', name: 'Ventilador de Mesa', desc: 'Brisa silenciosa para el verano.' },
+          { emoji: '🔥', name: 'Difusor de Aceites', desc: 'Niebla suave con luz LED.' },
+          { emoji: '🧹', name: 'Escoba Retráctil', desc: 'Limpieza práctica en rincones.' },
+          { emoji: '🧼', name: 'Dispensador Vidrio', desc: 'Elegante para jabón de manos.' },
+          { emoji: '🧴', name: 'Organizador de Baño', desc: 'Todo en orden en el lavabo.' },
+          { emoji: '🚿', name: 'Tapete Antideslizante', desc: 'Suave y seguro al salir de bañar.' },
+          { emoji: '🍽️', name: 'Juego de Platos', desc: 'Cuatro platos con borde moderno.' },
+          { emoji: '🥄', name: 'Cubiertos Negros', desc: 'Acabado mate de acero inoxidable.' },
+          { emoji: '🫖', name: 'Tetera de Vidrio', desc: 'Prepara infusiones y tés en casa.' },
+          { emoji: '⏰', name: 'Despertador Digital', desc: 'Números grandes y alarma suave.' },
+          { emoji: '🧸', name: 'Peluche Decorativo', desc: 'Toque tierno para recámara.' },
+          { emoji: '🎨', name: 'Póster Enmarcado', desc: 'Arte urbano listo para colgar.' },
+          { emoji: '🔌', name: 'Multicontacto USB', desc: 'Carga varios equipos a la vez.' },
+          { emoji: '💻', name: 'Base para Laptop', desc: 'Mejora la postura en el escritorio.' },
+          { emoji: '🖱️', name: 'Mouse Inalámbrico', desc: 'Silencioso y ergonómico.' },
+          { emoji: '⌨️', name: 'Tapete de Escritorio', desc: 'Protege la mesa y luce genial.' },
+          { emoji: '🗂️', name: 'Caja Archivadora', desc: 'Guarda papeles y recibos.' },
+          { emoji: '🧷', name: 'Set de Ganchos', desc: 'Ahorra espacio en tu clóset.' },
+          { emoji: '🧤', name: 'Guante de Cocina', desc: 'Protege del calor del horno.' },
+          { emoji: '🍳', name: 'Sartén Antiadherente', desc: 'Cocina rápido sin que se pegue.' },
+          { emoji: '🥣', name: 'Bowls Apilables', desc: 'Ideales para cereal o ensaladas.' },
+          { emoji: '🧂', name: 'Especiero Giratorio', desc: 'Mantén condimentos a la mano.' },
+          { emoji: '🧻', name: 'Portarrollos Madera', desc: 'Detalle cálido para cocina.' },
+          { emoji: '🪆', name: 'Figura Decorativa', desc: 'Acento original para el librero.' },
+          { emoji: '📻', name: 'Radio Vintage', desc: 'Música FM con look clásico.' },
+          { emoji: '🪴', name: 'Planta Suculenta', desc: 'Fácil de cuidar y siempre verde.' },
+          { emoji: '🛋️', name: 'Funda de Sofá', desc: 'Renueva y protege tu sillón.' },
+          { emoji: '🧊', name: 'Molde de Hielos', desc: 'Silicona flexible para bebidas.' },
+          { emoji: '🥂', name: 'Vasos de Cristal', desc: 'Set transparente para visitas.' },
+          { emoji: '🧲', name: 'Imanes de Refri', desc: 'Sostienen notas y recuerdos.' },
+          { emoji: '🛏️', name: 'Almohada Viscoelástica', desc: 'Soporte ideal para tu cuello.' },
+          { emoji: '💡', name: 'Tira de Luces LED', desc: 'Cambia colores con control.' },
+          { emoji: '📦', name: 'Cesta Plegable', desc: 'Almacenamiento rápido bajo cama.' },
+          { emoji: '🧺', name: 'Organizador Zapatos', desc: 'Aprovecha la parte baja del clóset.' },
+          { emoji: '🔑', name: 'Colgador de Llaves', desc: 'Nunca vuelvas a perderlas en casa.' }
         ],
         exterior: [
           { emoji: '🏕️', name: 'Lona Impermeable', desc: 'Protección rápida contra lluvia o sol.' },
           { emoji: '🔦', name: 'Linterna Solar', desc: 'Recargable para noches al aire libre.' },
           { emoji: '🧯', name: 'Parrilla Portátil', desc: 'Compacta para carne o verduras.' },
           { emoji: '🪓', name: 'Hacha de Mano', desc: 'Herramienta útil para leña.' },
-          { emoji: '🪢', name: 'Cuerda Trenzada', desc: 'Resistente para amarres.' }
+          { emoji: '🪢', name: 'Cuerda Trenzada', desc: 'Resistente para amarres.' },
+          { emoji: '🧭', name: 'Brújula Clásica', desc: 'Orientación precisa en senderos.' },
+          { emoji: '🎒', name: 'Mochila de Ruta', desc: 'Ligera y con varios bolsillos.' },
+          { emoji: '🥾', name: 'Polainas Impermeables', desc: 'Protegen tus botas del lodo.' },
+          { emoji: '🧤', name: 'Guantes de Trabajo', desc: 'Ideales para jardín o leña.' },
+          { emoji: '🪑', name: 'Silla Plegable', desc: 'Comodidad en cualquier terreno.' },
+          { emoji: '🧊', name: 'Termo de Acero', desc: 'Mantiene agua fría todo el día.' },
+          { emoji: '🔥', name: 'Encendedor de Pedernal', desc: 'Chispa segura incluso con viento.' },
+          { emoji: '🛠️', name: 'Multiherramienta', desc: 'Pinza, navaja y desarmador.' },
+          { emoji: '🦟', name: 'Repelente Natural', desc: 'Ahuyenta mosquitos en el campo.' },
+          { emoji: '☀️', name: 'Sombrero de Sol', desc: 'Ala ancha para días despejados.' },
+          { emoji: '🕶️', name: 'Gafas Deportivas', desc: 'Cubren del viento y polvo.' },
+          { emoji: '🪴', name: 'Maceta Colgante', desc: 'Perfecta para patio o terraza.' },
+          { emoji: '💧', name: 'Regadera de Jardín', desc: 'Cuida tus plantas fácilmente.' },
+          { emoji: '✂️', name: 'Tijera de Podar', desc: 'Corte limpio para ramas chicas.' },
+          { emoji: '🌱', name: 'Semillas de Flores', desc: 'Colores vivos para tu jardín.' },
+          { emoji: '💡', name: 'Reflector Solar', desc: 'Enciende solo al anochecer.' },
+          { emoji: '🔌', name: 'Extensión de Uso Rudo', desc: 'Resistente para exteriores.' },
+          { emoji: '☂️', name: 'Sombrilla de Patio', desc: 'Sombra amplia para reuniones.' },
+          { emoji: '🧺', name: 'Manta Impermeable', desc: 'Pasto seco garantizado.' },
+          { emoji: '🛏️', name: 'Colchoneta Camping', desc: 'Aísla el frío del suelo.' },
+          { emoji: '💤', name: 'Saco de Dormir', desc: 'Compacto para acampar.' },
+          { emoji: '🗺️', name: 'Mapa Topográfico', desc: 'Rutas claras sin señal.' },
+          { emoji: '🩹', name: 'Botiquín Portátil', desc: 'Lo básico ante raspones.' },
+          { emoji: ' whistles'.trim(), name: 'Silbato de Rescate', desc: 'Alcance fuerte en emergencias.' },
+          { emoji: '🪣', name: 'Cubeta Plegable', desc: 'Ahorra espacio en la cajuela.' },
+          { emoji: '🚿', name: 'Ducha Solar', desc: 'Agua tibia en campamento.' },
+          { emoji: '🍖', name: 'Pinzas de Asador', desc: 'Manejo seguro de brasas.' },
+          { emoji: '🥢', name: 'Varillas de Bombones', desc: 'Para fogatas nocturnas.' },
+          { emoji: '🪨', name: 'Estacas de Aluminio', desc: 'Fijan la casa de campaña.' },
+          { emoji: '🌀', name: 'Hamaca Ligera', desc: 'Descanso entre dos árboles.' },
+          { emoji: '🌬️', name: 'Poncho de Lluvia', desc: 'Cabe en cualquier bolsillo.' },
+          { emoji: '🧴', name: 'Bloqueador FPS 50', desc: 'Protege tu piel al sol.' },
+          { emoji: '🪙', name: 'Carabiner Metálico', desc: 'Sujeta botellas o llaves.' },
+          { emoji: '🧪', name: 'Pastillas Purificadoras', desc: 'Agua segura en travesía.' },
+          { emoji: '📻', name: 'Radio de Manivela', desc: 'Funciona sin electricidad.' },
+          { emoji: '🔋', name: 'Powerbank Solar', desc: 'Carga tu cel fuera de casa.' },
+          { emoji: '🚲', name: 'Bomba de Aire', desc: 'Para llantas de bici o balones.' },
+          { emoji: '🧹', name: 'Cepillo de Patio', desc: 'Cerdas duras para piso exterior.' },
+          { emoji: '🐾', name: 'Bebedero Portátil', desc: 'Agua fácil para tu mascota.' },
+          { emoji: '🪵', name: 'Paquete de Leña Seca', desc: 'Lista para encender fogata.' },
+          { emoji: '🍃', name: 'Saco de Composta', desc: 'Nutre tus plantas del patio.' },
+          { emoji: '🔔', name: 'Campana de Viento', desc: 'Sonido suave en la terraza.' },
+          { emoji: '🚩', name: 'Cinta Reflectante', desc: 'Visibilidad en senderos oscuros.' },
+          { emoji: '🧊', name: 'Hielera Rígida', desc: 'Conserva hielo por horas.' },
+          { emoji: '🔭', name: 'Binoculares Compactos', desc: 'Observa aves y paisajes.' }
         ],
         parque: [
           { emoji: '🧺', name: 'Canasta de Picnic', desc: 'Lista para snacks y bebidas.' },
           { emoji: '🥏', name: 'Disco Volador', desc: 'Clásico para jugar en el césped.' },
           { emoji: '🪁', name: 'Papalote', desc: 'Vuela alto cuando hay brisa.' },
           { emoji: '🏸', name: 'Set de Bádminton', desc: 'Dos raquetas y gallito.' },
-          { emoji: '🧊', name: 'Hielera Chica', desc: 'Mantiene frías las sodas.' }
+          { emoji: '🧊', name: 'Hielera Chica', desc: 'Mantiene frías las sodas.' },
+          { emoji: '⚽', name: 'Balón de Fútbol', desc: 'Listo para retas en el pasto.' },
+          { emoji: '🏀', name: 'Balón de Básquet', desc: 'Rebote firme en la cancha.' },
+          { emoji: '🏐', name: 'Balón de Voleibol', desc: 'Suave para volear con amigos.' },
+          { emoji: '🎾', name: 'Pelotas de Tenis', desc: 'Tubo con tres pelotas.' },
+          { emoji: '🛹', name: 'Patineta', desc: 'Ruedas suaves para andar.' },
+          { emoji: '🛼', name: 'Patines', desc: 'Diversión sobre ruedas.' },
+          { emoji: '🚲', name: 'Casco de Bici', desc: 'Seguridad ligera y cómoda.' },
+          { emoji: '🔔', name: 'Timbre de Bici', desc: 'Avisa al pasar por el camino.' },
+          { emoji: '🫧', name: 'Burbujero Gigante', desc: 'Burbujas enormes al aire libre.' },
+          { emoji: '♟️', name: 'Ajedrez de Viaje', desc: 'Piezas magnéticas portátiles.' },
+          { emoji: '🃏', name: 'Baraja Española', desc: 'Juegos rápidos en la banca.' },
+          { emoji: '🎲', name: 'Dados de Madera', desc: 'Clásico para tarde de amigos.' },
+          { emoji: '📖', name: 'Libro de Bolsillo', desc: 'Lectura bajo un árbol.' },
+          { emoji: '🎧', name: 'Audífonos Ligeros', desc: 'Música mientras caminas.' },
+          { emoji: '🔊', name: 'Mini Bocina', desc: 'Ambiente alegre en el picnic.' },
+          { emoji: '🧴', name: 'Protector Solar', desc: 'Indispensable al mediodía.' },
+          { emoji: '🧢', name: 'Gorra Deportiva', desc: 'Sombra fresca para el rostro.' },
+          { emoji: '🕶️', name: 'Lentes de Sol', desc: 'Estilo y cuidado visual.' },
+          { emoji: '💧', name: 'Botella con Popote', desc: 'Hidrátate mientras juegas.' },
+          { emoji: '🍎', name: 'Caja de Fruta', desc: 'Snack saludable y fresco.' },
+          { emoji: '🥪', name: 'Tupper Sándwich', desc: 'Lunch intacto en la mochila.' },
+          { emoji: '🥨', name: 'Bolsa de Pretzels', desc: 'Crujiente para compartir.' },
+          { emoji: '🍿', name: 'Palomitas Caseras', desc: 'Perfectas para la tarde.' },
+          { emoji: '🥤', name: 'Vasos Reutilizables', desc: 'Set ecológico de colores.' },
+          { emoji: '🧻', name: 'Toallitas Húmedas', desc: 'Limpian manos al instante.' },
+          { emoji: '🐕', name: 'Correa para Perro', desc: 'Paseo seguro por el parque.' },
+          { emoji: '🦴', name: 'Juguete de Hule', desc: 'Tu mascota lo va a amar.' },
+          { emoji: '🪑', name: 'Banquito Plegable', desc: 'Siéntate donde prefieras.' },
+          { emoji: '🛏️', name: 'Tapete de Yoga', desc: 'Estiramientos al aire libre.' },
+          { emoji: '🪢', name: 'Cuerda para Saltar', desc: 'Cardio divertido y rápido.' },
+          { emoji: '🎯', name: 'Aro de Lanzamiento', desc: 'Reto de puntería en equipo.' },
+          { emoji: '📷', name: 'Cámara Instantánea', desc: 'Recuerdos impresos al momento.' },
+          { emoji: '🎨', name: 'Cuaderno de Dibujo', desc: 'Bocetos del paisaje.' },
+          { emoji: '✏️', name: 'Colores de Madera', desc: 'Pinta árboles y flores.' },
+          { emoji: '🌸', name: 'Ramo de Flores', desc: 'Aroma natural del día.' },
+          { emoji: '🧣', name: 'Bufanda Ligera', desc: 'Para cuando baja el viento.' },
+          { emoji: '🧦', name: 'Calcetas Deportivas', desc: 'Comodidad al correr.' },
+          { emoji: '🩹', name: 'Curitas de Colores', desc: 'Listas por si hay tropiezos.' },
+          { emoji: '🧻', name: 'Bolsas Biodegradables', desc: 'Mantén limpio el parque.' },
+          { emoji: '🧊', name: 'Raspado de Fresa', desc: 'Refrescante bajo el sol.' },
+          { emoji: '🍦', name: 'Cono de Helado', desc: 'Antojo dulce de la tarde.' },
+          { emoji: '🎈', name: 'Globos de Colores', desc: 'Alegría para el convivio.' },
+          { emoji: '🎤', name: 'Micrófono Bluetooth', desc: 'Karaoke improvisado.' },
+          { emoji: '🔦', name: 'Lámpara de Cabeza', desc: 'Si se hace de noche.' },
+          { emoji: '🧺', name: 'Mantel a Cuadros', desc: 'El clásico toque de picnic.' }
         ],
         restaurant: [
           { emoji: '🍷', name: 'Copa de Cristal', desc: 'Elegancia para la mesa.' },
           { emoji: '🍕', name: 'Tabla de Madera', desc: 'Para servir entradas o pizzas.' },
           { emoji: '☕', name: 'Taza de Barra', desc: 'Espresso o café americano.' },
           { emoji: '🧂', name: 'Molino de Sal', desc: 'Condimento recién molido.' },
-          { emoji: '🧾', name: 'Menú de Piel', desc: 'Presentación clásica de carta.' }
+          { emoji: '🧾', name: 'Menú de Piel', desc: 'Presentación clásica de carta.' },
+          { emoji: '🍽️', name: 'Plato Trinche', desc: 'Porcelana blanca de chef.' },
+          { emoji: '🥣', name: 'Tazón de Sopa', desc: 'Conserva el calor del caldo.' },
+          { emoji: '🍴', name: 'Set de Cubiertos', desc: 'Acero brillante para servicio.' },
+          { emoji: '🔪', name: 'Cuchillo de Chef', desc: 'Filo preciso en cocina.' },
+          { emoji: '🥢', name: 'Palillos de Bambú', desc: 'Para platillos orientales.' },
+          { emoji: '🥂', name: 'Copa de Brindis', desc: 'Ideal para celebraciones.' },
+          { emoji: '🍹', name: 'Vaso Coctelero', desc: 'Bebidas frías y coloridas.' },
+          { emoji: '🧊', name: 'Hielera de Mesa', desc: 'Hielo siempre a temperatura.' },
+          { emoji: '🍾', name: 'Descorchador Profesional', desc: 'Abre botellas sin esfuerzo.' },
+          { emoji: '🍋', name: 'Exprimidor Metálico', desc: 'Jugo fresco al instante.' },
+          { emoji: '🫙', name: 'Aceitera de Vidrio', desc: 'Pico dosificador antigoteo.' },
+          { emoji: '🌶️', name: 'Salsero Artesanal', desc: 'Presenta salsas picantes.' },
+          { emoji: '🧀', name: 'Rallador de Queso', desc: 'Acabado fino sobre la pasta.' },
+          { emoji: '🍞', name: 'Panera de Tela', desc: 'Mantiene tibio el pan.' },
+          { emoji: '🥐', name: 'Canasta de Bollería', desc: 'Desayuno de cafetería.' },
+          { emoji: '🧁', name: 'Base para Postres', desc: 'Destaca pasteles y cupcakes.' },
+          { emoji: '🍰', name: 'Pala para Pastel', desc: 'Rebanadas limpias y firmes.' },
+          { emoji: '🫖', name: 'Tetera de Porcelana', desc: 'Servicio elegante de té.' },
+          { emoji: '🥛', name: 'Jarra de Leche', desc: 'Espuma perfecta para lattes.' },
+          { emoji: '🧊', name: 'Shaker de Barra', desc: 'Mezcla cocteles en segundos.' },
+          { emoji: '📏', name: 'Medidor Jigger', desc: 'Proporciones exactas en bar.' },
+          { emoji: '🧻', name: 'Servilletero Negro', desc: 'Orden práctico en cada mesa.' },
+          { emoji: '🕯️', name: 'Portavela de Mesa', desc: 'Ambiente íntimo para cenar.' },
+          { emoji: '🌺', name: 'Centro Floral', desc: 'Toque fresco y colorido.' },
+          { emoji: '🪑', name: 'Banco de Barra', desc: 'Cómodo frente a la cocina.' },
+          { emoji: '🧥', name: 'Mandil de Lona', desc: 'Estilo barista o parrillero.' },
+          { emoji: '👨‍🍳', name: 'Gorro de Chef', desc: 'Clásico de cocina profesional.' },
+          { emoji: '⏱️', name: 'Timer de Cocina', desc: 'Control exacto de cocción.' },
+          { emoji: '🌡️', name: 'Termómetro Culinario', desc: 'Punto perfecto en carnes.' },
+          { emoji: '⚖️', name: 'Báscula Digital', desc: 'Gramajes precisos en recetas.' },
+          { emoji: '🍳', name: 'Sartén de Hierro', desc: 'Sellado intenso y uniforme.' },
+          { emoji: '🍲', name: 'Olla de Barro', desc: 'Sabor tradicional en guisos.' },
+          { emoji: '🥘', name: 'Paellera Amplia', desc: 'Ideal para compartir al centro.' },
+          { emoji: '🥗', name: 'Ensaladera Grande', desc: 'Sirve porciones familiares.' },
+          { emoji: '🔔', name: 'Campana de Orden', desc: '¡Avisa cuando el plato sale!' },
+          { emoji: '📋', name: 'Comandero', desc: 'Anota pedidos sin errores.' },
+          { emoji: '💳', name: 'Portacuenta Elegante', desc: 'Entrega limpia del ticket.' },
+          { emoji: '🪧', name: 'Pizarra del Día', desc: 'Muestra el menú especial.' },
+          { emoji: '🧼', name: 'Trapo de Microfibra', desc: 'Brillo en copas y barras.' },
+          { emoji: '🧤', name: 'Pinzas para Pan', desc: 'Higiene en el buffet.' },
+          { emoji: '🥫', name: 'Organizador de Popotes', desc: 'Todo listo en la estación.' },
+          { emoji: '🥄', name: 'Cuchara de Postre', desc: 'Pequeña y estilizada.' },
+          { emoji: '🍶', name: 'Botella de Soya', desc: 'Para sushi y entradas.' },
+          { emoji: '🍵', name: 'Taza Matcha', desc: 'Cerámica tradicional japonesa.' },
+          { emoji: '🔥', name: 'Soplete de Cocina', desc: 'Carameliza postres al momento.' }
         ]
+      };
+
+      const aucDecks = {
+        interior: new DeckManager(AUCTION_ITEMS.interior, showToast),
+        exterior: new DeckManager(AUCTION_ITEMS.exterior, showToast),
+        parque: new DeckManager(AUCTION_ITEMS.parque, showToast),
+        restaurant: new DeckManager(AUCTION_ITEMS.restaurant, showToast),
+        mixto: new DeckManager(Object.values(AUCTION_ITEMS).flat(), showToast)
       };
 
       const aucState = {
@@ -1248,8 +1704,8 @@
       });
 
       function pickAuctionLot() {
-        const pool = AUCTION_ITEMS[aucState.topic] || AUCTION_ITEMS.interior;
-        return pool[Math.floor(Math.random() * pool.length)];
+        const deck = aucDecks[aucState.topic] || aucDecks.interior;
+        return deck.draw();
       }
 
       function renderAuctionScoreboard() {
@@ -1276,10 +1732,11 @@
         aucState.passed = new Set();
         aucState.currentBid = 0;
         aucState.leaderIdx = -1;
-        aucState.turnIdx = (aucState.round - 1) % aucState.players.length;
+        // Orden de turno inicial aleatorio en cada ronda
+        aucState.turnIdx = Math.floor(Math.random() * aucState.players.length);
         aucState.lot = pickAuctionLot();
 
-        document.getElementById('auc-badge-topic').textContent = aucState.topic;
+        document.getElementById('auc-badge-topic').textContent = aucState.topic === 'mixto' ? 'Mixto (Aleatorio)' : aucState.topic;
         document.getElementById('auc-round-num').textContent = aucState.round;
         document.getElementById('auc-goal-label').textContent = aucState.goal;
         document.getElementById('auc-item-emoji').textContent = aucState.lot.emoji;
@@ -1352,7 +1809,7 @@
       function checkAuctionEnd() {
         const goalWinner = aucState.players.find((p) => p.items.length >= aucState.goal);
         const allBroke = aucState.players.every((p) => p.money <= 0);
-        if (goalWinner || allBroke || aucState.round >= 25) {
+        if (goalWinner || allBroke) {
           const sorted = [...aucState.players].sort((a, b) => (b.items.length - a.items.length) || (b.money - a.money));
           document.getElementById('auc-winner-text').textContent = `${sorted[0].name} gana con ${sorted[0].items.length} productos y $${sorted[0].money}.`;
           document.getElementById('auc-standings').innerHTML = sorted.map((p, i) =>
@@ -1397,6 +1854,7 @@
           p.money = aucState.budget;
           p.items = [];
         });
+        (aucDecks[aucState.topic] || aucDecks.interior).reset();
         aucState.round = 1;
         goScreen('auction-play');
         startAuctionLot();
