@@ -111,6 +111,11 @@
                 <div class="font-black text-lg">Quiz Cultura General</div>
                 <div class="text-xs text-blue-100 font-semibold">+1 / -1 · 15 para ganar</div>
               </button>
+              <button id="pick-game-tod" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-left shadow-lg shadow-rose-600/20 btn-pop">
+                <div class="text-2xl mb-1">🎲</div>
+                <div class="font-black text-lg">Verdad o Reto</div>
+                <div class="text-xs text-rose-100 font-semibold">Mín. 3 · Normal · Picante · Fiesta</div>
+              </button>
               <button id="pick-game-hangman" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-left shadow-lg shadow-emerald-600/20 btn-pop">
                 <div class="text-2xl mb-1">🪢</div>
                 <div class="font-black text-lg">El Ahorcado</div>
@@ -121,20 +126,15 @@
                 <div class="font-black text-lg">El Impostor</div>
                 <div class="text-xs text-indigo-200 font-semibold">Sin tiempo · Infinito · Con pistas y emojis</div>
               </button>
-              <button id="pick-game-tod" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white text-left shadow-lg shadow-rose-600/25 btn-pop">
-                <div class="text-2xl mb-1">🎲</div>
-                <div class="font-black text-lg">Verdad o Reto</div>
-                <div class="text-xs text-rose-100 font-semibold">Mín. 3 · Normal · Picante · Fiesta</div>
+              <button id="pick-game-wyr" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-purple-700 hover:from-fuchsia-700 hover:to-purple-800 text-white text-left shadow-lg shadow-fuchsia-600/25 btn-pop">
+                <div class="text-2xl mb-1">⚖️</div>
+                <div class="font-black text-lg">¿Qué Prefieres?</div>
+                <div class="text-xs text-fuchsia-100 font-semibold">Mín. 3 · 5 temas · Normal e Insano</div>
               </button>
-              <button id="pick-game-auction" type="button" class="sm:col-span-2 p-4 rounded-2xl bg-gradient-to-br from-amber-500 via-yellow-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-slate-950 text-left shadow-lg shadow-amber-500/25 btn-pop">
-                <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-2xl mb-0.5">🏷️</div>
-                    <div class="font-black text-xl">Subasta $20 · $50 · $100</div>
-                    <div class="text-xs font-extrabold text-slate-900/80">Mín. 2 · Interior, Exterior, Parque y Restaurante · Puja +$1 o más</div>
-                  </div>
-                  <span class="px-3 py-1 rounded-xl bg-white/85 font-black text-xs text-slate-900">NUEVO</span>
-                </div>
+              <button id="pick-game-auction" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-amber-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-slate-950 text-left shadow-lg shadow-amber-500/25 btn-pop">
+                <div class="text-2xl mb-1">🏷️</div>
+                <div class="font-black text-lg">Subasta $20·$50·$100</div>
+                <div class="text-xs font-extrabold text-slate-900/80">Mín. 2 · 4 temas · Puja +$1</div>
               </button>
             </div>
           </div>
@@ -703,6 +703,113 @@
         </div>
       </section>
 
+      <!-- PANTALLA 13: MENÚ DE ¿QUÉ PREFIERES? -->
+      <section id="screen-wyr-menu" class="hidden animate-pop space-y-6">
+        <div class="card-surface rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Menú de ¿Qué Prefieres?</h2>
+              <p class="text-slate-600 text-sm font-medium">Mín. 3 jugadores · 100 preguntas por opción · Sin repetir en la ronda · Reaparecen tras varias rondas</p>
+            </div>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">
+              ← Cambiar juego
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <h3 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider">1. Nivel del juego</h3>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" data-wyr-tier="normal" class="wyr-tier-btn p-3.5 rounded-2xl border-2 border-fuchsia-500 bg-fuchsia-50 font-black text-fuchsia-950 btn-pop ring-2 ring-fuchsia-400">
+                  ⚖️ Normal
+                </button>
+                <button type="button" data-wyr-tier="insano" class="wyr-tier-btn p-3.5 rounded-2xl border-2 border-rose-300 bg-rose-50/60 font-black text-rose-900 btn-pop">
+                  🔥 Modo Insano
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider">2. Categoría (100 preguntas)</h3>
+              <div id="wyr-cat-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <button type="button" data-wyr-cat="clasico" class="wyr-cat-btn p-3 rounded-2xl border-2 border-blue-500 bg-blue-50 font-extrabold text-slate-900 text-sm btn-pop ring-2 ring-blue-400">🏛️ Clásico</button>
+                <button type="button" data-wyr-cat="fiesta" class="wyr-cat-btn p-3 rounded-2xl border-2 border-amber-200 bg-white font-extrabold text-slate-900 text-sm btn-pop">🎉 Fiesta</button>
+                <button type="button" data-wyr-cat="picante" class="wyr-cat-btn p-3 rounded-2xl border-2 border-rose-200 bg-white font-extrabold text-slate-900 text-sm btn-pop">🌶️ Picante</button>
+                <button type="button" data-wyr-cat="verguenza" class="wyr-cat-btn p-3 rounded-2xl border-2 border-purple-200 bg-white font-extrabold text-slate-900 text-sm btn-pop">😳 Vergüenza</button>
+                <button type="button" data-wyr-cat="profundo" class="wyr-cat-btn col-span-2 sm:col-span-1 p-3 rounded-2xl border-2 border-emerald-200 bg-white font-extrabold text-slate-900 text-sm btn-pop">🌊 Profundo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-slate-900 text-lg">3. Jugadores (<span id="wyr-players-count">3</span>/10 · mín. 3)</h3>
+              <div class="flex items-center gap-2">
+                <button id="wyr-remove-player" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="wyr-add-player" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-pop">+ Agregar</button>
+              </div>
+            </div>
+            <div id="wyr-players-list" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="btn-start-wyr" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-fuchsia-600 to-rose-600 hover:from-fuchsia-700 hover:to-rose-700 text-white font-black text-lg shadow-lg btn-pop">
+              ¡Iniciar ¿Qué Prefieres?
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 14: PARTIDA DE ¿QUÉ PREFIERES? -->
+      <section id="screen-wyr-play" class="hidden animate-pop space-y-5">
+        <div class="card-surface rounded-3xl p-5 md:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="wyr-badge-tier" class="px-3 py-1 rounded-full bg-fuchsia-100 text-fuchsia-900 font-extrabold text-xs uppercase">Normal</span>
+              <span id="wyr-badge-cat" class="px-3 py-1 rounded-full bg-blue-100 text-blue-900 font-extrabold text-xs uppercase">Clásico</span>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs">Ronda #<span id="wyr-round-num">1</span></span>
+              <span class="text-xs font-bold text-slate-600">Turno <span id="wyr-turn-progress">1/3</span></span>
+            </div>
+            <button type="button" data-go-screen="wyr-menu" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">Menú</button>
+          </div>
+
+          <div class="text-center space-y-1">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Le toca a</div>
+            <div id="wyr-current-player" class="text-2xl md:text-3xl font-black text-fuchsia-700">Jugador 1</div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <button id="btn-wyr-opt-a" type="button" class="p-6 rounded-3xl border-2 border-blue-300 bg-blue-50/70 hover:border-blue-600 hover:bg-blue-100/70 text-left space-y-2 btn-pop">
+              <div class="text-xs font-black uppercase tracking-wider text-blue-700">Opción A</div>
+              <div id="wyr-opt-a-text" class="text-lg md:text-xl font-black text-slate-900 leading-snug">Cargando...</div>
+            </button>
+            <button id="btn-wyr-opt-b" type="button" class="p-6 rounded-3xl border-2 border-rose-300 bg-rose-50/70 hover:border-rose-600 hover:bg-rose-100/70 text-left space-y-2 btn-pop">
+              <div class="text-xs font-black uppercase tracking-wider text-rose-700">Opción B</div>
+              <div id="wyr-opt-b-text" class="text-lg md:text-xl font-black text-slate-900 leading-snug">Cargando...</div>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button id="btn-wyr-same-question" type="button" class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-black text-sm border border-amber-300 btn-pop">
+              🔁 Misma pregunta a los demás
+            </button>
+            <div id="wyr-same-target-note" class="text-xs font-bold text-slate-500"></div>
+          </div>
+
+          <div id="wyr-round-banner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+            <span id="wyr-round-msg" class="font-extrabold text-emerald-900 text-sm"></span>
+            <button id="btn-wyr-next-round" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm btn-pop">
+              Siguiente ronda →
+            </button>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-3xl p-5 space-y-2.5">
+          <h3 class="font-extrabold text-slate-900 text-sm">Elecciones de esta ronda</h3>
+          <div id="wyr-picks-log" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </section>
+
     </main>
   </div>
 
@@ -824,7 +931,8 @@
         'hangman-menu', 'hangman-play',
         'impostor-menu', 'impostor-play',
         'tod',
-        'auction-menu', 'auction-play', 'auction-end'
+        'auction-menu', 'auction-play', 'auction-end',
+        'wyr-menu', 'wyr-play'
       ];
 
       function goScreen(name) {
@@ -1862,6 +1970,402 @@
 
       document.getElementById('btn-start-auction').addEventListener('click', launchAuction);
       document.getElementById('btn-auc-replay').addEventListener('click', launchAuction);
+
+      // ---------------- ¿QUÉ PREFIERES? (100 POR CATEGORÍA · NORMAL + INSANO) ----------------
+      const WYR_CATS = ['clasico', 'fiesta', 'picante', 'verguenza', 'profundo'];
+      const WYR_BANK = { normal: {}, insano: {} };
+
+      function buildWyrBank(isInsane) {
+        const templates = {
+          clasico: isInsane
+            ? [
+                ['Tener sexo en un ascensor con cámaras', 'Hacerlo en el asiento trasero de un Uber'],
+                ['Que proyecten tu historial porno 5 segundos', 'Que lean tus mensajes sexuales en voz alta'],
+                ['Besar a tu ex frente a tu pareja', 'Decir tu fantasía sexual en la cena familiar'],
+                ['Dormir desnudo en casa de tus suegros', 'Que te vean cogiendo por videollamada'],
+                ['Mandar un pack al grupo del trabajo', 'Responder un pack de tu jefe por error'],
+                ['Hacer un oral rápido en un baño público', 'Recibirlo en el cine con gente al lado'],
+                ['Que vean tus fotos íntimas borradas', 'Que escuchen un audio tuyo gimiendo'],
+                ['Tener sexo en el balcón de un hotel', 'Hacerlo en la playa de noche'],
+                ['Confesar tu peor fetiche a tus papás', 'Que tu ex cuente cómo eres en la cama'],
+                ['Hacer sexting con un desconocido', 'Mostrar tus últimas 3 búsquedas sexuales'],
+                ['Tener sexo en la oficina después de cerrar', 'Hacerlo en el probador de una tienda'],
+                ['Que tu pareja vea tu chat archivado', 'Que lean tus notas privadas en voz alta'],
+                ['Grabar un video íntimo y guardarlo en la nube', 'Hacer una llamada hot en medio de una comida'],
+                ['Aceptar un trío con dos desconocidos', 'Tener una noche sin reglas con tu ex'],
+                ['Que te besen en el cuello frente a tu jefe', 'Que te toquen bajo la mesa en una cena']
+              ]
+            : [
+                ['Viajar al pasado', 'Viajar al futuro'],
+                ['Poder volar', 'Ser invisible 10 minutos al día'],
+                ['Comer pizza toda la vida', 'Comer tacos toda la vida'],
+                ['Vivir en la playa', 'Vivir en la montaña'],
+                ['Leer mentes', 'Hablar todos los idiomas'],
+                ['Tener dinero ilimitado pero sin redes', 'Tener fama pero presupuesto ajustado'],
+                ['No volver a tener frío', 'No volver a tener calor'],
+                ['Tener un perro gigante', 'Tener un gato que hable'],
+                ['Vivir en una cabaña', 'Vivir en un departamento en el centro'],
+                ['Tener teletransportación', 'Tener súper fuerza'],
+                ['No dormir nunca más', 'Dormir 12 horas cada noche'],
+                ['Que siempre llueva de noche', 'Que nunca llueva en tu ciudad'],
+                ['Comer solo dulce', 'Comer solo salado'],
+                ['Tener un chef privado', 'Tener un chofer privado'],
+                ['Vivir en el espacio un mes', 'Vivir bajo el mar un mes']
+              ],
+          fiesta: isInsane
+            ? [
+                ['Tomar un shot del vaso que quedó en la barra', 'Bailar perreo pegado al DJ toda la noche'],
+                ['Quitarle la camisa a un extraño por apuesta', 'Que suban tu video borracho a historias'],
+                ['Besar a dos personas de la fiesta en 1 minuto', 'Decir con quién te acostarías aquí'],
+                ['Acabar en la cocina comiendo sobras a las 4 a.m.', 'Que te despierten con hielos y reguetón'],
+                ['Jugar ruleta de shots de tequila', 'Hacer un striptease de 20 segundos'],
+                ['Hacer un baile erótico en una silla', 'Dejar que el grupo elija tu trago'],
+                ['Besar el cuello de quien elija el grupo', 'Mandar un audio hot a tu último ligue'],
+                ['Quedarte en ropa interior por una ronda', 'Hacer un brindis diciendo tu peor cruda'],
+                ['Sentarte en las piernas de alguien del grupo', 'Aceptar el siguiente shot sin preguntar'],
+                ['Contar con quién te ligaste en una peda', 'Hacer un perreo hasta el suelo'],
+                ['Hacer un juego de cuerpo a cuerpo en la pista', 'Dejar que te escriban algo en el brazo'],
+                ['Besar en la boca a quien pierda el piedra papel o tijera', 'Tomar dos shots seguidos'],
+                ['Bailar pegado contra la pared con un reto', 'Hacer un brindis confesando tu último ligue'],
+                ['Que te aten los ojos en medio de la fiesta', 'Responder 3 preguntas sin mentir'],
+                ['Cambiar de prenda con alguien del grupo', 'Hacer el reto de la botella sin pasar']
+              ]
+            : [
+                ['Ser el DJ de la fiesta', 'Ser el alma del karaoke'],
+                ['Llegar temprano e irte primero', 'Llegar tarde y quedarte al final'],
+                ['Bailar sin música', 'Cantar sin ritmo'],
+                ['Brindar con refresco', 'Dar el discurso del brindis'],
+                ['Organizar la fiesta', 'Solo llevar hielos y botana'],
+                ['Juegos de mesa toda la noche', 'Música y baile sin parar'],
+                ['Tomar las fotos del grupo', 'Estar en todas las fotos'],
+                ['Quedarte a ayudar a limpiar', 'Irte a dormir temprano'],
+                ['Pedir comida para todos', 'Preparar la botana'],
+                ['Hacer una trivia grupal', 'Jugar mímica'],
+                ['Fiesta en alberca', 'Fogata con amigos'],
+                ['Disfraz obligatorio', 'Etiqueta elegante'],
+                ['Tacos de madrugada', 'Pizza fría al día siguiente'],
+                ['Armar la playlist', 'Poner los juegos de mesa'],
+                ['Quedarte a dormir', 'Pedir taxi a las 2 a.m.']
+              ],
+          picante: isInsane
+            ? [
+                ['Tener sexo sin límites con tu crush', 'Una cita perfecta pero cero contacto físico'],
+                ['Que te muerdan el cuello en público', 'Que te susurren cosas sucias frente a todos'],
+                ['Hacer un trío con dos desconocidos', 'Repetir tu mejor noche sexual con un ex'],
+                ['Usar lencería comestible', 'Hacer un juego de roles en un hotel'],
+                ['Que te graben cogiendo sin mostrar cara', 'Grabar tú y guardar el video'],
+                ['Hacer sexo anal una vez', 'Hacer sexo oral en un auto estacionado'],
+                ['Que te aten de manos en la cama', 'Vendarle los ojos a tu pareja'],
+                ['Tener sexo rápido en el baño de un bar', 'Hacerlo en la ducha con agua fría'],
+                ['Pedir lo que quieres en la cama sin filtro', 'Cumplir cualquier petición de tu pareja'],
+                ['Besar apasionadamente a alguien de aquí', 'Contar tu mejor encuentro casual'],
+                ['Que te den nalgadas frente a tu pareja', 'Darlas tú en una apuesta'],
+                ['Sexo con el espejo enfrente', 'Sexo con luces apagadas y música'],
+                ['Un beso de 1 minuto con alguien del grupo', 'Confesar tu fantasía más repetida'],
+                ['Hacer un strip poker', 'Jugar verdad o reto solo de cama'],
+                ['Que te despierten con besos', 'Que te despierten con un reto']
+              ]
+            : [
+                ['Un beso largo bajo la lluvia', 'Una mirada que dure 2 minutos'],
+                ['Coquetear por mensaje', 'Coquetear cara a cara'],
+                ['Cita sorpresa a ciegas', 'Cita planeada al detalle'],
+                ['Que te dediquen una canción', 'Que te escriban una carta'],
+                ['Salir con alguien mayor', 'Salir con alguien menor'],
+                ['Cena a la luz de las velas', 'Paseo nocturno en auto'],
+                ['Que te abracen por detrás', 'Que te tomen de la mano todo el día'],
+                ['Un masaje de 30 minutos', 'Que te preparen el desayuno'],
+                ['Besos en la frente', 'Besos en el cuello'],
+                ['Conocerse en una fiesta', 'Conocerse por amigos en común'],
+                ['Mensajes de buenos días diarios', 'Llamadas largas de madrugada'],
+                ['Que te regalen flores', 'Que te inviten a viajar'],
+                ['Bailar lento', 'Ver películas abrazados'],
+                ['Cita en la playa al atardecer', 'Cita en una cafetería escondida'],
+                ['Ser quien toma la iniciativa', 'Que tomen la iniciativa por ti']
+              ],
+          verguenza: isInsane
+            ? [
+                ['Que suene un gemido a todo volumen en misa', 'Que se te caiga el pantalón en una entrevista'],
+                ['Pedir condones a gritos en una farmacia llena', 'Que tu pareja grite tu apodo sexual en la calle'],
+                ['Abrazar a un extraño creyendo que es tu cita', 'Que se abra tu cierre en una foto grupal'],
+                ['Que lean tus búsquedas sexuales en voz alta', 'Que te cachen practicando besos en el espejo'],
+                ['Equivocarte de nombre en pleno sexo', 'Que entre tu mamá sin tocar mientras estás desnudo'],
+                ['Que se te salga un gas fuerte en silencio total', 'Que se te caiga el teléfono en la cara en la cama'],
+                ['Confesar que fingiste un orgasmo', 'Decir que nunca te ha gustado un beso'],
+                ['Que tu alarma suene con audio hot en junta', 'Mostrar el último sticker que enviaste'],
+                ['Que te confundan con el mesero o el guardia', 'Que te digan que hueles mal frente a todos'],
+                ['Contar tu peor oso ligando por mensaje', 'Leer tu primer mensaje de ligue en voz alta'],
+                ['Que se te rompa el pantalón por detrás en clase', 'Que te atrapen viendo un perfil viejo a las 3 a.m.'],
+                ['Decir "te amo" por error a un amigo', 'Que se conecte tu audio a la bocina de la sala'],
+                ['Que te rechacen enfrente de tus amigos', 'Que te pidan el número y te equivoques de dígito'],
+                ['Tropezar y tirar una charola en un restaurante', 'Que se te quede pegado el papel en el zapato'],
+                ['Confesar tu peor cita de la historia', 'Que lean tus borradores de mensajes']
+              ]
+            : [
+                ['Tropezar frente a todos', 'Saludar a alguien que no te saludó'],
+                ['Tener comida en los dientes toda la tarde', 'Que te llamen por el nombre equivocado'],
+                ['Equivocarte en el himno', 'Olvidar tu propio cumpleaños'],
+                ['Que suene tu alarma a todo volumen en silencio', 'Mandar un audio riéndote a tu jefe'],
+                ['Caerte al subir un escalón', 'Chocar contra una puerta de cristal'],
+                ['Decir "igualmente" cuando te dicen "buen provecho"', 'Entrar al baño equivocado'],
+                ['Que se te corte el internet en una llamada importante', 'Se te olvida el nombre de tu mejor amigo'],
+                ['Escribir en el grupo equivocado', 'Que se te caiga la charola en la cafetería'],
+                ['Reírte en un momento serio', 'Perder las llaves dentro de tu casa'],
+                ['Saludar de lejos a alguien que no era', 'Que no te abra la puerta automática'],
+                ['Hablar con el micrófono apagado 5 minutos', 'Que se te olvide cómo dar la mano'],
+                ['Ponerte dos calcetines distintos sin darte cuenta', 'Que te tiemble la voz al presentarte'],
+                ['Confundir a un desconocido con un familiar', 'Decir "adiós" al colgar una llamada'],
+                ['Que se te caiga el helado al suelo', 'Que se te olvide tu contraseña frente a todos'],
+                ['Que te aplaudan por equivocación', 'Pedir permiso a una silla vacía']
+              ],
+          profundo: isInsane
+            ? [
+                ['Saber exactamente cómo y cuándo morirás', 'Saber quién te amó de verdad pero nunca lo dijo'],
+                ['Borrar un recuerdo doloroso y perder su lección', 'Guardar el secreto más oscuro de tu mejor amigo'],
+                ['Vivir una vida corta e intensa sin frenos', 'Vivir 90 años con cautela y sin riesgos'],
+                ['Perdonar una infidelidad y quedarte', 'Terminar una relación perfecta por una duda'],
+                ['Que todos conozcan tus defectos reales', 'Vivir amado por una mentira'],
+                ['Cambiar de familia por dinero', 'Quedarte sin dinero pero con tu familia'],
+                ['Saber si tu pareja te engaña', 'Vivir en la duda para siempre'],
+                ['Decir toda la verdad y perder a alguien', 'Mentir para proteger a quien quieres'],
+                ['Perdonar a quien te traicionó', 'Nunca volver a confiar en nadie'],
+                ['Elegir tu final hoy', 'Dejarlo al azar sin saber nada'],
+                ['Que te odien por ser honesto', 'Que te quieran por fingir'],
+                ['Revivir tu peor día para cambiar algo', 'No mirar atrás nunca más'],
+                ['Saber qué piensan de ti a tus espaldas', 'No saberlo jamás'],
+                ['Sacrificar tu sueño por alguien', 'Sacrificar una relación por tu sueño'],
+                ['Morir olvidado pero en paz', 'Ser recordado por un error']
+              ]
+            : [
+                ['Tener paz mental', 'Tener fama mundial'],
+                ['Perdonar sin olvidar', 'Olvidar sin perdonar'],
+                ['Ser el más inteligente del grupo', 'Ser el más querido del grupo'],
+                ['Cambiar una decisión de tu pasado', 'Tener una certeza de tu futuro'],
+                ['Tener un amigo leal', 'Tener cien conocidos'],
+                ['Trabajar en lo que amas ganando poco', 'Trabajar en algo aburrido ganando mucho'],
+                ['Vivir sin arrepentimientos', 'Vivir sin miedos'],
+                ['Aprender un oficio nuevo cada año', 'Dominar un solo arte a la perfección'],
+                ['Tener tiempo libre infinito', 'Tener energía infinita'],
+                ['Que te recuerden por tu humor', 'Que te recuerden por tu bondad'],
+                ['Tener siempre la razón', 'Tener siempre calma'],
+                ['Empezar de cero en otro país', 'Quedarte donde creciste'],
+                ['Decir siempre lo que piensas', 'Saber cuándo callar'],
+                ['Ayudar a muchos sin que sepan', 'Inspirar a uno para siempre'],
+                ['Vivir el presente sin planes', 'Planear cada etapa con precisión']
+              ]
+        };
+
+        const bank = {};
+        WYR_CATS.forEach((cat) => {
+          const base = templates[cat];
+          const list = [];
+          for (let i = 0; i < 100; i++) {
+            const pair = base[i % base.length];
+            list.push({
+              id: `${isInsane ? 'ins' : 'nor'}-${cat}-${i}`,
+              a: pair[0],
+              b: pair[1]
+            });
+          }
+          bank[cat] = list;
+        });
+        return bank;
+      }
+
+      WYR_BANK.normal = buildWyrBank(false);
+      WYR_BANK.insano = buildWyrBank(true);
+
+      class WyrRoundDeck {
+        constructor(items, cooldownRounds = 4) {
+          this.items = items.slice();
+          this.cooldownRounds = cooldownRounds;
+          this.cooldownMap = new Map();
+          this.roundPool = [];
+        }
+
+        prepareRound(roundNum) {
+          const available = this.items.filter((it) => {
+            const readyAt = this.cooldownMap.get(it.id) ?? 0;
+            return roundNum >= readyAt;
+          });
+          const source = available.length >= 10 ? available : this.items;
+          this.roundPool = shuffleArray(source);
+        }
+
+        draw(roundNum) {
+          if (this.roundPool.length === 0) {
+            this.prepareRound(roundNum);
+          }
+          const picked = this.roundPool.pop();
+          this.cooldownMap.set(picked.id, roundNum + this.cooldownRounds);
+          return picked;
+        }
+      }
+
+      const wyrDecks = { normal: {}, insano: {} };
+      ['normal', 'insano'].forEach((tier) => {
+        WYR_CATS.forEach((cat) => {
+          wyrDecks[tier][cat] = new WyrRoundDeck(WYR_BANK[tier][cat], 4);
+        });
+      });
+
+      const wyrState = {
+        tier: 'normal',
+        cat: 'clasico',
+        players: makePlayers(3),
+        round: 1,
+        turnInRound: 0,
+        currentQ: null,
+        picks: [],
+        sameQuestionMode: false,
+        sameQuestionAskedTo: new Set()
+      };
+
+      function refreshWyrMenu() {
+        document.getElementById('wyr-players-count').textContent = wyrState.players.length;
+        renderPlayerInputs('wyr-players-list', wyrState.players);
+      }
+
+      document.getElementById('pick-game-wyr').addEventListener('click', () => {
+        refreshWyrMenu();
+        goScreen('wyr-menu');
+      });
+      document.getElementById('wyr-add-player').addEventListener('click', () => {
+        if (wyrState.players.length >= 10) return showToast('Máximo 10 jugadores');
+        wyrState.players.push({ name: `Jugador ${wyrState.players.length + 1}` });
+        refreshWyrMenu();
+      });
+      document.getElementById('wyr-remove-player').addEventListener('click', () => {
+        if (wyrState.players.length <= 3) return showToast('Mínimo 3 jugadores');
+        wyrState.players.pop();
+        refreshWyrMenu();
+      });
+
+      document.querySelectorAll('.wyr-tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wyrState.tier = btn.dataset.wyrTier;
+          document.querySelectorAll('.wyr-tier-btn').forEach((b) => b.classList.remove('ring-2', 'ring-fuchsia-400', 'ring-rose-400'));
+          btn.classList.add('ring-2', wyrState.tier === 'insano' ? 'ring-rose-400' : 'ring-fuchsia-400');
+          showToast(wyrState.tier === 'insano' ? 'Modo Insano activado' : 'Modo Normal activado');
+        });
+      });
+
+      document.querySelectorAll('.wyr-cat-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wyrState.cat = btn.dataset.wyrCat;
+          document.querySelectorAll('.wyr-cat-btn').forEach((b) => b.classList.remove('ring-2', 'ring-blue-400'));
+          btn.classList.add('ring-2', 'ring-blue-400');
+        });
+      });
+
+      function renderWyrPicksLog() {
+        const box = document.getElementById('wyr-picks-log');
+        box.innerHTML = wyrState.picks.map((pk) =>
+          `<div class="p-3 rounded-2xl bg-slate-50 border text-xs font-bold"><span class="text-fuchsia-700">${pk.player}:</span> ${pk.choice}</div>`
+        ).join('');
+      }
+
+      function getNextSameQuestionPlayerIdx() {
+        const currentIdx = wyrState.turnInRound;
+        for (let step = 1; step < wyrState.players.length; step++) {
+          const cand = (currentIdx + step) % wyrState.players.length;
+          if (!wyrState.sameQuestionAskedTo.has(cand)) return cand;
+        }
+        return -1;
+      }
+
+      function loadWyrTurn() {
+        const deck = wyrDecks[wyrState.tier][wyrState.cat];
+        if (!wyrState.sameQuestionMode) {
+          if (wyrState.turnInRound === 0) {
+            deck.prepareRound(wyrState.round);
+          }
+          wyrState.currentQ = deck.draw(wyrState.round);
+        }
+
+        const p = wyrState.players[wyrState.turnInRound];
+        document.getElementById('wyr-badge-tier').textContent = wyrState.tier === 'insano' ? '🔥 Insano' : 'Normal';
+        document.getElementById('wyr-badge-cat').textContent = wyrState.cat;
+        document.getElementById('wyr-round-num').textContent = wyrState.round;
+        document.getElementById('wyr-turn-progress').textContent = `${wyrState.turnInRound + 1}/${wyrState.players.length}`;
+        document.getElementById('wyr-current-player').textContent = p.name;
+        document.getElementById('wyr-opt-a-text').textContent = wyrState.currentQ.a;
+        document.getElementById('wyr-opt-b-text').textContent = wyrState.currentQ.b;
+
+        const sameBtn = document.getElementById('btn-wyr-same-question');
+        const note = document.getElementById('wyr-same-target-note');
+        const nextSameIdx = getNextSameQuestionPlayerIdx();
+        sameBtn.disabled = wyrState.turnInRound >= wyrState.players.length || nextSameIdx === -1;
+        sameBtn.classList.toggle('opacity-40', sameBtn.disabled);
+        note.textContent = wyrState.sameQuestionMode
+          ? 'Repitiendo esta misma pregunta con otro jugador'
+          : (nextSameIdx >= 0 ? `Siguiente si repites: ${wyrState.players[nextSameIdx].name}` : '');
+
+        const roundDone = wyrState.turnInRound >= wyrState.players.length;
+        document.getElementById('btn-wyr-opt-a').disabled = roundDone;
+        document.getElementById('btn-wyr-opt-b').disabled = roundDone;
+        renderWyrPicksLog();
+      }
+
+      function pickWyrOption(side) {
+        if (wyrState.turnInRound >= wyrState.players.length) return;
+        const p = wyrState.players[wyrState.turnInRound];
+        const text = side === 'A' ? wyrState.currentQ.a : wyrState.currentQ.b;
+        const tag = wyrState.sameQuestionMode ? ' (misma)' : '';
+        wyrState.picks.push({ player: p.name, choice: `${side}: ${text}${tag}` });
+        playTone(side === 'A' ? 620 : 720, 0.11, 'triangle');
+
+        wyrState.sameQuestionMode = false;
+        wyrState.sameQuestionAskedTo = new Set();
+        wyrState.turnInRound += 1;
+        renderWyrPicksLog();
+
+        if (wyrState.turnInRound >= wyrState.players.length) {
+          document.getElementById('btn-wyr-opt-a').disabled = true;
+          document.getElementById('btn-wyr-opt-b').disabled = true;
+          document.getElementById('btn-wyr-same-question').disabled = true;
+          const banner = document.getElementById('wyr-round-banner');
+          banner.classList.remove('hidden');
+          document.getElementById('wyr-round-msg').textContent = `Ronda #${wyrState.round} completada. ¡Listas nuevas preguntas sin repetir en la vuelta!`;
+        } else {
+          loadWyrTurn();
+        }
+      }
+
+      document.getElementById('btn-wyr-same-question').addEventListener('click', () => {
+        if (!wyrState.currentQ || wyrState.turnInRound >= wyrState.players.length) return;
+        const nextIdx = getNextSameQuestionPlayerIdx();
+        if (nextIdx === -1) return showToast('Ya no hay más jugadores disponibles para repetir');
+        wyrState.sameQuestionAskedTo.add(wyrState.turnInRound);
+        wyrState.sameQuestionMode = true;
+        wyrState.turnInRound = nextIdx;
+        playTone(540, 0.1, 'sine');
+        showToast(`Misma pregunta para ${wyrState.players[nextIdx].name}`);
+        loadWyrTurn();
+      });
+
+      document.getElementById('btn-wyr-opt-a').addEventListener('click', () => pickWyrOption('A'));
+      document.getElementById('btn-wyr-opt-b').addEventListener('click', () => pickWyrOption('B'));
+
+      document.getElementById('btn-start-wyr').addEventListener('click', () => {
+        wyrState.round = 1;
+        wyrState.turnInRound = 0;
+        wyrState.picks = [];
+        wyrState.sameQuestionMode = false;
+        wyrState.sameQuestionAskedTo = new Set();
+        document.getElementById('wyr-round-banner').classList.add('hidden');
+        goScreen('wyr-play');
+        loadWyrTurn();
+      });
+
+      document.getElementById('btn-wyr-next-round').addEventListener('click', () => {
+        wyrState.round += 1;
+        wyrState.turnInRound = 0;
+        wyrState.picks = [];
+        wyrState.sameQuestionMode = false;
+        wyrState.sameQuestionAskedTo = new Set();
+        document.getElementById('wyr-round-banner').classList.add('hidden');
+        loadWyrTurn();
+      });
     })();
   </script>
 </body>
