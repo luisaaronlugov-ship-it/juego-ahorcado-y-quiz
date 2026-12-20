@@ -104,21 +104,26 @@
               Laboratorio Web · 2 a 10 Jugadores
             </span>
             <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-              ¿Qué quieres <span class="text-blue-700">jugar</span> <span class="text-emerald-600">hoy</span>?
+              Aprende, debate y <span class="text-blue-700">gana</span> en grupo
             </h1>
-            <p class="text-slate-600 font-medium text-base md:text-lg">
-              Elige un modo para abrir su menú: responde preguntas contrarreloj o reta a tus amigos en El Ahorcado.
+            <p class="text-slate-600 font-medium">
+              Elige entre Quiz de Cultura General, El Ahorcado o El Impostor para jugar en la misma pantalla.
             </p>
-            <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
               <button id="pick-game-quiz" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-left shadow-lg shadow-blue-600/20 btn-pop">
                 <div class="text-2xl mb-1">🧠</div>
                 <div class="font-black text-lg">Quiz Cultura General</div>
-                <div class="text-xs text-blue-100 font-semibold">200 preguntas · +1 / -1 · 15 para ganar</div>
+                <div class="text-xs text-blue-100 font-semibold">+1 / -1 · 15 para ganar</div>
               </button>
               <button id="pick-game-hangman" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-left shadow-lg shadow-emerald-600/20 btn-pop">
                 <div class="text-2xl mb-1">🪢</div>
                 <div class="font-black text-lg">El Ahorcado</div>
-                <div class="text-xs text-emerald-100 font-semibold">Sin tiempo · Sin puntos · Cuerda café</div>
+                <div class="text-xs text-emerald-100 font-semibold">Sin tiempo · Cuerda café</div>
+              </button>
+              <button id="pick-game-impostor" type="button" class="sm:col-span-2 lg:col-span-1 p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white text-left shadow-lg shadow-indigo-900/25 btn-pop">
+                <div class="text-2xl mb-1">🕵️</div>
+                <div class="font-black text-lg">El Impostor</div>
+                <div class="text-xs text-indigo-200 font-semibold">Sin tiempo · Infinito · Con pistas y emojis</div>
               </button>
             </div>
           </div>
@@ -127,44 +132,32 @@
           <div class="md:col-span-5 flex flex-col items-center justify-center bg-[#fef6d8] rounded-3xl p-4 border-2 border-amber-300/70">
             <svg viewBox="0 0 320 320" class="w-56 h-56 md:w-64 md:h-64 drop-shadow-md" role="img" aria-label="Mono pensante con signos de interrogación">
               <ellipse cx="160" cy="285" rx="96" ry="16" fill="#e6cfa0" opacity="0.7" />
-              <!-- Cola -->
               <path d="M210 245 C278 252, 294 205, 255 194 C232 188, 228 214, 248 216" fill="none" stroke="#6b3e26" stroke-width="11" stroke-linecap="round" />
-              <!-- Piernas -->
               <ellipse cx="110" cy="252" rx="34" ry="18" fill="#6b3e26" />
               <ellipse cx="210" cy="252" rx="34" ry="18" fill="#6b3e26" />
               <ellipse cx="105" cy="258" rx="22" ry="11" fill="#f2c6a0" />
               <ellipse cx="215" cy="258" rx="22" ry="11" fill="#f2c6a0" />
-              <!-- Cuerpo -->
               <ellipse cx="160" cy="202" rx="52" ry="58" fill="#6b3e26" />
               <ellipse cx="160" cy="208" rx="34" ry="40" fill="#f2c6a0" />
-              <!-- Brazo izquierdo rascándose la cabeza -->
               <path d="M114 176 Q84 128 118 82" fill="none" stroke="#6b3e26" stroke-width="20" stroke-linecap="round" />
               <circle cx="122" cy="76" r="16" fill="#f2c6a0" />
-              <!-- Brazo derecho -->
               <path d="M206 176 Q234 212 198 232" fill="none" stroke="#6b3e26" stroke-width="20" stroke-linecap="round" />
               <circle cx="195" cy="233" r="15" fill="#f2c6a0" />
-              <!-- Orejas -->
               <circle cx="96" cy="122" r="24" fill="#6b3e26" />
               <circle cx="96" cy="122" r="13" fill="#f2c6a0" />
               <circle cx="224" cy="122" r="24" fill="#6b3e26" />
               <circle cx="224" cy="122" r="13" fill="#f2c6a0" />
-              <!-- Cabeza -->
               <circle cx="160" cy="122" r="64" fill="#6b3e26" />
-              <!-- Rostro -->
               <ellipse cx="160" cy="134" rx="46" ry="38" fill="#f2c6a0" />
               <circle cx="141" cy="114" r="17" fill="#fffbeb" />
               <circle cx="179" cy="114" r="17" fill="#fffbeb" />
-              <!-- Ojos mirando arriba -->
               <circle cx="144" cy="108" r="7" fill="#0f172a" />
               <circle cx="176" cy="108" r="7" fill="#0f172a" />
               <circle cx="146" cy="105" r="2.5" fill="#ffffff" />
               <circle cx="178" cy="105" r="2.5" fill="#ffffff" />
-              <!-- Cejas pensativas -->
               <path d="M126 91 Q143 84 156 93" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
               <path d="M164 93 Q179 81 196 88" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
-              <!-- Boca -->
               <path d="M146 152 Q160 144 174 153" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
-              <!-- Signos de interrogación -->
               <text x="236" y="76" font-family="Inter,sans-serif" font-size="56" font-weight="900" fill="#facc15" stroke="#0f172a" stroke-width="3">?</text>
               <text x="272" y="114" font-family="Inter,sans-serif" font-size="36" font-weight="900" fill="#facc15" stroke="#0f172a" stroke-width="2.5">?</text>
             </svg>
@@ -173,7 +166,7 @@
         </div>
       </section>
 
-      <!-- PANTALLA 2: SUBMENÚ DE QUIZ (TEMA + JUGADORES) -->
+      <!-- PANTALLA 2: SUBMENÚ DE QUIZ -->
       <section id="screen-quiz-menu" class="hidden animate-pop space-y-6">
         <div class="card-surface rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -186,36 +179,34 @@
             </button>
           </div>
 
-          <!-- Temas -->
           <div id="topic-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
             <button type="button" data-topic="futbol" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
               <div class="text-2xl">⚽</div>
               <div class="font-extrabold text-slate-900 mt-1">Fútbol</div>
-              <div class="text-xs text-slate-500 font-semibold">50 preguntas</div>
+              <div class="text-xs text-slate-500 font-semibold">Preguntas rápidas</div>
             </button>
             <button type="button" data-topic="historia" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
               <div class="text-2xl">🏛️</div>
               <div class="font-extrabold text-slate-900 mt-1">Historia</div>
-              <div class="text-xs text-slate-500 font-semibold">50 preguntas</div>
+              <div class="text-xs text-slate-500 font-semibold">Preguntas rápidas</div>
             </button>
             <button type="button" data-topic="geografia" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
               <div class="text-2xl">🌎</div>
               <div class="font-extrabold text-slate-900 mt-1">Geografía</div>
-              <div class="text-xs text-slate-500 font-semibold">50 preguntas</div>
+              <div class="text-xs text-slate-500 font-semibold">Preguntas rápidas</div>
             </button>
             <button type="button" data-topic="famosos" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
               <div class="text-2xl">⭐</div>
               <div class="font-extrabold text-slate-900 mt-1">Famosos</div>
-              <div class="text-xs text-slate-500 font-semibold">50 preguntas</div>
+              <div class="text-xs text-slate-500 font-semibold">Preguntas rápidas</div>
             </button>
             <button type="button" data-topic="mixto" class="topic-card col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50/60 hover:border-emerald-600 text-left btn-pop">
               <div class="text-2xl">🎲</div>
               <div class="font-extrabold text-emerald-900 mt-1">Mixto</div>
-              <div class="text-xs text-emerald-700 font-semibold">200 preguntas</div>
+              <div class="text-xs text-emerald-700 font-semibold">Todos los temas</div>
             </button>
           </div>
 
-          <!-- Jugadores compartidos -->
           <div class="border-t border-slate-200 pt-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="font-extrabold text-slate-900 text-lg">Jugadores (<span id="players-count-label">2</span>/10)</h3>
@@ -249,7 +240,6 @@
             </div>
           </div>
 
-          <!-- Barra de temporizador -->
           <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
             <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-blue-600 transition-all duration-100" style="width: 100%;"></div>
           </div>
@@ -266,7 +256,6 @@
           </div>
         </div>
 
-        <!-- Marcador de jugadores -->
         <div class="card-surface rounded-3xl p-5">
           <div class="flex items-center justify-between mb-3">
             <h3 class="font-extrabold text-slate-900">Marcador (Meta: 15 puntos)</h3>
@@ -290,7 +279,7 @@
         </div>
       </section>
 
-      <!-- PANTALLA 5: MENÚ DE EL AHORCADO (ELEGIR QUIÉN PONE PALABRA + JUGADORES) -->
+      <!-- PANTALLA 5: MENÚ DE EL AHORCADO -->
       <section id="screen-hangman-menu" class="hidden animate-pop space-y-6">
         <div class="card-surface rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -348,18 +337,13 @@
           </div>
 
           <div class="grid md:grid-cols-12 gap-6 items-center">
-            <!-- Dibujo SVG no explícito con cuerda café -->
             <div class="md:col-span-5 flex flex-col items-center bg-[#fef6d8] rounded-3xl p-4 border-2 border-amber-200">
               <svg viewBox="0 0 240 240" class="w-48 h-48" role="img" aria-label="Dibujo de El Ahorcado">
-                <!-- Base y poste -->
                 <line x1="30" y1="216" x2="155" y2="216" stroke="#334155" stroke-width="8" stroke-linecap="round" />
                 <line x1="75" y1="216" x2="75" y2="28" stroke="#334155" stroke-width="8" stroke-linecap="round" />
                 <line x1="75" y1="28" x2="165" y2="28" stroke="#334155" stroke-width="8" stroke-linecap="round" />
-                <!-- Cuerda café -->
                 <line x1="165" y1="28" x2="165" y2="66" stroke="#78350f" stroke-width="6" stroke-linecap="round" />
                 <circle cx="165" cy="70" r="6" fill="none" stroke="#92400e" stroke-width="3" />
-
-                <!-- 6 partes progresivas no explícitas -->
                 <circle id="hm-part-1" cx="165" cy="96" r="20" fill="none" stroke="#1d4ed8" stroke-width="5" class="hidden" />
                 <line id="hm-part-2" x1="165" y1="116" x2="165" y2="166" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round" class="hidden" />
                 <line id="hm-part-3" x1="165" y1="130" x2="140" y2="152" stroke="#059669" stroke-width="5" stroke-linecap="round" class="hidden" />
@@ -370,14 +354,10 @@
               <div id="hm-mistakes-label" class="text-sm font-extrabold text-slate-700">Errores: 0 / 6</div>
             </div>
 
-            <!-- Palabra y teclado -->
             <div class="md:col-span-7 space-y-5">
               <div id="hm-word-slots" class="flex flex-wrap justify-center md:justify-start gap-2 min-h-[56px]"></div>
-
               <div id="hm-status-banner" class="hidden p-4 rounded-2xl font-extrabold text-sm"></div>
-
               <div id="hm-keyboard" class="grid grid-cols-7 sm:grid-cols-9 gap-1.5"></div>
-
               <div class="space-y-1.5">
                 <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Letras usadas</div>
                 <div id="hm-used-letters" class="flex flex-wrap gap-1.5 min-h-[32px]"></div>
@@ -386,84 +366,180 @@
           </div>
         </div>
       </section>
+
+      <!-- PANTALLA 7: MENÚ DE EL IMPOSTOR -->
+      <section id="screen-impostor-menu" class="hidden animate-pop space-y-6">
+        <div class="card-surface rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Menú de El Impostor</h2>
+              <p class="text-slate-600 text-sm font-medium">Sin tiempo · Sin puntuación · Infinito · Pica cada jugador para ver su rol</p>
+            </div>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">
+              ← Cambiar juego
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-lg">1. Elige un tema</h3>
+            <div id="imp-topic-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <button type="button" data-imp-topic="mixto" class="imp-topic-card p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:border-emerald-600 text-left btn-pop">
+                <div class="text-xl">🎲</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Mixto</div>
+              </button>
+              <button type="button" data-imp-topic="deportes" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">⚽</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Deportes</div>
+              </button>
+              <button type="button" data-imp-topic="comida" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">🍕</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Comida</div>
+              </button>
+              <button type="button" data-imp-topic="objetos" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">📦</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Objetos</div>
+              </button>
+              <button type="button" data-imp-topic="nombres" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">🧑</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Nombres</div>
+              </button>
+              <button type="button" data-imp-topic="juegos" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">🎮</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Juegos</div>
+              </button>
+              <button type="button" data-imp-topic="animales" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">🐶</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Animales</div>
+              </button>
+              <button type="button" data-imp-topic="lugares" class="imp-topic-card p-3.5 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-xl">🏖️</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Lugares</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-5 space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-lg">2. Elige la dificultad (palabra y pista)</h3>
+            <div id="imp-difficulty-grid" class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-imp-diff="facil" class="imp-diff-card p-3.5 rounded-2xl border-2 border-emerald-300 bg-emerald-50/70 hover:border-emerald-600 text-left btn-pop">
+                <div class="text-lg">🟢</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Fácil</div>
+                <div class="text-[11px] font-semibold text-emerald-700">Pista suave</div>
+              </button>
+              <button type="button" data-imp-diff="medio" class="imp-diff-card p-3.5 rounded-2xl border-2 border-amber-200 bg-white hover:border-amber-500 text-left btn-pop">
+                <div class="text-lg">🟡</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Medio</div>
+                <div class="text-[11px] font-semibold text-amber-700">Pista ambigua</div>
+              </button>
+              <button type="button" data-imp-diff="dificil" class="imp-diff-card p-3.5 rounded-2xl border-2 border-rose-200 bg-white hover:border-rose-600 text-left btn-pop">
+                <div class="text-lg">🔴</div>
+                <div class="font-extrabold text-slate-900 text-sm mt-0.5">Difícil</div>
+                <div class="text-[11px] font-semibold text-rose-700">Pista abstracta</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-slate-900 text-lg">3. Jugadores (<span id="imp-players-count">2</span>/10 · mín. 3)</h3>
+              <div class="flex items-center gap-2">
+                <button id="imp-remove-player" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="imp-add-player" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-pop">+ Agregar</button>
+              </div>
+            </div>
+            <div id="imp-players-list" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="btn-start-impostor" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-slate-800 to-indigo-800 hover:from-slate-900 hover:to-indigo-900 text-white font-black text-lg shadow-lg btn-pop">
+              ¡Iniciar Ronda de El Impostor!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 8: PARTIDA DE EL IMPOSTOR -->
+      <section id="screen-impostor-play" class="hidden animate-pop space-y-5">
+        <div class="card-surface rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span id="imp-play-topic" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-extrabold text-xs uppercase">Mixto</span>
+                <span id="imp-play-diff" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs uppercase">Fácil</span>
+                <span class="text-xs font-extrabold text-emerald-700">Ronda #<span id="imp-round-num">1</span> · Sin tiempo</span>
+              </div>
+              <p class="text-sm font-bold text-slate-600 mt-1">Pica tu nombre en secreto para ver si eres tripulante o impostor.</p>
+            </div>
+            <button type="button" data-go-screen="impostor-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">
+              ← Menú
+            </button>
+          </div>
+
+          <div id="imp-player-cards" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+
+          <div id="imp-table-section" class="hidden space-y-3 pt-2">
+            <div class="text-center space-y-1">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold text-xs uppercase tracking-wider">
+                ✓ Todos listos · ¡A debatir y votar!
+              </span>
+              <p id="imp-vote-hint" class="text-xs font-bold text-slate-600">Pica el botón Votar debajo de un jugador en la mesa.</p>
+            </div>
+            <div class="relative mx-auto w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+              <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-gradient-to-br from-amber-700 via-amber-800 to-amber-900 border-8 border-amber-600/80 shadow-2xl flex flex-col items-center justify-center text-amber-50 p-3 text-center">
+                <div class="text-3xl mb-1">🕵️</div>
+                <div class="font-black text-xs uppercase tracking-wider text-amber-200">Mesa de Debate</div>
+                <div id="imp-table-topic" class="text-[11px] font-bold text-white/90 mt-0.5">Mixto</div>
+              </div>
+              <div id="imp-table-seats" class="absolute inset-0"></div>
+            </div>
+          </div>
+
+          <div id="imp-reveal-box" class="hidden p-5 rounded-3xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white text-center space-y-2 shadow-xl">
+            <div id="imp-reveal-cheer" class="inline-block px-4 py-1.5 rounded-full text-2xl sm:text-3xl font-black tracking-wide"></div>
+            <div id="imp-reveal-result-sub" class="text-sm font-bold text-indigo-100"></div>
+            <div id="imp-reveal-emoji" class="text-5xl pt-1">🕵️</div>
+            <div class="text-xs font-extrabold uppercase tracking-widest text-rose-300">¡El impostor era!</div>
+            <div id="imp-reveal-name" class="text-3xl font-black"></div>
+            <div class="text-sm font-semibold text-indigo-200">
+              Categoría: <strong id="imp-reveal-category" class="text-amber-300"></strong> · Palabra secreta: <strong id="imp-reveal-word" class="text-emerald-300"></strong>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button id="btn-imp-reveal" type="button" class="px-7 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-base shadow-lg btn-pop">
+              🚨 Revelar al Impostor
+            </button>
+            <button id="btn-imp-next-round" type="button" class="px-7 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow-lg btn-pop">
+              🔄 Nueva Ronda
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Modal privado para ver rol de El Impostor -->
+      <div id="imp-role-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="card-surface rounded-3xl p-6 max-w-md w-full text-center space-y-4 animate-pop">
+          <div id="imp-modal-player-emoji" class="text-5xl">😎</div>
+          <h3 id="imp-modal-player-name" class="text-2xl font-black text-slate-900">Jugador</h3>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            Categoría: <span id="imp-modal-category" class="text-indigo-700">Mixto</span>
+          </div>
+          <div id="imp-modal-role-card" class="p-5 rounded-2xl space-y-1.5 bg-emerald-100 border-2 border-emerald-300 text-emerald-950">
+            <div id="imp-modal-role-title" class="text-xl font-black">✅ NO ERES IMPOSTOR</div>
+            <div id="imp-modal-role-sub" class="text-xs font-bold uppercase tracking-wide opacity-80">La palabra secreta es:</div>
+            <div id="imp-modal-secret" class="text-2xl font-black">---</div>
+          </div>
+          <button id="btn-imp-close-modal" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm btn-pop">
+            Ocultar y pasar →
+          </button>
+        </div>
+      </div>
     </main>
   </div>
 
   <script>
-    // ==================== SONIDOS (WEB AUDIO API + POP) ====================
-    const SoundFX = (() => {
-      let ctx = null;
-      let lastPop = 0;
+    const PLAYER_EMOJIS = ['😎', '🦊', '🐼', '🐸', '🐯', '🦁', '🐙', '🦄', '🤖', '👻'];
 
-      function ensureCtx() {
-        if (!state.soundEnabled) return null;
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return null;
-          ctx = new AudioCtx();
-        }
-        if (ctx.state === 'suspended') {
-          ctx.resume().catch(() => {});
-        }
-        return ctx;
-      }
-
-      function tone(freq, duration, type = 'sine', gainVal = 0.08, delay = 0) {
-        const c = ensureCtx();
-        if (!c) return;
-        const now = c.currentTime + delay;
-        const osc = c.createOscillator();
-        const gain = c.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.001, now);
-        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.012);
-        gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-        osc.connect(gain);
-        gain.connect(c.destination);
-        osc.start(now);
-        osc.stop(now + duration + 0.02);
-      }
-
-      return {
-        pop() {
-          const now = performance.now();
-          if (now - lastPop < 55) return;
-          lastPop = now;
-          const c = ensureCtx();
-          if (!c) return;
-          const t = c.currentTime;
-          const osc = c.createOscillator();
-          const gain = c.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(360, t);
-          osc.frequency.exponentialRampToValueAtTime(640, t + 0.065);
-          gain.gain.setValueAtTime(0.09, t);
-          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
-          osc.connect(gain);
-          gain.connect(c.destination);
-          osc.start(t);
-          osc.stop(t + 0.08);
-        },
-        tick(urgent = false) {
-          tone(urgent ? 880 : 620, 0.05, 'triangle', urgent ? 0.08 : 0.04);
-        },
-        correct() {
-          tone(523.25, 0.12, 'triangle', 0.09, 0);
-          tone(659.25, 0.14, 'triangle', 0.09, 0.08);
-          tone(783.99, 0.22, 'triangle', 0.1, 0.16);
-        },
-        wrong() {
-          tone(220, 0.18, 'sawtooth', 0.07, 0);
-          tone(165, 0.24, 'sawtooth', 0.07, 0.12);
-        },
-        win() {
-          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.22, 'triangle', 0.1, i * 0.1));
-        }
-      };
-    })();
-
-    // ==================== BANCO DE 200 PREGUNTAS (4 TEMAS x 50) ====================
     const TOPIC_LABELS = {
       futbol: 'Fútbol',
       historia: 'Historia',
@@ -472,80 +548,296 @@
       mixto: 'Mixto'
     };
 
+    const IMP_TOPIC_LABELS = {
+      mixto: 'Mixto',
+      deportes: 'Deportes',
+      comida: 'Comida',
+      objetos: 'Objetos',
+      nombres: 'Nombres',
+      juegos: 'Juegos',
+      animales: 'Animales',
+      lugares: 'Lugares'
+    };
+
+    const IMP_DIFF_LABELS = {
+      facil: 'Fácil',
+      medio: 'Medio',
+      dificil: 'Difícil'
+    };
+
     const RAW_TOPICS = {
       futbol: [
-        ["¿Qué país ha ganado más Copas Mundiales de la FIFA?", "Brasil", "Argentina", "Alemania"],
-        ["¿En qué año se jugó el primer Mundial de la FIFA?", "1930", "1928", "1934"],
-        ["¿Qué club tiene más títulos de Champions League?", "Real Madrid", "AC Milan", "Bayern Múnich"],
-        ["¿Cuántos jugadores por equipo inician en cancha?", "11", "9", "10"],
-        ["¿Quién ganó el Mundial de Qatar 2022?", "Argentina", "Francia", "Croacia"],
-        ["¿A quién le dicen 'O Rei'?", "Pelé", "Maradona", "Ronaldo"],
-        ["¿Cuál es el estadio del Liverpool FC?", "Anfield", "Goodison Park", "Wembley"],
-        ["¿Cuánto dura un partido oficial sin agregado?", "90 minutos", "60 minutos", "120 minutos"],
-        ["¿A cuántos metros está el penal de la portería?", "11 metros", "9 metros", "16 metros"],
-        ["¿Quién anotó 'La Mano de Dios'?", "Diego Maradona", "Pelé", "Zidane"],
-        ["¿Qué tarjeta expulsa a un jugador?", "Roja", "Amarilla", "Azul"],
-        ["¿Cómo se llama la primera división de España?", "LaLiga", "Premier League", "Serie A"],
-        ["¿Qué país organizó los mundiales de 1970 y 1986?", "México", "Brasil", "Argentina"],
-        ["¿En qué país nació Lionel Messi?", "Argentina", "Brasil", "Uruguay"],
-        ["¿En qué país nació Cristiano Ronaldo?", "Portugal", "España", "Brasil"]
+        ['¿Qué selección ganó el Mundial de Qatar 2022?', 'Argentina', 'Francia', 'Brasil'],
+        ['¿Cuántos jugadores por equipo inician en cancha?', '11', '9', '7'],
+        ['¿Qué club ha ganado más Champions League?', 'Real Madrid', 'Milan', 'Bayern Múnich'],
+        ['¿Cada cuántos años se juega el Mundial?', '4 años', '2 años', '3 años'],
+        ['¿En qué país se jugó el Mundial 2010?', 'Sudáfrica', 'Alemania', 'Rusia']
       ],
       historia: [
-        ["¿En qué año terminó la Segunda Guerra Mundial?", "1945", "1943", "1948"],
-        ["¿Quién fue el primer presidente de México?", "Guadalupe Victoria", "Agustín de Iturbide", "Vicente Guerrero"],
-        ["¿En qué año llegó Cristóbal Colón a América?", "1492", "1498", "1519"],
-        ["¿Qué civilización construyó las pirámides de Giza?", "Egipcia", "Romana", "Babilónica"],
-        ["¿En qué año cayó el Muro de Berlín?", "1989", "1985", "1991"],
-        ["¿Dónde nacieron los Juegos Olímpicos antiguos?", "Olimpia", "Esparta", "Atenas"],
-        ["¿Quién impulsó la imprenta moderna en Europa?", "Johannes Gutenberg", "Leonardo da Vinci", "Galileo"],
-        ["¿Qué imperio construyó Machu Picchu?", "Inca", "Mexica", "Olmeca"],
-        ["¿En qué año inició la Revolución Francesa?", "1789", "1776", "1804"],
-        ["¿Quién fue el primer humano en viajar al espacio?", "Yuri Gagarin", "Neil Armstrong", "Buzz Aldrin"],
-        ["¿Quién lideró la independencia pacífica de la India?", "Mahatma Gandhi", "Nehru", "Bose"],
-        ["¿En qué año se hundió el Titanic?", "1912", "1908", "1918"],
-        ["¿Qué ciudad fue sepultada por el Vesubio?", "Pompeya", "Herculano", "Cartago"],
-        ["¿En qué año empezó la Primera Guerra Mundial?", "1914", "1912", "1918"],
-        ["¿A quién se le llama 'El Libertador'?", "Simón Bolívar", "San Martín", "O'Higgins"]
+        ['¿En qué año cayó el Muro de Berlín?', '1989', '1991', '1969'],
+        ['¿Quién pintó la Mona Lisa?', 'Leonardo da Vinci', 'Miguel Ángel', 'Picasso'],
+        ['¿En qué continente nació la escritura cuneiforme?', 'Asia', 'África', 'Europa'],
+        ['¿En qué año llegó Colón a América?', '1492', '1519', '1453'],
+        ['¿Qué civilización construyó Machu Picchu?', 'Inca', 'Maya', 'Azteca']
       ],
       geografia: [
-        ["¿Cuál es el país más grande por superficie?", "Rusia", "Canadá", "China"],
-        ["¿Cuál es el río más caudaloso del mundo?", "Río Amazonas", "Río Nilo", "Río Yangtsé"],
-        ["¿Cuál es la capital de Japón?", "Tokio", "Kioto", "Osaka"],
-        ["¿En qué continente está el desierto del Sahara?", "África", "Asia", "Oceanía"],
-        ["¿Cuál es la montaña más alta sobre el nivel del mar?", "Monte Everest", "K2", "Mont Blanc"],
-        ["¿Cuál es el océano más grande de la Tierra?", "Pacífico", "Atlántico", "Índico"],
-        ["¿Cuál es la capital de Canadá?", "Ottawa", "Toronto", "Vancouver"],
-        ["¿Qué país tiene forma de bota en el mapa?", "Italia", "Portugal", "Grecia"],
-        ["¿Qué país es el más poblado del mundo?", "India", "China", "Estados Unidos"],
-        ["¿En qué país está Machu Picchu?", "Perú", "Bolivia", "Ecuador"],
-        ["¿Cuál es la capital de Australia?", "Canberra", "Sídney", "Melbourne"],
-        ["¿Cuál es el estado más grande de México?", "Chihuahua", "Sonora", "Coahuila"],
-        ["¿Cuál es la capital de Brasil?", "Brasilia", "Río de Janeiro", "São Paulo"],
-        ["¿Cuál es el país más pequeño del mundo?", "Ciudad del Vaticano", "Mónaco", "San Marino"],
-        ["¿Qué estrecho separa Europa de África?", "Gibraltar", "Bering", "Magallanes"]
+        ['¿Cuál es el océano más grande?', 'Pacífico', 'Atlántico', 'Índico'],
+        ['¿Cuál es la capital de Canadá?', 'Ottawa', 'Toronto', 'Vancouver'],
+        ['¿En qué país está el Monte Fuji?', 'Japón', 'China', 'Corea del Sur'],
+        ['¿Cuál es el río más caudaloso del mundo?', 'Amazonas', 'Nilo', 'Danubio'],
+        ['¿Qué país tiene más población?', 'India', 'China', 'Estados Unidos']
       ],
       famosos: [
-        ["¿Quién es la 'Diva de la Banda'?", "Jenni Rivera", "Ana Gabriel", "Paquita la del Barrio"],
-        ["¿Quién interpreta a Iron Man en el MCU?", "Robert Downey Jr.", "Chris Evans", "Mark Ruffalo"],
-        ["¿Quién es conocida como la 'Reina del Pop'?", "Madonna", "Cher", "Cyndi Lauper"],
-        ["¿Quién protagonizó 'Titanic' junto a Kate Winslet?", "Leonardo DiCaprio", "Brad Pitt", "Matt Damon"],
-        ["¿Quién lanzó 'Un Verano Sin Ti'?", "Bad Bunny", "Ozuna", "J Balvin"],
-        ["¿Quién formuló la relatividad general?", "Albert Einstein", "Nikola Tesla", "Max Planck"],
-        ["¿Quién interpretó a Harry Potter en el cine?", "Daniel Radcliffe", "Rupert Grint", "Elijah Wood"],
-        ["¿Quién canta 'Hawái'?", "Maluma", "Sebastián Yatra", "Camilo"],
-        ["¿Quién protagonizó 'No se aceptan devoluciones'?", "Eugenio Derbez", "Diego Luna", "Omar Chaparro"],
-        ["¿Quién pintó 'La noche estrellada'?", "Vincent van Gogh", "Claude Monet", "Salvador Dalí"],
-        ["¿Cómo se llaman las fans de Taylor Swift?", "Swifties", "Arianators", "Hive"],
-        ["¿Quién creó 'Los Simpson'?", "Matt Groening", "Seth MacFarlane", "Trey Parker"],
-        ["¿Quién dirigió 'Pulp Fiction'?", "Quentin Tarantino", "Martin Scorsese", "Ridley Scott"],
-        ["¿Quién protagonizó 'Barbie' (2023)?", "Margot Robbie", "Anne Hathaway", "Emma Stone"],
-        ["¿Quién pintó el 'Guernica'?", "Pablo Picasso", "Joan Miró", "Francisco de Goya"]
+        ['¿Quién interpretó a Iron Man en el MCU?', 'Robert Downey Jr.', 'Chris Evans', 'Tom Holland'],
+        ['¿Qué cantante es conocida como la Reina del Pop?', 'Madonna', 'Beyoncé', 'Rihanna'],
+        ['¿Quién escribió Cien años de soledad?', 'Gabriel García Márquez', 'Jorge Luis Borges', 'Mario Vargas Llosa'],
+        ['¿Quién dirigió Titanic?', 'James Cameron', 'Steven Spielberg', 'Christopher Nolan'],
+        ['¿Quién compuso la Novena Sinfonía?', 'Beethoven', 'Mozart', 'Bach']
       ]
     };
 
-    // ==================== ESTADO GLOBAL ====================
+    const SoundFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!state.soundEnabled) return null;
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+          }
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+          return ctx;
+        } catch (_) {
+          return null;
+        }
+      }
+      function tone(freq, duration = 0.12, type = 'sine', delay = 0, gainPeak = 0.12) {
+        const c = getCtx();
+        if (!c) return;
+        try {
+          const now = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (_) {}
+      }
+      return {
+        pop: () => tone(520, 0.06, 'triangle', 0, 0.08),
+        tick: (urgent = false) => tone(urgent ? 880 : 660, 0.05, 'square', 0, urgent ? 0.06 : 0.04),
+        correct: () => { tone(523.25, 0.1, 'triangle', 0, 0.12); tone(659.25, 0.14, 'triangle', 0.08, 0.12); },
+        wrong: () => { tone(240, 0.18, 'sawtooth', 0, 0.09); tone(180, 0.22, 'sawtooth', 0.12, 0.08); },
+        win: () => { tone(523.25, 0.12, 'triangle', 0, 0.12); tone(659.25, 0.12, 'triangle', 0.11, 0.12); tone(783.99, 0.25, 'triangle', 0.22, 0.14); },
+        impostorReveal: () => {
+          tone(196, 0.25, 'sawtooth', 0, 0.1);
+          tone(233.08, 0.25, 'sawtooth', 0.2, 0.1);
+          tone(293.66, 0.45, 'sawtooth', 0.42, 0.12);
+        }
+      };
+    })();
+
+    const IMPOSTOR_WORDS = {
+      deportes: [
+        ['Fútbol', 'Se juega en grupo', 'Tiene reglas de tiempo', 'Ritmo y estrategia'],
+        ['Béisbol', 'Paciencia en el campo', 'Turnos alternados', 'Silencio y tensión'],
+        ['Natación', 'Sin contacto físico', 'Control del aire', 'Resistencia pura'],
+        ['Baloncesto', 'Marcador alto', 'Transiciones rápidas', 'Altura y reflejos'],
+        ['Tenis', 'Duelo uno a uno', 'Paciencia y ángulo', 'Rebote constante'],
+        ['Boxeo', 'Disciplina individual', 'Distancia y guardia', 'Respiración bajo presión'],
+        ['Voleibol', 'Coordinación total', 'Reflejos en el aire', 'Secuencia rápida'],
+        ['Golf', 'Calma absoluta', 'Cálculo y viento', 'Precisión milimétrica'],
+        ['Ciclismo', 'Avance continuo', 'Cadencia y desgaste', 'Estrategia de ruta'],
+        ['Atletismo', 'Medición exacta', 'Impulso y técnica', 'Límite personal'],
+        ['Rugby', 'Avance colectivo', 'Choque controlado', 'Territorio y empuje'],
+        ['Surf', 'Depende del clima', 'Lectura del entorno', 'Equilibrio inestable'],
+        ['Patinaje', 'Desplazamiento fluido', 'Centro de gravedad', 'Postura y giro'],
+        ['Karate', 'Forma y control', 'Concentración previa', 'Impacto medido'],
+        ['Judo', 'Aprovechar la fuerza', 'Contacto cercano', 'Palanca y caída'],
+        ['Esgrima', 'Distancia y engaño', 'Finta en segundos', 'Reglamento estricto'],
+        ['Bádminton', 'Cambios bruscos', 'Trayectoria impredecible', 'Agilidad de muñeca'],
+        ['Hockey', 'Velocidad en bloque', 'Ángulos cerrados', 'Protección y lectura'],
+        ['Ping pong', 'Espacio reducido', 'Efectos invisibles', 'Reacción instantánea'],
+        ['Escalada', 'Confianza y agarre', 'Ruta mental', 'Ascenso pausado'],
+        ['Remo', 'Compás compartido', 'Esfuerzo sostenido', 'Inercia en el agua'],
+        ['Tiro con arco', 'Quietud total', 'Respiración controlada', 'Margen mínimo'],
+        ['Lucha libre', 'Espectáculo y técnica', 'Tensión en el tapiz', 'Coreografía y fuerza'],
+        ['Snowboard', 'Inclinación y filo', 'Terreno variable', 'Descenso libre'],
+        ['Boliche', 'Rutina repetitiva', 'Línea imaginaria', 'Peso y giro']
+      ],
+      comida: [
+        ['Pizza', 'Se comparte al centro', 'Contraste de texturas', 'Tradición de reunión'],
+        ['Tacos', 'Se arma al gusto', 'Pequeño pero llenador', 'Sabor directo'],
+        ['Hamburguesa', 'Clásico de antojo', 'Capas que se combinan', 'Práctico con las manos'],
+        ['Helado', 'Momento pasajero', 'Contraste térmico', 'Dulce de tarde'],
+        ['Sushi', 'Presentación cuidada', 'Bocado medido', 'Equilibrio sutil'],
+        ['Cereal', 'Rutina matutina', 'Crujido rápido', 'Simple y familiar'],
+        ['Pasta', 'Reconfortante', 'Absorbe salsas', 'Porción generosa'],
+        ['Sopa', 'Calma en el plato', 'Temperatura clave', 'Inicio de mesa'],
+        ['Ensalada', 'Ligereza', 'Frescura y contraste', 'Acompañamiento versátil'],
+        ['Pan dulce', 'Acompaña charlas', 'Aroma de horno', 'Antojo de sobremesa'],
+        ['Quesadilla', 'Calor rápido', 'Borde dorado', 'Sencillez casera'],
+        ['Pollo frito', 'Crujiente por fuera', 'Se disfruta caliente', 'Sabor intenso'],
+        ['Arroz', 'Base neutra', 'Rinde mucho', 'Presente en mil culturas'],
+        ['Hot dog', 'De paso', 'Directo y sin cubiertos', 'Puesto clásico'],
+        ['Burrito', 'Todo en uno', 'Compacto y pesado', 'Viajero'],
+        ['Ceviche', 'Acidez marcada', 'Frescura marina', 'Sin cocción al fuego'],
+        ['Pastel', 'Marca ocasiones', 'Capas y dulzor', 'Se comparte en trozos'],
+        ['Galletas', 'Pequeñas y adictivas', 'Ideales para picar', 'Textura seca'],
+        ['Nachos', 'Botana de grupo', 'Crujido y cobertura', 'Difícil parar'],
+        ['Tamales', 'Paciencia al preparar', 'Envuelto con misterio', 'Sabor profundo'],
+        ['Flan', 'Suave al corte', 'Final clásico', 'Dulce quemado'],
+        ['Papas fritas', 'Acompañante universal', 'Sal y crocancia', 'Siempre sobra poco'],
+        ['Croissant', 'Capas delicadas', 'Miga aireada', 'Desayuno lento'],
+        ['Gelatina', 'Ligera y fría', 'Movimiento peculiar', 'Postre de infancia'],
+        ['Sandwich', 'Resolutivo', 'Dos tapas', 'Cualquier hora']
+      ],
+      objetos: [
+        ['Celular', 'Puerta a todo', 'Hábito constante', 'Brillo en el bolsillo'],
+        ['Llaves', 'Abren y cierran', 'Ruido familiar', 'Pequeño peso diario'],
+        ['Reloj', 'Marca límites', 'Mirada rápida', 'Precisión silenciosa'],
+        ['Lentes', 'Cambia el enfoque', 'Marco y claridad', 'Casi invisible al usarlo'],
+        ['Mochila', 'Carga el día', 'Reparte el peso', 'Compañera de ruta'],
+        ['Cuchara', 'Herramienta de mesa', 'Curva útil', 'Cotidiano'],
+        ['Lámpara', 'Vence la sombra', 'Ambiente cálido', 'Punto de luz'],
+        ['Paraguas', 'Prevención', 'Se despliega', 'Aliado gris'],
+        ['Cepillo', 'Mantenimiento', 'Pasadas repetidas', 'Cuidado personal'],
+        ['Almohada', 'Descanso', 'Soporte suave', 'Final del día'],
+        ['Espejo', 'Reflejo exacto', 'Superficie engañosa', 'Vanidad o control'],
+        ['Tijeras', 'Corte limpio', 'Dos mitades unidas', 'Precisión manual'],
+        ['Cuaderno', 'Memoria en blanco', 'Hojas acumuladas', 'Ideas sueltas'],
+        ['Botella', 'Contenedor', 'Tapa y traslado', 'Hidratación'],
+        ['Audífonos', 'Aislamiento', 'Sonido cercano', 'Burbujas privadas'],
+        ['Control remoto', 'Distancia', 'Botones gastados', 'Decisión desde el sofá'],
+        ['Candado', 'Seguridad', 'Resistencia metálica', 'Confianza condicionada'],
+        ['Cartera', 'Resguardo', 'Pliegues y tarjetas', 'Identidad diaria'],
+        ['Silla', 'Soporte', 'Pausa obligatoria', 'Cuatro apoyos'],
+        ['Martillo', 'Impacto', 'Fuerza concentrada', 'Golpe seco'],
+        ['Peine', 'Orden', 'Dientes finos', 'Rutina rápida'],
+        ['Toalla', 'Absorción', 'Textura mullida', 'Después del agua'],
+        ['Maleta', 'Partida', 'Espacio limitado', 'Preparativos'],
+        ['Encendedor', 'Chispa', 'Pequeña llama', 'Riesgo controlado'],
+        ['Vaso', 'Recipiente', 'Transparencia', 'Sobremesa']
+      ],
+      nombres: [
+        ['Sofía', 'Suena clásico', 'Corto y claro', 'Elegancia simple'],
+        ['Mateo', 'Muy escuchado', 'Cercano', 'Fácil de recordar'],
+        ['Diego', 'Carácter firme', 'Breve', 'Tradicional'],
+        ['Camila', 'Ritmo suave', 'Común en aulas', 'Amigable'],
+        ['Emiliano', 'Presencia larga', 'Sonoro', 'Clásico moderno'],
+        ['Valentina', 'Con fuerza', 'Extenso', 'Muy popular'],
+        ['Lucas', 'Directo', 'Sin adornos', 'Ligero'],
+        ['Valeria', 'Armonioso', 'Conocido', 'Versátil'],
+        ['Sebastián', 'Formal y cercano', 'Largo', 'Con peso'],
+        ['Isabella', 'Detalle marcado', 'Melódico', 'Distintivo'],
+        ['Alejandro', 'De toda la vida', 'Amplio', 'Histórico'],
+        ['Martina', 'Fresco', 'Tres golpes', 'Actual'],
+        ['Daniel', 'Sobrio', 'Atemporal', 'Tranquilo'],
+        ['Lucía', 'Brillo en el nombre', 'Breve', 'Suave'],
+        ['Andrés', 'Sencillo', 'Firme', 'De barrio o ciudad'],
+        ['Renata', 'Distinto', 'Con eco', 'Moderno'],
+        ['Tomás', 'Compacto', 'Clásico', 'Sin rodeos'],
+        ['Ximena', 'Inicial llamativa', 'Fluido', 'Conocido'],
+        ['Bruno', 'Seco y fuerte', 'Corto', 'Poco adornado'],
+        ['Elena', 'Discreto', 'Antiguo', 'Sereno'],
+        ['Gabriel', 'Sonoridad grave', 'Tradicional', 'Amplio'],
+        ['Paula', 'Directo', 'Suave', 'Fácil'],
+        ['Hugo', 'Mínimo', 'Contundente', 'Breve'],
+        ['Victoria', 'Con intención', 'Largo', 'Clásico'],
+        ['Nicolás', 'Conocido', 'Marcado', 'Versátil']
+      ],
+      juegos: [
+        ['Minecraft', 'Creatividad libre', 'Mundo infinito', 'Construcción bloque a bloque'],
+        ['Ajedrez', 'Silencio mental', 'Anticipación', 'Tablero eterno'],
+        ['Lotería', 'Suerte y atención', 'Voz cantante', 'Mesa familiar'],
+        ['UNO', 'Giros inesperados', 'Ritmo de cartas', 'Tensión al final'],
+        ['Roblox', 'Muchos mundos', 'Comunidad enorme', 'Variedad constante'],
+        ['Escondidas', 'Espacio conocido', 'Silencio y espera', 'Infancia'],
+        ['Dominó', 'Cálculo y bloqueo', 'Golpes en la mesa', 'Parejas'],
+        ['Monopoly', 'Negociación', 'Subidas y caídas', 'Paciencia larga'],
+        ['Mario Kart', 'Caos amistoso', 'Curvas y golpes', 'Finales impredecibles'],
+        ['FIFA', 'Rivalidad directa', 'Marcador', 'Táctica rápida'],
+        ['Tetris', 'Orden bajo presión', 'Encaje', 'Sin descanso'],
+        ['Pac-Man', 'Persecución', 'Pasillos', 'Clásico eterno'],
+        ['Damas', 'Avance diagonal', 'Capturas', 'Simple pero serio'],
+        ['Memorama', 'Retención', 'Descubrir', 'Paciencia visual'],
+        ['Jenga', 'Pulso', 'Riesgo creciente', 'Silencio tenso'],
+        ['Pictionary', 'Interpretación', 'Trazo rápido', 'Risas por error'],
+        ['Charadas', 'Expresión', 'Sin palabras', 'Improvisación'],
+        ['Piedra papel o tijera', 'Instante', 'Psicología rápida', 'Azar aparente'],
+        ['Among Us', 'Desconfianza', 'Conversación', 'Coartadas'],
+        ['Fortnite', 'Supervivencia', 'Zona que cierra', 'Reflejos'],
+        ['Snake', 'Crecimiento', 'Espacio que falta', 'Minimalista'],
+        ['Bingo', 'Escucha', 'Tachar', 'Esperanza'],
+        ['Twister', 'Flexibilidad', 'Enredo', 'Risas garantizadas'],
+        ['Zelda', 'Exploración', 'Misterio', 'Viaje'],
+        ['Pokémon', 'Colección', 'Decisiones', 'Aventura']
+      ],
+      animales: [
+        ['Perro', 'Compañía', 'Instinto social', 'Lealtad'],
+        ['Gato', 'Independencia', 'Observación', 'Sigilo'],
+        ['Delfín', 'Curiosidad', 'Movimiento', 'Sociable'],
+        ['Elefante', 'Memoria', 'Presencia', 'Pausado'],
+        ['Águila', 'Altura', 'Distancia', 'Dominio'],
+        ['Pingüino', 'Contraste', 'Adaptación', 'Torpeza encantadora'],
+        ['León', 'Jerarquía', 'Descanso', 'Imponente'],
+        ['Tigre', 'Acecho', 'Solitario', 'Potencia'],
+        ['Caballo', 'Impulso', 'Nobleza', 'Recorrido'],
+        ['Vaca', 'Tranquilidad', 'Pastura', 'Rutina'],
+        ['Conejo', 'Alerta', 'Rapidez', 'Frágil'],
+        ['Lobo', 'Manada', 'Noche', 'Estrategia'],
+        ['Oso', 'Fuerza', 'Ciclos', 'Solitario'],
+        ['Tortuga', 'Tiempo propio', 'Defensa', 'Constancia'],
+        ['Cocodrilo', 'Espera', 'Emboscada', 'Antiguo'],
+        ['Jirafa', 'Perspectiva', 'Altura', 'Elegante'],
+        ['Mono', 'Ingenioso', 'Inquieto', 'Imitación'],
+        ['Búho', 'Vigilia', 'Silencio', 'Misterio'],
+        ['Tiburón', 'Movimiento eterno', 'Instinto', 'Temido'],
+        ['Ballena', 'Inmensidad', 'Profundidad', 'Eco'],
+        ['Zorro', 'Astucia', 'Adaptable', 'Escurridizo'],
+        ['Cebra', 'Camuflaje', 'Grupo', 'Contraste'],
+        ['Camello', 'Resistencia', 'Travesía', 'Sobrio'],
+        ['Mariposa', 'Transformación', 'Efímera', 'Color'],
+        ['Koala', 'Lentitud', 'Calma', 'Apegado']
+      ],
+      lugares: [
+        ['Playa', 'Horizonte', 'Cambio de ritmo', 'Inmensidad'],
+        ['Cine', 'Oscuridad compartida', 'Atención', 'Escape'],
+        ['Escuela', 'Etapa', 'Rutina', 'Encuentros'],
+        ['Parque', 'Respiro', 'Paso libre', 'Vecindario'],
+        ['Hospital', 'Urgencia', 'Espera', 'Cuidado'],
+        ['Supermercado', 'Abundancia', 'Pasillos', 'Elección'],
+        ['Aeropuerto', 'Transición', 'Prisa', 'Destinos'],
+        ['Biblioteca', 'Quietud', 'Archivo', 'Concentración'],
+        ['Museo', 'Memoria', 'Recorrido', 'Contemplación'],
+        ['Estadio', 'Multitud', 'Euforia', 'Gradas'],
+        ['Restaurante', 'Encuentro', 'Servicio', 'Sobremesa'],
+        ['Hotel', 'Temporal', 'Descanso', 'Llave'],
+        ['Bosque', 'Sombra', 'Densidad', 'Naturaleza'],
+        ['Montaña', 'Desnivel', 'Esfuerzo', 'Vista'],
+        ['Desierto', 'Extremo', 'Silencio', 'Amplitud'],
+        ['Mercado', 'Movimiento', 'Voces', 'Intercambio'],
+        ['Iglesia', 'Recogimiento', 'Tradición', 'Arquitectura'],
+        ['Gimnasio', 'Esfuerzo', 'Constancia', 'Espejos'],
+        ['Banco', 'Trámite', 'Confianza', 'Fila'],
+        ['Cafetería', 'Pausa', 'Conversación', 'Aroma'],
+        ['Zoológico', 'Recorrido', 'Observación', 'Tarde'],
+        ['Castillo', 'Historia', 'Piedra', 'Defensa'],
+        ['Puerto', 'Llegada', 'Carga', 'Marea'],
+        ['Teatro', 'Escena', 'Aplausos', 'Ilusión'],
+        ['Volcán', 'Latente', 'Poder', 'Geología']
+      ]
+    };
+
     const WIN_SCORE = 15;
     const QUESTION_SECONDS = 10;
+    const IMPOSTOR_COOLDOWN_PER_CATEGORY = 18;
 
     const state = {
       screen: 'menu',
@@ -570,17 +862,32 @@
         mistakes: 0,
         maxMistakes: 6,
         finished: false
+      },
+      impostor: {
+        topic: 'mixto',
+        wordCategory: 'deportes',
+        difficulty: 'facil',
+        round: 1,
+        word: '',
+        hint: '',
+        impostorIndex: 0,
+        votedIndex: null,
+        currentModalIndex: 0,
+        seen: new Set(),
+        revealed: false,
+        recentByCategory: {}
       }
     };
 
-    // ==================== REFERENCIAS DOM ====================
     const screens = {
       menu: document.getElementById('screen-menu'),
       'quiz-menu': document.getElementById('screen-quiz-menu'),
       quiz: document.getElementById('screen-quiz'),
       victory: document.getElementById('screen-victory'),
       'hangman-menu': document.getElementById('screen-hangman-menu'),
-      'hangman-play': document.getElementById('screen-hangman-play')
+      'hangman-play': document.getElementById('screen-hangman-play'),
+      'impostor-menu': document.getElementById('screen-impostor-menu'),
+      'impostor-play': document.getElementById('screen-impostor-play')
     };
 
     const toastEl = document.getElementById('toast');
@@ -615,19 +922,23 @@
         renderPlayers('hm-players-list', 'hm-players-count');
         syncHangmanHostSelect();
       }
+      if (name === 'impostor-menu') {
+        renderPlayers('imp-players-list', 'imp-players-count', true);
+      }
     }
 
-    // ==================== JUGADORES (2 A 10) ====================
-    function renderPlayers(containerId, countId) {
+    function renderPlayers(containerId, countId, showEmoji = false) {
       const container = document.getElementById(containerId);
+      if (!container) return;
       document.getElementById(countId).textContent = state.players.length;
       container.innerHTML = '';
 
       state.players.forEach((p, idx) => {
+        const emoji = PLAYER_EMOJIS[idx % PLAYER_EMOJIS.length];
         const row = document.createElement('div');
         row.className = 'flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3 py-2';
         row.innerHTML = `
-          <span class="w-7 h-7 rounded-xl bg-blue-600 text-white font-black text-xs flex items-center justify-center">${idx + 1}</span>
+          <span class="w-8 h-8 rounded-xl ${showEmoji ? 'bg-indigo-100 text-lg' : 'bg-blue-600 text-white text-xs font-black'} flex items-center justify-center">${showEmoji ? emoji : idx + 1}</span>
           <input type="text" maxlength="18" value="${p.name.replace(/"/g, '&quot;')}" aria-label="Nombre del jugador ${idx + 1}" class="flex-1 bg-transparent font-bold text-slate-900 focus:outline-none" />
         `;
         const input = row.querySelector('input');
@@ -648,6 +959,7 @@
       state.players.push({ name: `Jugador ${state.players.length + 1}`, score: 0 });
       renderPlayers('players-list', 'players-count-label');
       renderPlayers('hm-players-list', 'hm-players-count');
+      renderPlayers('imp-players-list', 'imp-players-count', true);
       syncHangmanHostSelect();
     }
 
@@ -661,6 +973,7 @@
       if (state.hangman.hostIndex >= state.players.length) state.hangman.hostIndex = 0;
       renderPlayers('players-list', 'players-count-label');
       renderPlayers('hm-players-list', 'hm-players-count');
+      renderPlayers('imp-players-list', 'imp-players-count', true);
       syncHangmanHostSelect();
     }
 
@@ -724,17 +1037,10 @@
 
     function nextQuestion() {
       stopTimer();
-      if (state.quiz.deck.length === 0) {
-        state.quiz.deck = buildDeck(state.topic);
-      }
+      if (state.quiz.deck.length === 0) state.quiz.deck = buildDeck(state.topic);
       const entry = state.quiz.deck.pop();
       const [q, correct, bad1, bad2] = entry.item;
-      state.quiz.current = {
-        topic: entry.topic,
-        question: q,
-        correct,
-        options: shuffle([correct, bad1, bad2])
-      };
+      state.quiz.current = { topic: entry.topic, question: q, correct, options: shuffle([correct, bad1, bad2]) };
       state.quiz.locked = false;
 
       document.getElementById('quiz-topic-badge').textContent = TOPIC_LABELS[entry.topic] || 'Mixto';
@@ -769,8 +1075,7 @@
       state.quiz.timerId = setInterval(() => {
         const elapsed = (performance.now() - start) / 1000;
         const remaining = Math.max(0, QUESTION_SECONDS - elapsed);
-        const pct = (remaining / QUESTION_SECONDS) * 100;
-        barEl.style.width = `${pct}%`;
+        barEl.style.width = `${(remaining / QUESTION_SECONDS) * 100}%`;
 
         const ceilSec = Math.ceil(remaining);
         if (ceilSec !== state.quiz.timeLeft) {
@@ -778,10 +1083,7 @@
           textEl.textContent = `${ceilSec}s`;
           if (ceilSec > 0 && ceilSec <= 3) SoundFX.tick(true);
         }
-
-        if (remaining <= 0) {
-          handleAnswer(null, null);
-        }
+        if (remaining <= 0) handleAnswer(null, null);
       }, 100);
     }
 
@@ -794,8 +1096,7 @@
       const correct = state.quiz.current.correct;
       const isCorrect = selected === correct;
 
-      const buttons = Array.from(document.querySelectorAll('#quiz-options button'));
-      buttons.forEach((b) => {
+      Array.from(document.querySelectorAll('#quiz-options button')).forEach((b) => {
         b.disabled = true;
         if (b.textContent === correct) {
           b.classList.remove('border-blue-200', 'bg-white');
@@ -858,11 +1159,7 @@
     }
 
     function normalizeWord(raw) {
-      return raw
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .toUpperCase()
-        .replace(/[^A-ZÑ]/g, '');
+      return raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-ZÑ]/g, '');
     }
 
     function startHangmanRound() {
@@ -871,19 +1168,16 @@
       state.players = names.map((name, i) => ({ name, score: state.players[i]?.score || 0 }));
       const hostIdx = Number(document.getElementById('hm-host-select').value) || 0;
       const cleanWord = normalizeWord(document.getElementById('hm-word-input').value);
-
       if (cleanWord.length < 2) {
         showToast('Escribe una palabra de al menos 2 letras.');
         return;
       }
-
       state.hangman.hostIndex = hostIdx;
       state.hangman.word = cleanWord;
       state.hangman.used = new Set();
       state.hangman.mistakes = 0;
       state.hangman.finished = false;
       document.getElementById('hm-word-input').value = '';
-
       setScreen('hangman-play');
       renderHangman();
     }
@@ -892,7 +1186,6 @@
       const names = getCleanPlayerNames();
       const hostName = names[state.hangman.hostIndex] || 'Jugador 1';
       const guessers = names.filter((_, i) => i !== state.hangman.hostIndex).join(', ');
-
       document.getElementById('hm-host-label').textContent = hostName;
       document.getElementById('hm-guessers-label').textContent = guessers;
       document.getElementById('hm-mistakes-label').textContent = `Errores: ${state.hangman.mistakes} / ${state.hangman.maxMistakes}`;
@@ -903,10 +1196,8 @@
 
       const slots = document.getElementById('hm-word-slots');
       slots.innerHTML = '';
-      const letters = Array.from(state.hangman.word);
       let allRevealed = true;
-
-      letters.forEach((ch) => {
+      Array.from(state.hangman.word).forEach((ch) => {
         const revealed = state.hangman.used.has(ch) || state.hangman.finished;
         if (!state.hangman.used.has(ch)) allRevealed = false;
         const box = document.createElement('div');
@@ -916,9 +1207,8 @@
       });
 
       const kb = document.getElementById('hm-keyboard');
-      const alphabet = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
       kb.innerHTML = '';
-      alphabet.forEach((ch) => {
+      'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('').forEach((ch) => {
         const used = state.hangman.used.has(ch);
         const inWord = state.hangman.word.includes(ch);
         const btn = document.createElement('button');
@@ -926,9 +1216,7 @@
         btn.disabled = used || state.hangman.finished;
         btn.textContent = ch;
         btn.className = `py-2.5 rounded-xl font-black text-sm border btn-pop ${
-          used
-            ? (inWord ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-600 text-white border-rose-700')
-            : 'bg-white hover:bg-blue-50 text-slate-900 border-slate-300'
+          used ? (inWord ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-600 text-white border-rose-700') : 'bg-white hover:bg-blue-50 text-slate-900 border-slate-300'
         }`;
         btn.addEventListener('click', () => guessHangmanLetter(ch));
         kb.appendChild(btn);
@@ -964,38 +1252,277 @@
       if (state.hangman.finished || state.hangman.used.has(ch)) return;
       SoundFX.pop();
       state.hangman.used.add(ch);
-      if (state.hangman.word.includes(ch)) {
-        SoundFX.correct();
-      } else {
+      if (state.hangman.word.includes(ch)) SoundFX.correct();
+      else {
         state.hangman.mistakes += 1;
         SoundFX.wrong();
       }
       renderHangman();
     }
 
+    // ==================== EL IMPOSTOR ====================
+    function selectImpostorTopic(topic) {
+      SoundFX.pop();
+      state.impostor.topic = topic;
+      document.querySelectorAll('.imp-topic-card').forEach((card) => {
+        const active = card.dataset.impTopic === topic;
+        card.classList.toggle('ring-4', active);
+        card.classList.toggle('ring-indigo-300', active);
+        card.classList.toggle('border-indigo-700', active);
+      });
+    }
+
+    function selectImpostorDifficulty(diff) {
+      SoundFX.pop();
+      state.impostor.difficulty = diff;
+      document.querySelectorAll('.imp-diff-card').forEach((card) => {
+        const active = card.dataset.impDiff === diff;
+        card.classList.toggle('ring-4', active);
+        card.classList.toggle('ring-indigo-300', active);
+        card.classList.toggle('border-indigo-700', active);
+      });
+    }
+
+    function startImpostorRound(isNewRound = false) {
+      SoundFX.pop();
+      const names = getCleanPlayerNames();
+      if (names.length < 3) {
+        showToast('Agrega al menos 3 jugadores para El Impostor.');
+        return;
+      }
+      state.players = names.map((name, i) => ({ name, score: state.players[i]?.score || 0 }));
+      state.impostor.round = isNewRound ? state.impostor.round + 1 : 1;
+
+      const topic = state.impostor.topic;
+      const diff = state.impostor.difficulty;
+      const pool = topic === 'mixto'
+        ? Object.entries(IMPOSTOR_WORDS).flatMap(([cat, list]) => list.map((item) => ({ cat, item })))
+        : (IMPOSTOR_WORDS[topic] || IMPOSTOR_WORDS.deportes).map((item) => ({ cat: topic, item }));
+
+      const available = pool.filter(({ cat, item }) => !(state.impostor.recentByCategory[cat] || []).includes(item[0]));
+      const candidates = available.length > 0 ? available : pool;
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      const entry = picked.item;
+      const word = entry[0];
+      const hint = diff === 'facil' ? entry[1] : diff === 'medio' ? (entry[2] || entry[1]) : (entry[3] || entry[1]);
+
+      const catKey = picked.cat;
+      const prevRecent = state.impostor.recentByCategory[catKey] || [];
+      const nextRecent = [...prevRecent.filter((w) => w !== word), word];
+      const maxRecent = Math.min(IMPOSTOR_COOLDOWN_PER_CATEGORY, Math.max(1, (IMPOSTOR_WORDS[catKey]?.length || 25) - 1));
+      if (nextRecent.length > maxRecent) nextRecent.splice(0, nextRecent.length - maxRecent);
+      state.impostor.recentByCategory[catKey] = nextRecent;
+
+      state.impostor.wordCategory = catKey;
+      state.impostor.word = word;
+      state.impostor.hint = hint;
+      state.impostor.impostorIndex = Math.floor(Math.random() * names.length);
+      state.impostor.votedIndex = null;
+      state.impostor.seen = new Set();
+      state.impostor.revealed = false;
+
+      document.getElementById('imp-reveal-box').classList.add('hidden');
+      document.getElementById('imp-table-section').classList.add('hidden');
+      document.getElementById('imp-player-cards').classList.remove('hidden');
+      const revealBtn = document.getElementById('btn-imp-reveal');
+      revealBtn.classList.remove('hidden');
+      revealBtn.textContent = '🚨 Revelar al Impostor';
+
+      setScreen('impostor-play');
+      renderImpostorBoard();
+    }
+
+    function renderImpostorBoard() {
+      const names = getCleanPlayerNames();
+      document.getElementById('imp-play-topic').textContent = IMP_TOPIC_LABELS[state.impostor.topic] || 'Mixto';
+      document.getElementById('imp-play-diff').textContent = IMP_DIFF_LABELS[state.impostor.difficulty] || 'Fácil';
+      document.getElementById('imp-round-num').textContent = String(state.impostor.round);
+
+      const grid = document.getElementById('imp-player-cards');
+      const tableSec = document.getElementById('imp-table-section');
+      if (state.impostor.seen.size >= names.length) {
+        grid.classList.add('hidden');
+        tableSec.classList.remove('hidden');
+        renderImpostorTable(names);
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      tableSec.classList.add('hidden');
+      grid.innerHTML = '';
+
+      names.forEach((name, idx) => {
+        const emoji = PLAYER_EMOJIS[idx % PLAYER_EMOJIS.length];
+        const seen = state.impostor.seen.has(idx);
+        const isImp = state.impostor.revealed && idx === state.impostor.impostorIndex;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-4 rounded-2xl border-2 text-center space-y-1.5 btn-pop ${
+          isImp ? 'border-rose-600 bg-rose-100 text-rose-950' : seen ? 'border-emerald-300 bg-emerald-50 text-emerald-950' : 'border-blue-200 bg-white hover:border-indigo-600 text-slate-900'
+        }`;
+        btn.innerHTML = `
+          <div class="text-4xl">${isImp ? '🕵️' : emoji}</div>
+          <div class="font-black text-sm truncate">${name}</div>
+          <div class="text-[11px] font-bold ${isImp ? 'text-rose-700' : seen ? 'text-emerald-700' : 'text-blue-700'}">
+            ${isImp ? '¡IMPOSTOR!' : seen ? 'Ya vio su rol' : 'Toca para ver'}
+          </div>
+        `;
+        btn.addEventListener('click', () => openImpostorModal(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderImpostorTable(names) {
+      document.getElementById('imp-table-topic').textContent = IMP_TOPIC_LABELS[state.impostor.wordCategory] || IMP_TOPIC_LABELS[state.impostor.topic] || 'Mixto';
+      const seatsEl = document.getElementById('imp-table-seats');
+      seatsEl.innerHTML = '';
+
+      const total = names.length;
+      names.forEach((name, idx) => {
+        const angle = (idx / total) * Math.PI * 2 - Math.PI / 2;
+        const left = 50 + Math.cos(angle) * 38;
+        const top = 50 + Math.sin(angle) * 38;
+        const emoji = PLAYER_EMOJIS[idx % PLAYER_EMOJIS.length];
+        const isImp = state.impostor.revealed && idx === state.impostor.impostorIndex;
+        const isVoted = state.impostor.votedIndex === idx;
+
+        const seat = document.createElement('div');
+        seat.className = 'absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5';
+        seat.style.left = `${left}%`;
+        seat.style.top = `${top}%`;
+        seat.innerHTML = `
+          <div class="w-12 h-12 rounded-full border-2 shadow-lg flex items-center justify-center text-2xl ${
+            isImp ? 'bg-rose-600 border-rose-300 ring-4 ring-rose-300' : isVoted ? 'bg-indigo-600 border-indigo-200 ring-4 ring-indigo-400' : 'bg-white border-amber-300'
+          }">${isImp ? '🕵️' : emoji}</div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-black shadow max-w-[82px] truncate ${
+            isImp ? 'bg-rose-700 text-white' : isVoted ? 'bg-indigo-700 text-white' : 'bg-slate-900/85 text-white'
+          }">${name}</span>
+          ${!state.impostor.revealed ? `
+            <button type="button" data-vote-idx="${idx}" class="px-2.5 py-0.5 rounded-full text-[10px] font-black shadow btn-pop ${
+              isVoted ? 'bg-indigo-600 text-white ring-2 ring-indigo-200' : 'bg-rose-600 hover:bg-rose-700 text-white'
+            }">${isVoted ? '✓ Votado' : '🗳️ Votar'}</button>
+          ` : ''}
+        `;
+        const voteBtn = seat.querySelector('[data-vote-idx]');
+        if (voteBtn) {
+          voteBtn.addEventListener('click', () => {
+            if (state.impostor.revealed) return;
+            SoundFX.pop();
+            state.impostor.votedIndex = idx;
+            document.getElementById('imp-vote-hint').textContent = `Votaron por: ${name}. Presiona el botón rojo para ver quién ganó.`;
+            document.getElementById('btn-imp-reveal').textContent = `🗳️ Confirmar voto por ${name}`;
+            renderImpostorTable(names);
+          });
+        }
+        seatsEl.appendChild(seat);
+      });
+    }
+
+    function getNextUnseenPlayerIndex(fromIdx, total) {
+      for (let step = 1; step <= total; step++) {
+        const candidate = (fromIdx + step) % total;
+        if (!state.impostor.seen.has(candidate)) return candidate;
+      }
+      return -1;
+    }
+
+    function openImpostorModal(idx) {
+      if (state.impostor.revealed) return;
+      SoundFX.pop();
+      const names = getCleanPlayerNames();
+      const emoji = PLAYER_EMOJIS[idx % PLAYER_EMOJIS.length];
+      const isImp = idx === state.impostor.impostorIndex;
+
+      state.impostor.currentModalIndex = idx;
+      state.impostor.seen.add(idx);
+
+      document.getElementById('imp-modal-player-emoji').textContent = emoji;
+      document.getElementById('imp-modal-player-name').textContent = names[idx];
+      document.getElementById('imp-modal-category').textContent = IMP_TOPIC_LABELS[state.impostor.wordCategory] || IMP_TOPIC_LABELS[state.impostor.topic] || 'Mixto';
+
+      const card = document.getElementById('imp-modal-role-card');
+      const title = document.getElementById('imp-modal-role-title');
+      const sub = document.getElementById('imp-modal-role-sub');
+      const secret = document.getElementById('imp-modal-secret');
+
+      if (isImp) {
+        card.className = 'p-5 rounded-2xl space-y-1.5 bg-rose-100 border-2 border-rose-300 text-rose-950';
+        title.textContent = '🕵️ ERES IMPOSTOR';
+        sub.textContent = 'Tu pista secreta es:';
+        secret.textContent = state.impostor.hint;
+      } else {
+        card.className = 'p-5 rounded-2xl space-y-1.5 bg-emerald-100 border-2 border-emerald-300 text-emerald-950';
+        title.textContent = '✅ NO ERES IMPOSTOR';
+        sub.textContent = 'La palabra secreta es:';
+        secret.textContent = state.impostor.word;
+      }
+
+      const nextIdx = getNextUnseenPlayerIndex(idx, names.length);
+      document.getElementById('btn-imp-close-modal').textContent = nextIdx !== -1
+        ? `Ocultar y pasar a ${names[nextIdx]} →`
+        : 'Ocultar e ir a la mesa →';
+
+      document.getElementById('imp-role-modal').classList.remove('hidden');
+      renderImpostorBoard();
+    }
+
+    function closeImpostorModal() {
+      SoundFX.pop();
+      document.getElementById('imp-role-modal').classList.add('hidden');
+      const names = getCleanPlayerNames();
+      if (getNextUnseenPlayerIndex(state.impostor.currentModalIndex, names.length) === -1) {
+        renderImpostorBoard();
+        showToast('¡Todos listos! Empieza el debate en la mesa.');
+      }
+    }
+
+    function revealImpostor() {
+      if (state.impostor.revealed) return;
+      state.impostor.revealed = true;
+      SoundFX.impostorReveal();
+
+      const names = getCleanPlayerNames();
+      const impIdx = state.impostor.impostorIndex;
+      const votedIdx = state.impostor.votedIndex;
+      const emoji = PLAYER_EMOJIS[impIdx % PLAYER_EMOJIS.length];
+      const playersWon = votedIdx === impIdx;
+
+      const cheerEl = document.getElementById('imp-reveal-cheer');
+      const subEl = document.getElementById('imp-reveal-result-sub');
+      if (votedIdx === null) {
+        cheerEl.className = 'inline-block px-4 py-1.5 rounded-full text-2xl sm:text-3xl font-black tracking-wide bg-amber-400 text-slate-950';
+        cheerEl.textContent = '👀 ¡SIN VOTO!';
+        subEl.textContent = 'Nadie votó en la mesa, así que aquí está la verdad:';
+      } else if (playersWon) {
+        cheerEl.className = 'inline-block px-4 py-1.5 rounded-full text-2xl sm:text-3xl font-black tracking-wide bg-emerald-400 text-slate-950';
+        cheerEl.textContent = '🎊 ¡VUGU! ¡Ganaron los Jugadores!';
+        subEl.textContent = `Atraparon al impostor votando por ${names[votedIdx]}.`;
+      } else {
+        cheerEl.className = 'inline-block px-4 py-1.5 rounded-full text-2xl sm:text-3xl font-black tracking-wide bg-rose-500 text-white';
+        cheerEl.textContent = '🎉 ¡YEII! ¡Ganó el Impostor!';
+        subEl.textContent = `Votaron por ${names[votedIdx]} (era inocente).`;
+      }
+
+      document.getElementById('imp-reveal-emoji').textContent = `🕵️ ${emoji}`;
+      document.getElementById('imp-reveal-name').textContent = names[impIdx];
+      document.getElementById('imp-reveal-category').textContent = IMP_TOPIC_LABELS[state.impostor.wordCategory] || 'Mixto';
+      document.getElementById('imp-reveal-word').textContent = state.impostor.word;
+      document.getElementById('imp-reveal-box').classList.remove('hidden');
+      document.getElementById('btn-imp-reveal').classList.add('hidden');
+
+      renderImpostorBoard();
+    }
+
     // ==================== EVENTOS ====================
-    document.getElementById('pick-game-quiz').addEventListener('click', () => {
-      SoundFX.pop();
-      setScreen('quiz-menu');
-    });
-    document.getElementById('pick-game-hangman').addEventListener('click', () => {
-      SoundFX.pop();
-      setScreen('hangman-menu');
-    });
-    document.getElementById('btn-home-brand').addEventListener('click', () => {
-      SoundFX.pop();
-      setScreen('menu');
-    });
-    document.getElementById('btn-header-menu').addEventListener('click', () => {
-      SoundFX.pop();
-      setScreen('menu');
-    });
+    document.getElementById('pick-game-quiz').addEventListener('click', () => { SoundFX.pop(); setScreen('quiz-menu'); });
+    document.getElementById('pick-game-hangman').addEventListener('click', () => { SoundFX.pop(); setScreen('hangman-menu'); });
+    document.getElementById('pick-game-impostor').addEventListener('click', () => { SoundFX.pop(); setScreen('impostor-menu'); });
+    document.getElementById('btn-home-brand').addEventListener('click', () => { SoundFX.pop(); setScreen('menu'); });
+    document.getElementById('btn-header-menu').addEventListener('click', () => { SoundFX.pop(); setScreen('menu'); });
 
     document.querySelectorAll('[data-go-screen]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        SoundFX.pop();
-        setScreen(btn.dataset.goScreen);
-      });
+      btn.addEventListener('click', () => { SoundFX.pop(); setScreen(btn.dataset.goScreen); });
     });
 
     document.querySelectorAll('.topic-card').forEach((card) => {
@@ -1006,19 +1533,26 @@
     document.getElementById('btn-remove-player').addEventListener('click', removePlayer);
     document.getElementById('hm-add-player').addEventListener('click', addPlayer);
     document.getElementById('hm-remove-player').addEventListener('click', removePlayer);
+    document.getElementById('imp-add-player').addEventListener('click', addPlayer);
+    document.getElementById('imp-remove-player').addEventListener('click', removePlayer);
 
     document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
-    document.getElementById('btn-next-question').addEventListener('click', () => {
-      SoundFX.pop();
-      nextQuestion();
-    });
+    document.getElementById('btn-next-question').addEventListener('click', () => { SoundFX.pop(); nextQuestion(); });
     document.getElementById('btn-play-again-quiz').addEventListener('click', startQuiz);
 
     document.getElementById('btn-start-hangman').addEventListener('click', startHangmanRound);
-    document.getElementById('btn-hm-new-round').addEventListener('click', () => {
-      SoundFX.pop();
-      setScreen('hangman-menu');
+    document.getElementById('btn-hm-new-round').addEventListener('click', () => { SoundFX.pop(); setScreen('hangman-menu'); });
+
+    document.querySelectorAll('.imp-topic-card').forEach((card) => {
+      card.addEventListener('click', () => selectImpostorTopic(card.dataset.impTopic));
     });
+    document.querySelectorAll('.imp-diff-card').forEach((card) => {
+      card.addEventListener('click', () => selectImpostorDifficulty(card.dataset.impDiff));
+    });
+    document.getElementById('btn-start-impostor').addEventListener('click', () => startImpostorRound(false));
+    document.getElementById('btn-imp-next-round').addEventListener('click', () => startImpostorRound(true));
+    document.getElementById('btn-imp-reveal').addEventListener('click', revealImpostor);
+    document.getElementById('btn-imp-close-modal').addEventListener('click', closeImpostorModal);
 
     document.getElementById('btn-toggle-sound').addEventListener('click', () => {
       state.soundEnabled = !state.soundEnabled;
@@ -1030,64 +1564,9 @@
       showToast(state.soundEnabled ? 'Sonido activado.' : 'Sonido silenciado.');
     });
 
-    // ==================== SOPORTE EMBED (IFRAME / HOST API) ====================
-    (function initEmbedSupport() {
-      const params = new URLSearchParams(window.location.search);
-      const isEmbedded = window.self !== window.top || params.get('embed') === '1';
-      if (isEmbedded) document.documentElement.classList.add('is-embedded');
-      if (params.get('hideHeader') === '1') document.documentElement.classList.add('embed-hide-header');
-      if (params.get('muted') === '1') {
-        state.soundEnabled = false;
-        document.getElementById('btn-toggle-sound').setAttribute('aria-pressed', 'false');
-        document.getElementById('sound-icon').textContent = '🔇';
-        document.getElementById('sound-label').textContent = 'Silencio';
-      }
-
-      let lastHeight = 0;
-      function notifyHost(event, payload = {}) {
-        if (!isEmbedded || !window.parent) return;
-        try {
-          window.parent.postMessage({ source: 'trivia-embed', event, ...payload }, '*');
-        } catch (_) {}
-      }
-
-      function reportHeight() {
-        if (!isEmbedded) return;
-        const h = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight || 0);
-        if (Math.abs(h - lastHeight) > 4) {
-          lastHeight = h;
-          notifyHost('resize', { height: h });
-        }
-      }
-
-      const originalSetScreen = setScreen;
-      setScreen = function (name) {
-        originalSetScreen(name);
-        notifyHost('screen', { screen: name, topic: state.topic });
-        setTimeout(reportHeight, 60);
-      };
-
-      window.addEventListener('message', (event) => {
-        const data = event.data;
-        if (!data || typeof data !== 'object') return;
-        if (data.type === 'trivia:goMenu') setScreen('menu');
-        if (data.type === 'trivia:setMuted') {
-          state.soundEnabled = !Boolean(data.muted);
-          document.getElementById('btn-toggle-sound').click();
-        }
-      });
-
-      if (isEmbedded && 'ResizeObserver' in window) {
-        new ResizeObserver(reportHeight).observe(document.getElementById('app'));
-      }
-      window.addEventListener('load', () => {
-        notifyHost('ready', { screen: state.screen });
-        reportHeight();
-      });
-    })();
-
-    // Inicialización
     selectTopic('mixto');
+    selectImpostorTopic('mixto');
+    selectImpostorDifficulty('facil');
     renderPlayers('players-list', 'players-count-label');
     syncHangmanHostSelect();
   </script>
