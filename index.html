@@ -1,1186 +1,320 @@
-html_code = r'''<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trivia & Juegos — Suite Completa</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-cream: #fdf5d7;
-      --blue-primary: #1d4ed8;
-      --emerald-primary: #059669;
-    }
+<!-- ... existing code ... -->
+        subasta: [
+          { item: "Un viaje sorpresa todo pagado para 2 personas", theme: "Viajes" },
+          { item: "Un año entero de tacos y pizza gratis", theme: "Comida" },
+          { item: "El celular más nuevo del mercado", theme: "Tecnología" },
+          { item: "Un boleto VIP para el concierto de tu artista favorito", theme: "Entretenimiento" },
+          { item: "Un día entero sin responsabilidades ni alarmas", theme: "Vida" }
+        ]
+      };
 
-    html, body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-cream);
-      color: #0f172a;
-      overflow-x: hidden;
-    }
+      const QUIZ_THEMES = {
+        Opciones: [
+          { q: "¿Cuál es el planeta más grande del sistema solar?", opts: ["Júpiter", "Saturno", "Neptuno", "Tierra"], a: 0 },
+          { q: "¿Cuántos huesos tiene aproximadamente el cuerpo humano adulto?", opts: ["186", "206", "226", "256"], a: 1 },
+          { q: "¿Cuál es el elemento químico con símbolo 'Au'?", opts: ["Plata", "Aluminio", "Oro", "Cobre"], a: 2 },
+          { q: "¿Qué océano es el más grande del planeta?", opts: ["Atlántico", "Índico", "Ártico", "Pacífico"], a: 3 },
+          { q: "¿Cuál es el animal terrestre más rápido del mundo?", opts: ["León", "Guepardo", "Antílope", "Caballo"], a: 1 }
+        ],
+        Famosos: [
+          { q: "¿Quién pintó 'La noche estrellada'?", opts: ["Pablo Picasso", "Vincent van Gogh", "Claude Monet", "Salvador Dalí"], a: 1 },
+          { q: "¿Qué cantante es conocida como la 'Reina del Pop'?", opts: ["Madonna", "Beyoncé", "Rihanna", "Shakira"], a: 0 },
+          { q: "¿Quién dirigió la película 'Titanic' (1997)?", opts: ["Steven Spielberg", "James Cameron", "Christopher Nolan", "Quentin Tarantino"], a: 1 },
+          { q: "¿De qué país es originaria la banda BTS?", opts: ["Japón", "China", "Corea del Sur", "Tailandia"], a: 2 },
+          { q: "¿Qué actor interpretó a Jack Sparrow en Piratas del Caribe?", opts: ["Brad Pitt", "Johnny Depp", "Tom Cruise", "Orlando Bloom"], a: 1 }
+        ],
+        Fútbol: [
+          { q: "¿Qué selección ganó el Mundial de Qatar 2022?", opts: ["Francia", "Brasil", "Argentina", "Croacia"], a: 2 },
+          { q: "¿Cuántos jugadores titulares tiene un equipo de fútbol en cancha?", opts: ["9", "10", "11", "12"], a: 2 },
+          { q: "¿Qué club ha ganado más Champions League?", opts: ["AC Milan", "Bayern Múnich", "Real Madrid", "Liverpool"], a: 2 },
+          { q: "¿En qué país se celebraron los mundiales de 1970 y 1986?", opts: ["España", "México", "Italia", "Alemania"], a: 1 },
+          { q: "¿Cómo se le conoce al astro brasileño Edson Arantes do Nascimento?", opts: ["Ronaldinho", "Kaká", "Pelé", "Romário"], a: 2 }
+        ],
+        Historia: [
+          { q: "¿En qué país se encuentra la ciudad de Machu Picchu?", opts: ["Chile", "Perú", "Colombia", "Bolivia"], a: 1 },
+          { q: "¿En qué año llegó el ser humano a la Luna?", opts: ["1965", "1969", "1972", "1975"], a: 1 },
+          { q: "¿En qué año cayó el Muro de Berlín?", opts: ["1985", "1989", "1991", "1993"], a: 1 },
+          { q: "¿Qué civilización construyó las pirámides de Giza?", opts: ["Maya", "Inca", "Egipcia", "Azteca"], a: 2 },
+          { q: "¿Quién fue el primer presidente de Estados Unidos?", opts: ["Thomas Jefferson", "George Washington", "Abraham Lincoln", "John Adams"], a: 1 }
+        ]
+      };
+      QUIZ_THEMES.Mixto = [
+        ...QUIZ_THEMES.Opciones,
+        ...QUIZ_THEMES.Famosos,
+        ...QUIZ_THEMES.Fútbol,
+        ...QUIZ_THEMES.Historia
+      ];
 
-    .monkey-bg {
-      background-color: var(--bg-cream);
-      background-image:
-        radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.24) 0, transparent 34%),
-        radial-gradient(circle at 88% 14%, rgba(29, 78, 216, 0.12) 0, transparent 32%),
-        radial-gradient(circle at 82% 86%, rgba(5, 150, 105, 0.14) 0, transparent 36%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' opacity='0.14'%3E%3Ccircle cx='85' cy='125' r='36' fill='%23854d0e'/%3E%3Ccircle cx='53' cy='112' r='11' fill='%23a16207'/%3E%3Ccircle cx='117' cy='112' r='11' fill='%23a16207'/%3E%3Cellipse cx='85' cy='133' rx='22' ry='18' fill='%23fef08a'/%3E%3Ccircle cx='78' cy='126' r='3.5' fill='%230f172a'/%3E%3Ccircle cx='92' cy='126' r='3.5' fill='%230f172a'/%3E%3Cpath d='M78 142 q7 6 14 0' stroke='%230f172a' stroke-width='3' stroke-linecap='round'/%3E%3Ctext x='144' y='74' font-family='Inter,sans-serif' font-size='44' font-weight='900' fill='%23eab308'%3E%3F%3C/text%3E%3Ctext x='172' y='118' font-family='Inter,sans-serif' font-size='28' font-weight='900' fill='%231d4ed8'%3E%3F%3C/text%3E%3C/g%3E%3C/svg%3E");
-      background-attachment: fixed;
-    }
+      /* Generador de 150 preguntas/retos/dilemas únicos por tema y modo */
+<!-- ... existing code ... -->
+      const DATA = {
+        conocen: Object.fromEntries(
+          Object.keys(BASE_DATA.conocen).map(k => [k, build150Pool('conocen', k, 150)])
+        ),
+        verdad: Object.fromEntries(
+          Object.keys(BASE_DATA.verdad).map(k => [k, build150Pool('verdad', k, 150)])
+        ),
+        prefieres: Object.fromEntries(
+          Object.keys(BASE_DATA.prefieres).map(k => [k, build150Pool('prefieres', k, 150)])
+        ),
+        quiz: QUIZ_THEMES,
+        ahorcado: BASE_DATA.ahorcado,
+        impostor: BASE_DATA.impostor,
+        subasta: BASE_DATA.subasta
+      };
+<!-- ... existing code ... -->
+      const state = {
+        profile: {
+          name: 'Jugador 1',
+          monkeyId: 'clasico',
+          colorId: 'azul-rey'
+        },
+        currentGame: 'conocen',
+        players: [],
+        gamePlayers: {},
+        setupConfig: {
+          mode: 'Mixto',
+          goal: 10,
+          theme: 'Mixto',
+          quizTheme: 'Mixto',
+          hangmanMode: 'grupo'
+        },
+        runtime: {}
+      };
 
-    .card-surface {
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      border: 2px solid rgba(29, 78, 216, 0.14);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
-    }
+      const GAME_META = {
+        quiz: { title: 'Quiz Cultura General', icon: '🧠', badge: '2-10 Jugadores', sub: 'Opciones · Famosos · Fútbol · Historia · Mixto', min: 2, btnColor: 'bg-blue-600 hover:bg-blue-700' },
+        verdad: { title: 'Verdad o Reto', icon: '🎲', badge: 'Mín. 3 Jugadores', sub: 'Normal · Picante · Fiesta', min: 3, btnColor: 'bg-rose-600 hover:bg-rose-700' },
+        ahorcado: { title: 'El Ahorcado', icon: '🪢', badge: '2-10 Jugadores', sub: 'Grupo o Tú eliges la palabra · Cuerda café', min: 2, btnColor: 'bg-emerald-600 hover:bg-emerald-700' },
+<!-- ... existing code ... -->
+      } else if (g === 'quiz') {
+        state.setupConfig.goal = 15;
+        if (!['Opciones', 'Famosos', 'Fútbol', 'Historia', 'Mixto'].includes(state.setupConfig.quizTheme)) {
+          state.setupConfig.quizTheme = 'Mixto';
+        }
+      } else if (g === 'ahorcado') {
+        if (!['grupo', 'elegir'].includes(state.setupConfig.hangmanMode)) {
+          state.setupConfig.hangmanMode = 'grupo';
+        }
+      }
 
-    .btn-pop {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
-    }
-    .btn-pop:active:not(:disabled) {
-      transform: scale(0.96);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-pop {
-      animation: popIn 0.24s ease-out both;
-    }
-
-    .party-stars {
-      background-color: #07264a;
-      background-image:
-        radial-gradient(circle at 20% 22%, rgba(255, 255, 255, 0.35) 1px, transparent 1.5px),
-        radial-gradient(circle at 78% 16%, rgba(255, 255, 255, 0.25) 1.5px, transparent 2px),
-        radial-gradient(circle at 60% 72%, rgba(255, 255, 255, 0.22) 1px, transparent 1.5px),
-        radial-gradient(circle at 18% 84%, rgba(255, 255, 255, 0.28) 1.5px, transparent 2px),
-        linear-gradient(180deg, #0b3564 0%, #051c38 100%);
-    }
-
-    .party-title-stroke {
-      text-shadow: 0 4px 0 #051933, 0 8px 18px rgba(0, 0, 0, 0.45);
-    }
-  </style>
-</head>
-<body class="monkey-bg min-h-screen flex flex-col">
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 px-5 py-3 rounded-2xl font-bold text-sm text-white bg-slate-900 shadow-xl"></div>
-
-  <div id="app" class="min-h-screen flex flex-col">
-    <header class="bg-white/95 backdrop-blur border-b-2 border-blue-100 sticky top-0 z-30">
-      <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <button id="btn-home-brand" type="button" class="flex items-center gap-3 text-left btn-pop group">
-          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 text-white flex items-center justify-center font-black text-xl shadow-md">?</span>
+      document.getElementById('setup-badge').textContent = meta.badge;
+<!-- ... existing code ... -->
+            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Dilemas explícitos y sin censura (150 por tema).</div>` : ''}
+          </div>
+        `;
+      } else if (g === 'quiz') {
+        const themes = ['Opciones', 'Famosos', 'Fútbol', 'Historia', 'Mixto'];
+        wrap.innerHTML = `
           <div>
-            <div class="font-black text-slate-900 leading-tight group-hover:text-blue-700 transition-colors">Trivia &amp; Juegos</div>
-            <div class="text-xs font-semibold text-emerald-700">6 Modos: Quiz · Ahorcado · Impostor · ¿Qué Tan Bien Se Conocen? · Verdad o Reto · ¿Qué Prefieres? · Subasta</div>
-          </div>
-        </button>
-
-        <div class="flex items-center gap-2">
-          <button id="btn-header-menu" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-sm border border-blue-200 btn-pop">
-            Menú
-          </button>
-          <button id="btn-toggle-sound" type="button" aria-pressed="true" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 flex items-center gap-1.5 btn-pop">
-            <span id="sound-icon">🔊</span>
-            <span id="sound-label">Sonido</span>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 md:py-8">
-
-      <!-- 1. MENÚ PRINCIPAL -->
-      <section id="screen-menu" class="animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 md:p-8 space-y-6">
-          <div class="grid md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-7 space-y-3">
-              <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase tracking-wider">
-                Suite Completa · 2 a 10 Jugadores
-              </span>
-              <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                Todos los juegos en <span class="text-blue-700">un solo lugar</span>
-              </h1>
-              <p class="text-slate-600 font-medium">
-                Juega Quiz, El Ahorcado, El Impostor, ¿Qué tan bien se conocen?, Verdad o Reto, ¿Qué Prefieres? o la Subasta $20·$50·$100.
-              </p>
-            </div>
-            <div class="md:col-span-5 flex flex-col items-center justify-center bg-[#fef6d8] rounded-3xl p-4 border-2 border-amber-300/70">
-              <svg viewBox="0 0 320 320" class="w-44 h-44 drop-shadow-md" role="img" aria-label="Mono pensante">
-                <ellipse cx="160" cy="285" rx="96" ry="16" fill="#e6cfa0" opacity="0.7" />
-                <ellipse cx="160" cy="202" rx="52" ry="58" fill="#6b3e26" />
-                <ellipse cx="160" cy="208" rx="34" ry="40" fill="#f2c6a0" />
-                <circle cx="96" cy="122" r="24" fill="#6b3e26" />
-                <circle cx="96" cy="122" r="13" fill="#f2c6a0" />
-                <circle cx="224" cy="122" r="24" fill="#6b3e26" />
-                <circle cx="224" cy="122" r="13" fill="#f2c6a0" />
-                <circle cx="160" cy="122" r="64" fill="#6b3e26" />
-                <ellipse cx="160" cy="134" rx="46" ry="38" fill="#f2c6a0" />
-                <circle cx="141" cy="114" r="17" fill="#fffbeb" />
-                <circle cx="179" cy="114" r="17" fill="#fffbeb" />
-                <circle cx="144" cy="108" r="7" fill="#0f172a" />
-                <circle cx="176" cy="108" r="7" fill="#0f172a" />
-                <path d="M146 152 Q160 144 174 153" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
-                <text x="236" y="76" font-family="Inter,sans-serif" font-size="56" font-weight="900" fill="#facc15" stroke="#0f172a" stroke-width="3">?</text>
-              </svg>
-              <div class="text-xs font-extrabold text-amber-900 mt-1">Elige tu modo</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Elige el tema del Quiz</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              ${themes.map(t => `
+                <button onclick="setQuizTheme('${t}')" class="py-2.5 px-3 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${state.setupConfig.quizTheme === t ? 'border-blue-600 bg-blue-50 text-blue-700 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${t === 'Fútbol' ? '⚽ ' : t === 'Famosos' ? '🌟 ' : t === 'Historia' ? '🏛️ ' : t === 'Opciones' ? '🧩 ' : '🎲 '}${t}
+                </button>
+              `).join('')}
             </div>
           </div>
-
-          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <button id="pick-game-quiz" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-left shadow-lg btn-pop">
-              <div class="text-2xl mb-1">🧠</div>
-              <div class="font-black text-lg">Quiz Cultura General</div>
-              <div class="text-xs text-blue-100 font-semibold">+1 / -1 · 10s · Meta 15 pts</div>
-            </button>
-            <button id="pick-game-hangman" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-left shadow-lg btn-pop">
-              <div class="text-2xl mb-1">🪢</div>
-              <div class="font-black text-lg">El Ahorcado</div>
-              <div class="text-xs text-emerald-100 font-semibold">Sin tiempo · 6 intentos · Cuerda café</div>
-            </button>
-            <button id="pick-game-impostor" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white text-left shadow-lg btn-pop">
-              <div class="text-2xl mb-1">🕵️</div>
-              <div class="font-black text-lg">El Impostor</div>
-              <div class="text-xs text-indigo-200 font-semibold">Mín. 3 · Temas y pistas</div>
-            </button>
-            <button id="pick-game-know" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-[#0b3564] to-[#0077ff] hover:from-[#092a50] hover:to-[#0060d1] text-white text-left shadow-lg btn-pop border-2 border-amber-300/70">
-              <div class="text-2xl mb-1">🌼</div>
-              <div class="font-black text-lg">¿Qué tan bien se conocen?</div>
-              <div class="text-xs text-amber-200 font-semibold">En persona · +1 / -1 · 3, 5, 10 o 15 pts</div>
-            </button>
-            <button id="pick-game-tod" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-left shadow-lg btn-pop">
-              <div class="text-2xl mb-1">🎲</div>
-              <div class="font-black text-lg">Verdad o Reto</div>
-              <div class="text-xs text-rose-100 font-semibold">Mín. 3 · Normal · Picante · Fiesta</div>
-            </button>
-            <button id="pick-game-wyr" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-purple-700 hover:from-fuchsia-700 hover:to-purple-800 text-white text-left shadow-lg btn-pop">
-              <div class="text-2xl mb-1">⚖️</div>
-              <div class="font-black text-lg">¿Qué Prefieres?</div>
-              <div class="text-xs text-fuchsia-100 font-semibold">Mín. 3 · 5 temas · Normal e Insano</div>
-            </button>
-            <button id="pick-game-auction" type="button" class="sm:col-span-2 lg:col-span-3 p-4 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-emerald-500 hover:brightness-105 text-slate-950 text-left shadow-lg btn-pop flex items-center justify-between gap-4">
-              <div>
-                <div class="text-2xl mb-1">🏷️</div>
-                <div class="font-black text-lg">Subasta $20 · $50 · $100</div>
-                <div class="text-xs font-extrabold text-slate-900/80">Mín. 2 · 4 temas · Pujas en vivo +$1 / +$5 / +$10</div>
-              </div>
-              <span class="px-4 py-2 rounded-xl bg-slate-950 text-white font-black text-sm shrink-0">Jugar →</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. QUIZ -->
-      <section id="screen-quiz-menu" class="hidden animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Menú del Quiz</h2>
-              <p class="text-slate-600 text-sm font-medium">Elige tema · 2 a 10 jugadores · Meta: 15 pts</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-          </div>
-          <div id="topic-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-            <button type="button" data-topic="futbol" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white font-extrabold btn-pop">⚽ Fútbol</button>
-            <button type="button" data-topic="historia" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white font-extrabold btn-pop">🏛️ Historia</button>
-            <button type="button" data-topic="geografia" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white font-extrabold btn-pop">🌎 Geografía</button>
-            <button type="button" data-topic="famosos" class="topic-card p-4 rounded-2xl border-2 border-blue-200 bg-white font-extrabold btn-pop">⭐ Famosos</button>
-            <button type="button" data-topic="mixto" class="topic-card col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-emerald-300 bg-emerald-50 font-extrabold ring-4 ring-blue-400 btn-pop">🎲 Mixto</button>
-          </div>
-          <div class="space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="players-count-label">2</span>/10)</h3>
-              <div class="flex gap-2">
-                <button id="btn-remove-player" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
-                <button id="btn-add-player" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
-              </div>
-            </div>
-            <div id="players-list" class="grid sm:grid-cols-2 gap-3"></div>
-          </div>
-          <div class="flex justify-end">
-            <button id="btn-start-quiz" type="button" class="px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-lg btn-pop">¡Comenzar Quiz!</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="screen-quiz" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <span id="quiz-topic-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase">Mixto</span>
-              <span class="text-sm font-bold text-slate-600">Turno: <strong id="quiz-current-player" class="text-emerald-700"></strong></span>
-            </div>
-            <div class="flex items-center gap-2">
-              <div id="quiz-timer-text" class="px-3.5 py-1.5 rounded-xl bg-blue-700 text-white font-black text-sm">10s</div>
-              <button type="button" data-go-screen="quiz-menu" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Salir</button>
-            </div>
-          </div>
-          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-            <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-blue-600" style="width:100%"></div>
-          </div>
-          <h2 id="quiz-question-text" class="text-xl md:text-2xl font-black text-slate-900"></h2>
-          <div id="quiz-options" class="grid gap-3"></div>
-          <div id="quiz-feedback" class="hidden p-4 rounded-2xl font-bold text-sm flex flex-wrap items-center justify-between gap-3">
-            <span id="quiz-feedback-msg"></span>
-            <button id="btn-next-question" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-sm btn-pop">Siguiente →</button>
-          </div>
-        </div>
-        <div class="card-surface rounded-3xl p-5">
-          <div id="quiz-scoreboard" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
-        </div>
-      </section>
-
-      <section id="screen-victory" class="hidden animate-pop">
-        <div class="card-surface rounded-3xl p-8 text-center space-y-5 max-w-2xl mx-auto">
-          <div class="text-6xl">🏆</div>
-          <h2 class="text-3xl font-black text-slate-900">¡Tenemos Campeón!</h2>
-          <p id="victory-winner-text" class="text-xl font-extrabold text-emerald-700"></p>
-          <div id="victory-standings" class="space-y-2 text-left"></div>
-          <div class="flex justify-center gap-3">
-            <button id="btn-play-again-quiz" type="button" class="px-6 py-3.5 rounded-2xl bg-blue-600 text-white font-black btn-pop">Jugar otra vez</button>
-            <button type="button" data-go-screen="menu" class="px-6 py-3.5 rounded-2xl bg-emerald-600 text-white font-black btn-pop">Menú principal</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. AHORCADO -->
-      <section id="screen-hangman-menu" class="hidden animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Menú de El Ahorcado</h2>
-              <p class="text-slate-600 text-sm font-medium">Sin tiempo · 6 intentos · Cuerda café</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-          </div>
-          <div class="flex items-center justify-between">
-            <h3 class="font-extrabold text-slate-900">Jugadores (<span id="hm-players-count">2</span>/10)</h3>
-            <div class="flex gap-2">
-              <button id="hm-remove-player" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
-              <button id="hm-add-player" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
-            </div>
-          </div>
-          <div id="hm-players-list" class="grid sm:grid-cols-2 gap-3"></div>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <label for="hm-host-select" class="block font-extrabold text-sm mb-1">Quién pone la palabra</label>
-              <select id="hm-host-select" class="w-full px-4 py-3 rounded-2xl border-2 border-blue-200 bg-white font-bold"></select>
-            </div>
-            <div>
-              <label for="hm-word-input" class="block font-extrabold text-sm mb-1">Palabra secreta</label>
-              <input id="hm-word-input" type="password" maxlength="20" placeholder="Ej. MURCIELAGO" class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white font-bold" />
-            </div>
-          </div>
-          <div class="flex justify-end">
-            <button id="btn-start-hangman" type="button" class="px-8 py-4 rounded-2xl bg-emerald-600 text-white font-black text-lg btn-pop">Iniciar Ronda</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="screen-hangman-play" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm font-bold text-slate-700">Puso la palabra: <strong id="hm-host-label" class="text-blue-700"></strong> · Adivinan: <span id="hm-guessers-label" class="text-emerald-700"></span></p>
-            <div class="flex gap-2">
-              <button id="btn-hm-new-round" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-800 font-bold text-xs btn-pop">Nueva palabra</button>
-              <button type="button" data-go-screen="hangman-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Menú</button>
-            </div>
-          </div>
-          <div class="grid md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-5 flex flex-col items-center bg-[#fef6d8] rounded-3xl p-4 border-2 border-amber-200">
-              <svg viewBox="0 0 240 240" class="w-48 h-48">
-                <line x1="30" y1="216" x2="155" y2="216" stroke="#334155" stroke-width="8" stroke-linecap="round" />
-                <line x1="75" y1="216" x2="75" y2="28" stroke="#334155" stroke-width="8" stroke-linecap="round" />
-                <line x1="75" y1="28" x2="165" y2="28" stroke="#334155" stroke-width="8" stroke-linecap="round" />
-                <line x1="165" y1="28" x2="165" y2="66" stroke="#78350f" stroke-width="6" stroke-linecap="round" />
-                <circle id="hm-part-1" cx="165" cy="96" r="20" fill="none" stroke="#1d4ed8" stroke-width="5" class="hidden" />
-                <line id="hm-part-2" x1="165" y1="116" x2="165" y2="166" stroke="#1d4ed8" stroke-width="5" class="hidden" />
-                <line id="hm-part-3" x1="165" y1="130" x2="140" y2="152" stroke="#059669" stroke-width="5" class="hidden" />
-                <line id="hm-part-4" x1="165" y1="130" x2="190" y2="152" stroke="#059669" stroke-width="5" class="hidden" />
-                <line id="hm-part-5" x1="165" y1="166" x2="144" y2="198" stroke="#1d4ed8" stroke-width="5" class="hidden" />
-                <line id="hm-part-6" x1="165" y1="166" x2="186" y2="198" stroke="#1d4ed8" stroke-width="5" class="hidden" />
-              </svg>
-              <div id="hm-mistakes-label" class="text-sm font-extrabold text-slate-700">Errores: 0 / 6</div>
-            </div>
-            <div class="md:col-span-7 space-y-4">
-              <div id="hm-word-slots" class="flex flex-wrap gap-2"></div>
-              <div id="hm-status-banner" class="hidden p-4 rounded-2xl font-extrabold text-sm"></div>
-              <div id="hm-keyboard" class="grid grid-cols-7 sm:grid-cols-9 gap-1.5"></div>
-              <div id="hm-used-letters" class="flex flex-wrap gap-1.5"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. EL IMPOSTOR -->
-      <section id="screen-impostor-menu" class="hidden animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Menú de El Impostor</h2>
-              <p class="text-slate-600 text-sm font-medium">Mín. 3 jugadores · Temas y pistas secretas</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-          </div>
-          <div id="imp-topic-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <button type="button" data-imp-topic="mixto" class="imp-topic-card p-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 font-extrabold text-sm ring-2 ring-indigo-500 btn-pop">🎲 Mixto</button>
-            <button type="button" data-imp-topic="deportes" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">⚽ Deportes</button>
-            <button type="button" data-imp-topic="comida" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">🍕 Comida</button>
-            <button type="button" data-imp-topic="objetos" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">📦 Objetos</button>
-            <button type="button" data-imp-topic="juegos" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">🎮 Juegos</button>
-            <button type="button" data-imp-topic="animales" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">🐶 Animales</button>
-            <button type="button" data-imp-topic="lugares" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">🏖️ Lugares</button>
-            <button type="button" data-imp-topic="nombres" class="imp-topic-card p-3 rounded-2xl border-2 border-blue-200 bg-white font-extrabold text-sm btn-pop">🧑 Nombres</button>
-          </div>
-          <div id="imp-difficulty-grid" class="grid grid-cols-3 gap-2.5">
-            <button type="button" data-imp-diff="facil" class="imp-diff-card p-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 font-extrabold text-sm ring-2 ring-emerald-500 btn-pop">🟢 Fácil</button>
-            <button type="button" data-imp-diff="medio" class="imp-diff-card p-3 rounded-2xl border-2 border-amber-200 bg-white font-extrabold text-sm btn-pop">🟡 Medio</button>
-            <button type="button" data-imp-diff="dificil" class="imp-diff-card p-3 rounded-2xl border-2 border-rose-200 bg-white font-extrabold text-sm btn-pop">🔴 Difícil</button>
-          </div>
-          <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <h3 class="font-extrabold">Jugadores (<span id="imp-players-count">3</span>/10)</h3>
-              <div class="flex gap-2">
-                <button id="imp-remove-player" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
-                <button id="imp-add-player" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
-              </div>
-            </div>
-            <div id="imp-players-list" class="grid sm:grid-cols-2 gap-3"></div>
-          </div>
-          <div class="flex justify-end">
-            <button id="btn-start-impostor" type="button" class="px-8 py-4 rounded-2xl bg-indigo-900 text-white font-black text-lg btn-pop">¡Iniciar Ronda!</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="screen-impostor-play" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <span id="imp-round-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-extrabold text-xs uppercase"></span>
-            <div class="flex gap-2">
-              <button id="btn-imp-next-round" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs btn-pop">Siguiente ronda ↻</button>
-              <button type="button" data-go-screen="impostor-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Menú</button>
-            </div>
-          </div>
-          <div id="imp-players-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
-          <div class="rounded-3xl bg-slate-900 text-white p-6 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase text-indigo-300">Panel Secreto</span>
-              <button id="btn-imp-hide-secret" type="button" class="px-3 py-1 rounded-xl bg-white/15 text-xs font-bold btn-pop">Ocultar</button>
-            </div>
-            <div id="imp-secret-content" class="text-sm font-semibold text-slate-300">Toca un jugador para ver su rol.</div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button id="btn-imp-reveal-all" type="button" class="px-5 py-3 rounded-2xl bg-amber-400 text-slate-950 font-black text-sm btn-pop">Revelar Impostor y Palabra</button>
-            <div id="imp-final-reveal" class="hidden font-extrabold text-sm text-indigo-900 bg-indigo-50 border border-indigo-200 px-4 py-2.5 rounded-2xl"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. ¿QUÉ TAN BIEN SE CONOCEN? -->
-      <section id="screen-know-menu" class="hidden animate-pop">
-        <div class="party-stars rounded-[2rem] p-6 md:p-8 text-white max-w-xl mx-auto shadow-2xl border-2 border-blue-400/30 space-y-6">
-          <div class="flex items-center justify-between">
-            <button type="button" data-go-screen="menu" class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center font-black text-xl btn-pop">‹</button>
-            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-300">Modo Fiesta · En Persona</span>
-            <button id="btn-know-help" type="button" class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center font-black text-lg btn-pop">?</button>
-          </div>
-          <div class="text-center text-3xl md:text-4xl font-black uppercase party-title-stroke">
-            <span class="text-amber-400">¿Qué tan</span><br/><span class="text-white">bien se</span><br/><span class="text-[#38bdf8]">conocen?</span>
-          </div>
-          <div class="bg-[#181a1f]/95 rounded-3xl border border-white/10 divide-y divide-white/10 overflow-hidden">
-            <button id="know-open-players" type="button" class="w-full px-5 py-4 flex items-center justify-between hover:bg-white/5 text-left btn-pop">
-              <span class="font-bold">☝️ Jugadores</span>
-              <span class="font-extrabold text-slate-300"><span id="know-players-count-badge">2</span> ›</span>
-            </button>
-            <button id="know-open-mode" type="button" class="w-full px-5 py-4 flex items-center justify-between hover:bg-white/5 text-left btn-pop">
-              <span class="font-bold">🐼 Modo</span>
-              <span class="font-extrabold text-slate-300"><span id="know-mode-badge">Amigos</span> ›</span>
-            </button>
-          </div>
-          <div class="bg-[#181a1f]/95 rounded-3xl border border-white/10 divide-y divide-white/10 overflow-hidden">
-            <div class="px-5 py-4 flex items-center justify-between">
-              <span class="font-bold">💯 Puntos</span>
-              <button id="know-points-toggle" type="button" role="switch" aria-checked="true" class="w-14 h-8 rounded-full bg-emerald-500 p-1 flex items-center">
-                <span id="know-points-knob" class="w-6 h-6 rounded-full bg-white shadow translate-x-6 transition-transform"></span>
+        `;
+      } else if (g === 'ahorcado') {
+        const hm = state.setupConfig.hangmanMode;
+        wrap.innerHTML = `
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Modo de palabras</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl">
+              <button onclick="setHangmanMode('grupo')" class="py-3 px-4 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${hm === 'grupo' ? 'border-emerald-600 bg-emerald-50 text-emerald-700 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                🎲 Palabras del juego (Grupo)
+              </button>
+              <button onclick="setHangmanMode('elegir')" class="py-3 px-4 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${hm === 'elegir' ? 'border-emerald-600 bg-emerald-50 text-emerald-700 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                ✍️ Tú eliges palabra y el otro adivina
               </button>
             </div>
-            <button id="know-open-goal" type="button" class="w-full px-5 py-4 flex items-center justify-between hover:bg-white/5 text-left btn-pop">
-              <span class="font-bold">🏆 Puntos para ganar</span>
-              <span class="font-extrabold text-slate-300"><span id="know-goal-badge">10</span> ›</span>
-            </button>
           </div>
-          <div class="flex justify-center">
-            <button id="btn-start-know" type="button" class="w-full sm:w-64 py-4 rounded-full bg-white text-slate-950 font-black text-lg shadow-xl btn-pop">Comienza</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="screen-know-players" class="hidden animate-pop">
-        <div class="party-stars rounded-[2rem] p-6 md:p-8 text-white max-w-xl mx-auto shadow-2xl space-y-5">
-          <div class="flex items-center justify-between">
-            <button type="button" data-go-screen="know-menu" class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center font-black text-xl btn-pop">‹</button>
-            <h2 class="text-xl font-black">Jugadores (<span id="know-p-count">2</span>/10)</h2>
-            <div class="flex gap-2">
-              <button id="know-remove-player" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-200 font-bold text-xs btn-pop">-</button>
-              <button id="know-add-player" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 font-black text-xs btn-pop">+</button>
-            </div>
-          </div>
-          <div id="know-players-list" class="space-y-2.5"></div>
-          <button type="button" data-go-screen="know-menu" class="w-full py-3.5 rounded-full bg-white text-slate-950 font-black btn-pop">Guardar y volver</button>
-        </div>
-      </section>
-
-      <section id="screen-know-mode" class="hidden animate-pop">
-        <div class="party-stars rounded-[2rem] p-6 md:p-8 text-white max-w-xl mx-auto shadow-2xl space-y-4">
-          <div class="flex items-center justify-between">
-            <button type="button" data-go-screen="know-menu" class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center font-black text-xl btn-pop">‹</button>
-            <h2 class="text-xl font-black">Modo</h2>
-            <div class="w-11"></div>
-          </div>
-          <div id="know-mode-cards" class="space-y-3"></div>
-        </div>
-      </section>
-
-      <section id="screen-know-goal" class="hidden animate-pop">
-        <div class="party-stars rounded-[2rem] p-6 md:p-8 text-white max-w-xl mx-auto shadow-2xl space-y-5">
-          <div class="flex items-center justify-between">
-            <button type="button" data-go-screen="know-menu" class="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center font-black text-xl btn-pop">‹</button>
-            <h2 class="text-xl font-black">Puntos para ganar</h2>
-            <div class="w-11"></div>
-          </div>
-          <div id="know-goal-list" class="bg-[#181a1f]/95 rounded-3xl border border-white/10 divide-y divide-white/10 overflow-hidden"></div>
-        </div>
-      </section>
-
-      <section id="screen-know-play" class="hidden animate-pop">
-        <div id="know-play-shell" class="rounded-[2rem] p-4 sm:p-6 max-w-xl mx-auto shadow-2xl space-y-4 bg-[#63060c] text-white">
-          <div class="flex items-center justify-between px-1">
-            <div class="w-9"></div>
-            <div id="know-play-mode-title" class="font-black text-lg">Amigos</div>
-            <button id="btn-know-exit" type="button" class="w-9 h-9 rounded-full hover:bg-white/15 flex items-center justify-center font-black text-xl btn-pop">✕</button>
-          </div>
-          <div id="know-card" class="rounded-[2rem] p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[380px] bg-[#ff082f] shadow-xl space-y-5">
-            <div id="know-avatar-slot" class="w-28 h-28 flex items-center justify-center"></div>
-            <div id="know-turn-pill" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/30 font-extrabold text-sm">
-              <span>✊</span><span id="know-turn-text"></span>
-            </div>
-            <h2 id="know-question-text" class="text-2xl sm:text-3xl font-black leading-tight max-w-md"></h2>
-          </div>
-          <div id="know-phase-answer" class="space-y-3">
-            <div class="flex justify-center">
-              <button id="btn-know-new-q" type="button" class="text-sm font-extrabold text-white/90 hover:text-white py-1 px-3 rounded-xl btn-pop">↻ Nueva pregunta</button>
-            </div>
-            <button id="btn-know-answered" type="button" class="w-full py-4 rounded-full bg-white text-slate-950 font-black text-lg shadow-lg btn-pop">Respondido</button>
-          </div>
-          <div id="know-phase-judge" class="hidden space-y-3">
-            <p id="know-judge-prompt" class="text-center text-sm sm:text-base font-extrabold"></p>
-            <div class="grid grid-cols-2 gap-3">
-              <button id="btn-know-no" type="button" class="py-4 rounded-full bg-[#ff1e38] text-white font-black text-lg btn-pop">No (-1)</button>
-              <button id="btn-know-yes" type="button" class="py-4 rounded-full bg-[#16c443] text-white font-black text-lg btn-pop">Sí (+1)</button>
-            </div>
-          </div>
-          <div id="know-phase-scores" class="hidden space-y-2.5">
-            <div class="text-center font-extrabold text-sm">Puntos (toca una ficha para continuar)</div>
-            <div id="know-scores-grid" class="grid grid-cols-2 gap-3"></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="screen-know-victory" class="hidden animate-pop">
-        <div class="party-stars rounded-[2rem] p-8 text-white max-w-xl mx-auto shadow-2xl text-center space-y-5">
-          <div class="text-6xl">🏆</div>
-          <h2 class="text-3xl font-black">¡Ganadores!</h2>
-          <p id="know-victory-winner" class="text-xl font-extrabold text-amber-300"></p>
-          <div id="know-victory-list" class="space-y-2 text-left"></div>
-          <div class="flex justify-center gap-3">
-            <button id="btn-know-again" type="button" class="px-6 py-3.5 rounded-full bg-white text-slate-950 font-black btn-pop">Jugar otra vez</button>
-            <button type="button" data-go-screen="know-menu" class="px-6 py-3.5 rounded-full bg-white/15 text-white font-black btn-pop">Configuración</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. VERDAD O RETO -->
-      <section id="screen-tod" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl font-black text-slate-900">Verdad o Reto</h2>
-              <p class="text-sm text-slate-600 font-medium">Mín. 3 jugadores · Normal · Picante · Fiesta</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex gap-2">
-              <button type="button" data-tod-mode="normal" class="tod-mode-btn px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold text-sm btn-pop">Normal</button>
-              <button type="button" data-tod-mode="picante" class="tod-mode-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-sm btn-pop">Picante</button>
-              <button type="button" data-tod-mode="fiesta" class="tod-mode-btn px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-sm btn-pop">Fiesta</button>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-bold">Jugadores: <strong id="tod-count">3</strong></span>
-              <button id="tod-remove" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200 btn-pop">-</button>
-              <button id="tod-add" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs btn-pop">+</button>
-            </div>
-          </div>
-          <div id="tod-players" class="flex flex-wrap gap-2"></div>
-          <div class="rounded-3xl bg-gradient-to-br from-rose-600 to-rose-800 text-white p-8 text-center space-y-4">
-            <div class="text-sm font-extrabold uppercase tracking-wider text-rose-200">Turno de <span id="tod-turn-name">Jugador 1</span></div>
-            <div id="tod-prompt" class="text-2xl md:text-3xl font-black min-h-[84px] flex items-center justify-center">Elige Verdad o Reto</div>
-            <div class="flex flex-wrap justify-center gap-3">
-              <button id="btn-tod-truth" type="button" class="px-6 py-3.5 rounded-2xl bg-white text-rose-700 font-black btn-pop">Verdad</button>
-              <button id="btn-tod-dare" type="button" class="px-6 py-3.5 rounded-2xl bg-amber-300 text-slate-950 font-black btn-pop">Reto</button>
-              <button id="btn-tod-next" type="button" class="px-6 py-3.5 rounded-2xl bg-black/30 hover:bg-black/40 text-white font-black btn-pop">Siguiente turno →</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. ¿QUÉ PREFIERES? -->
-      <section id="screen-wyr" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl font-black text-slate-900">¿Qué Prefieres?</h2>
-              <p class="text-sm text-slate-600 font-medium">Mín. 3 jugadores · 5 temas · Normal e Insano</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2">
-              <select id="wyr-topic" class="px-3.5 py-2 rounded-xl border-2 border-purple-200 font-bold text-sm bg-white">
-                <option value="cotidiano">Cotidiano</option>
-                <option value="amistad">Amistad</option>
-                <option value="viajes">Viajes</option>
-                <option value="comida">Comida</option>
-                <option value="tecnologia">Tecnología</option>
-              </select>
-              <button id="wyr-insane-toggle" type="button" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-extrabold text-sm btn-pop">Modo: Normal</button>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-bold">Jugadores: <strong id="wyr-count">3</strong></span>
-              <button id="wyr-remove" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200 btn-pop">-</button>
-              <button id="wyr-add" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs btn-pop">+</button>
-            </div>
-          </div>
-          <div class="text-center font-extrabold text-purple-800">Turno de <span id="wyr-turn-name">Jugador 1</span></div>
-          <div class="grid md:grid-cols-2 gap-4">
-            <button id="wyr-opt-a" type="button" class="p-7 rounded-3xl bg-gradient-to-br from-fuchsia-600 to-purple-700 text-white font-black text-xl shadow-lg btn-pop"></button>
-            <button id="wyr-opt-b" type="button" class="p-7 rounded-3xl bg-gradient-to-br from-indigo-600 to-blue-700 text-white font-black text-xl shadow-lg btn-pop"></button>
-          </div>
-          <div id="wyr-votes" class="grid grid-cols-2 gap-3 text-center font-extrabold text-sm"></div>
-          <div class="flex justify-end">
-            <button id="wyr-next" type="button" class="px-6 py-3 rounded-2xl bg-slate-900 text-white font-black btn-pop">Siguiente dilema →</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. SUBASTA $20 · $50 · $100 -->
-      <section id="screen-auction" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl font-black text-slate-900">Subasta $20 · $50 · $100</h2>
-              <p class="text-sm text-slate-600 font-medium">Mín. 2 jugadores · 4 temas · Puja en vivo</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <select id="auc-topic" class="px-3.5 py-2 rounded-xl border-2 border-amber-300 font-bold text-sm bg-white">
-              <option value="coleccionables">Coleccionables</option>
-              <option value="gadgets">Gadgets</option>
-              <option value="arte">Arte</option>
-              <option value="experiencias">Experiencias</option>
-            </select>
-            <div class="flex items-center gap-2">
-              <span class="text-sm font-bold">Jugadores: <strong id="auc-count">2</strong></span>
-              <button id="auc-remove" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200 btn-pop">-</button>
-              <button id="auc-add" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-xs btn-pop">+</button>
-            </div>
-          </div>
-          <div class="rounded-3xl bg-gradient-to-r from-amber-100 to-emerald-100 border-2 border-amber-300 p-6 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-extrabold uppercase text-amber-900">Lote actual</div>
-              <div id="auc-item-title" class="text-2xl font-black text-slate-900"></div>
-              <div class="text-sm font-bold text-slate-700 mt-1">Puja líder: <span id="auc-leader" class="text-emerald-800">Nadie</span> · <span id="auc-bid" class="text-blue-800">$0</span></div>
-            </div>
-            <div class="flex gap-2">
-              <button id="auc-bid-1" type="button" class="px-4 py-3 rounded-2xl bg-blue-600 text-white font-black btn-pop">+$1</button>
-              <button id="auc-bid-5" type="button" class="px-4 py-3 rounded-2xl bg-emerald-600 text-white font-black btn-pop">+$5</button>
-              <button id="auc-bid-10" type="button" class="px-4 py-3 rounded-2xl bg-amber-500 text-slate-950 font-black btn-pop">+$10</button>
-              <button id="auc-close" type="button" class="px-4 py-3 rounded-2xl bg-slate-900 text-white font-black btn-pop">Vender lote</button>
-            </div>
-          </div>
-          <div id="auc-players" class="grid sm:grid-cols-2 md:grid-cols-4 gap-3"></div>
-        </div>
-      </section>
-
-    </main>
-  </div>
-
-  <script>
-    (() => {
-      const MAX_PLAYERS = 10;
-      const SCREENS = [
-        'menu', 'quiz-menu', 'quiz', 'victory',
-        'hangman-menu', 'hangman-play',
-        'impostor-menu', 'impostor-play',
-        'know-menu', 'know-players', 'know-mode', 'know-goal', 'know-play', 'know-victory',
-        'tod', 'wyr', 'auction'
-      ];
-
-      let soundEnabled = true;
-      let audioCtx = null;
-      function playTone(freq, dur = 0.12, type = 'triangle', vol = 0.1) {
-        if (!soundEnabled) return;
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        g.gain.setValueAtTime(vol, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(g);
-        g.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
+        `;
+      } else {
+        wrap.innerHTML = '';
       }
-      const SFX = {
-        click: () => playTone(520, 0.06),
-        correct: () => { playTone(587, 0.1); setTimeout(() => playTone(880, 0.15), 80); },
-        wrong: () => playTone(210, 0.18, 'sawtooth', 0.08),
-        victory: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.16), i * 100))
+    }
+
+    function setQuizTheme(t) {
+      SFX.click();
+      state.setupConfig.quizTheme = t;
+      renderSetupOptions();
+    }
+
+    function setHangmanMode(m) {
+      SFX.click();
+      state.setupConfig.hangmanMode = m;
+      renderSetupOptions();
+    }
+
+    function setSetupTheme(t) {
+<!-- ... existing code ... -->
+      state.runtime = {
+        turn: 0,
+        qIndex: 0,
+        reveal: false,
+        usedLetters: [],
+        wrongCount: 0,
+        customWord: null,
+        settingCustomWord: g === 'ahorcado' && state.setupConfig.hangmanMode === 'elegir',
+        bid: 20,
+        bidder: 0,
+        timer: null
       };
 
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.remove('opacity-0');
-        el.classList.add('opacity-100');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { el.classList.remove('opacity-100'); el.classList.add('opacity-0'); }, 2200);
+      navigateTo('screen-gameplay');
+      renderGameplay();
+    }
+<!-- ... existing code ... -->
+      const meta = GAME_META[g];
+      document.getElementById('gp-icon').textContent = meta.icon;
+      document.getElementById('gp-title').textContent = meta.title;
+      document.getElementById('gp-meta').textContent = g === 'conocen'
+        ? `Modo: ${state.setupConfig.mode} · Meta: ${state.setupConfig.goal} pts`
+        : g === 'quiz'
+          ? `Tema: ${state.setupConfig.quizTheme} · +1 / -1 · Meta 15 pts`
+          : g === 'ahorcado'
+            ? (state.setupConfig.hangmanMode === 'elegir' ? 'Modo: Tú eliges la palabra · Cuerda café' : meta.sub)
+            : meta.sub;
+<!-- ... existing code ... -->
+      /* ---------- 1. Quiz Cultura General ---------- */
+      function renderQuiz() {
+        const themeKey = state.setupConfig.quizTheme || 'Mixto';
+        const pool = DATA.quiz[themeKey] || DATA.quiz.Mixto;
+        const item = pool[state.runtime.qIndex % pool.length];
+        const pIdx = state.runtime.turn % state.players.length;
+        const p = state.players[pIdx];
+        document.getElementById('gp-body').innerHTML = `
+          <div class="flex items-center justify-center gap-2.5 mb-4">
+            <div style="background-color:${getColorHex(p.colorId)}" class="w-10 h-10 rounded-xl flex items-center justify-center">${getMonkeySVG(p.monkeyId, 'w-8 h-8')}</div>
+            <div class="font-black text-slate-900">Responde: ${p.name} <span class="ml-1 px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 text-xs">${themeKey}</span></div>
+          </div>
+          <div class="rounded-3xl p-6 sm:p-8 text-center bg-blue-50 border-2 border-blue-200 mb-5">
+            <p class="text-xl sm:text-2xl font-black text-slate-900">${item.q}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+            ${item.opts.map((opt, idx) => `
+              <button onclick="answerQuiz(${idx}, ${item.a}, ${pIdx})" class="py-3.5 px-5 rounded-2xl bg-white hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 font-bold text-slate-800 text-base transition active:scale-95">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        `;
+        renderScoreboard(true);
       }
+<!-- ... existing code ... -->
+      /* ---------- 3. El Ahorcado ---------- */
+      function renderAhorcado() {
+        const setterIdx = state.runtime.turn % state.players.length;
+        const guesserIdx = (state.runtime.turn + 1) % state.players.length;
+        const setter = state.players[setterIdx];
+        const guesser = state.players[guesserIdx];
 
-      function showScreen(name) {
-        stopQuizTimer();
-        SCREENS.forEach((s) => {
-          const el = document.getElementById('screen-' + s);
-          if (el) el.classList.toggle('hidden', s !== name);
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-      // --- QUIZ ---
-      const QBANK = {
-        futbol: [{ q: '¿Quién ganó el Mundial 2022?', opts: ['Argentina', 'Francia', 'Brasil', 'Croacia'], a: 0 }, { q: '¿Jugadores por equipo?', opts: ['9', '10', '11', '12'], a: 2 }],
-        historia: [{ q: '¿Año de llegada a América?', opts: ['1492', '1519', '1453', '1600'], a: 0 }, { q: '¿Quién pintó La última cena?', opts: ['Da Vinci', 'Picasso', 'Dalí', 'Monet'], a: 0 }],
-        geografia: [{ q: '¿Océano más grande?', opts: ['Atlántico', 'Índico', 'Pacífico', 'Ártico'], a: 2 }, { q: '¿Capital de Canadá?', opts: ['Toronto', 'Ottawa', 'Vancouver', 'Lima'], a: 1 }],
-        famosos: [{ q: '¿Banda de Abbey Road?', opts: ['Queen', 'The Beatles', 'ABBA', 'Blur'], a: 1 }, { q: '¿Autora de Harry Potter?', opts: ['J.K. Rowling', 'Isabel Allende', 'Sofía', 'Ana'], a: 0 }]
-      };
-      const quiz = { topic: 'mixto', players: [{ name: 'Jugador 1', score: 0 }, { name: 'Jugador 2', score: 0 }], turn: 0, q: null, answered: false, timer: null, t: 10 };
-      function stopQuizTimer() { clearInterval(quiz.timer); quiz.timer = null; }
-      function renderQuizMenu() {
-        document.querySelectorAll('.topic-card').forEach((c) => c.classList.toggle('ring-4', c.dataset.topic === quiz.topic));
-        document.getElementById('players-count-label').textContent = quiz.players.length;
-        const list = document.getElementById('players-list');
-        list.innerHTML = '';
-        quiz.players.forEach((p, i) => {
-          const inp = document.createElement('input');
-          inp.className = 'px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold';
-          inp.value = p.name;
-          inp.oninput = (e) => { quiz.players[i].name = e.target.value || `Jugador ${i + 1}`; };
-          list.appendChild(inp);
-        });
-      }
-      function startQuiz() {
-        quiz.players.forEach((p) => { p.score = 0; });
-        quiz.turn = 0;
-        showScreen('quiz');
-        nextQuizQ();
-      }
-      function nextQuizQ() {
-        stopQuizTimer();
-        const topics = quiz.topic === 'mixto' ? Object.keys(QBANK) : [quiz.topic];
-        const t = topics[Math.floor(Math.random() * topics.length)];
-        const pool = QBANK[t];
-        quiz.q = pool[Math.floor(Math.random() * pool.length)];
-        quiz.answered = false;
-        quiz.t = 10;
-        document.getElementById('quiz-topic-badge').textContent = t;
-        document.getElementById('quiz-current-player').textContent = quiz.players[quiz.turn].name;
-        document.getElementById('quiz-question-text').textContent = quiz.q.q;
-        document.getElementById('quiz-feedback').classList.add('hidden');
-        const opts = document.getElementById('quiz-options');
-        opts.innerHTML = '';
-        quiz.q.opts.forEach((o, i) => {
-          const b = document.createElement('button');
-          b.className = 'w-full text-left px-5 py-3.5 rounded-2xl border-2 border-slate-200 bg-white font-extrabold btn-pop';
-          b.textContent = o;
-          b.onclick = () => answerQuiz(i);
-          opts.appendChild(b);
-        });
-        renderQuizBoard();
-        const start = Date.now();
-        quiz.timer = setInterval(() => {
-          quiz.t = Math.max(0, 10 - (Date.now() - start) / 1000);
-          document.getElementById('quiz-timer-text').textContent = `${Math.ceil(quiz.t)}s`;
-          document.getElementById('quiz-timer-bar').style.width = `${quiz.t * 10}%`;
-          if (quiz.t <= 0) { stopQuizTimer(); answerQuiz(-1); }
-        }, 100);
-      }
-      function answerQuiz(idx) {
-        if (quiz.answered) return;
-        quiz.answered = true;
-        stopQuizTimer();
-        const p = quiz.players[quiz.turn];
-        const fb = document.getElementById('quiz-feedback');
-        fb.classList.remove('hidden');
-        if (idx === quiz.q.a) {
-          p.score += 1; SFX.correct();
-          fb.className = 'p-4 rounded-2xl font-bold text-sm flex justify-between items-center bg-emerald-100 text-emerald-950';
-          document.getElementById('quiz-feedback-msg').textContent = `¡Correcto! +1 para ${p.name} (${p.score}/15)`;
-        } else {
-          p.score = Math.max(0, p.score - 1); SFX.wrong();
-          fb.className = 'p-4 rounded-2xl font-bold text-sm flex justify-between items-center bg-rose-100 text-rose-950';
-          document.getElementById('quiz-feedback-msg').textContent = `Fallo (-1). Respuesta: ${quiz.q.opts[quiz.q.a]}`;
+        if (state.setupConfig.hangmanMode === 'elegir' && state.runtime.settingCustomWord) {
+          document.getElementById('gp-body').innerHTML = `
+            <div class="max-w-lg mx-auto text-center">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black uppercase mb-3">
+                ✍️ Turno de ${setter.name} para elegir palabra
+              </div>
+              <p class="text-sm text-slate-600 font-semibold mb-4">
+                Escribe la palabra en secreto para que <strong class="text-slate-900">${guesser.name}</strong> la adivine.
+              </p>
+              <div class="space-y-3 text-left mb-5">
+                <div>
+                  <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Palabra secreta (solo letras)</label>
+                  <input id="hangman-word-input" type="password" maxlength="20" placeholder="Ej. MARIPOSA"
+                    class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-black text-lg tracking-wider uppercase" />
+                </div>
+                <div>
+                  <label class="block text-xs font-extrabold uppercase text-slate-500 mb-1">Pista (opcional)</label>
+                  <input id="hangman-hint-input" type="text" maxlength="60" placeholder="Ej. Insecto con alas de colores"
+                    class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:outline-none font-semibold text-sm" />
+                </div>
+              </div>
+              <button onclick="submitCustomHangmanWord()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow-lg transition active:scale-95">
+                🔒 Guardar palabra y pasar a ${guesser.name}
+              </button>
+            </div>
+          `;
+          renderScoreboard(false);
+          return;
         }
-        renderQuizBoard();
-      }
-      function renderQuizBoard() {
-        const b = document.getElementById('quiz-scoreboard');
-        b.innerHTML = '';
-        quiz.players.forEach((p, i) => {
-          b.innerHTML += `<div class="p-3 rounded-2xl border-2 ${i === quiz.turn ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-white'}"><div class="text-xs font-bold text-slate-500">${esc(p.name)}</div><div class="text-2xl font-black">${p.score}</div></div>`;
-        });
+
+        const fallback = DATA.ahorcado[state.runtime.qIndex % DATA.ahorcado.length];
+        const item = state.runtime.customWord || fallback;
+        const used = state.runtime.usedLetters;
+        const display = item.w.split('').map(ch => used.includes(ch) ? ch : '_').join(' ');
+        const won = item.w.split('').every(ch => used.includes(ch));
+        const letters = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split('');
+
+        document.getElementById('gp-body').innerHTML = `
+          <div class="text-center mb-4">
+            ${state.setupConfig.hangmanMode === 'elegir' ? `
+              <div class="text-xs font-extrabold uppercase text-emerald-700 mb-1">
+                ${setter.name} eligió la palabra · Adivina: ${guesser.name}
+              </div>
+            ` : ''}
+            <div class="text-xs font-extrabold uppercase text-emerald-700 mb-1">Pista: ${item.h}</div>
+            <div class="text-3xl sm:text-5xl font-black tracking-[0.2em] text-slate-900 my-4">${display}</div>
+            <div class="text-xs font-bold text-amber-800 bg-amber-100 inline-block px-3 py-1 rounded-full">Errores: ${state.runtime.wrongCount} / 6</div>
+          </div>
+          ${won || state.runtime.wrongCount >= 6 ? `
+            <div class="text-center my-5">
+              <div class="font-black text-xl mb-3 ${won ? 'text-emerald-600' : 'text-rose-600'}">
+                ${won ? '¡Adivinaron la palabra!' : `Era: ${item.w}`}
+              </div>
+              <button onclick="nextAhorcado()" class="px-7 py-3 rounded-2xl bg-emerald-600 text-white font-black shadow-lg">Siguiente palabra ➜</button>
+            </div>
+          ` : `
+            <div class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto mt-4">
+              ${letters.map(l => `
+                <button ${used.includes(l) ? 'disabled' : ''} onclick="guessLetter('${l}', '${item.w}')"
+                  class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-black text-sm transition ${used.includes(l) ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-white border-2 border-slate-200 hover:border-emerald-500 text-slate-800 active:scale-95'}">
+                  ${l}
+                </button>
+              `).join('')}
+            </div>
+          `}
+        `;
+        renderScoreboard(false);
       }
 
-      // --- AHORCADO ---
-      const ALPHA = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
-      const hm = { players: ['Jugador 1', 'Jugador 2'], host: 0, word: '', guessed: new Set(), mistakes: 0, done: false };
-      function renderHmMenu() {
-        document.getElementById('hm-players-count').textContent = hm.players.length;
-        const list = document.getElementById('hm-players-list');
-        list.innerHTML = '';
-        hm.players.forEach((n, i) => {
-          const inp = document.createElement('input');
-          inp.className = 'px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold';
-          inp.value = n;
-          inp.oninput = (e) => { hm.players[i] = e.target.value || `Jugador ${i + 1}`; syncHmHost(); };
-          list.appendChild(inp);
-        });
-        syncHmHost();
-      }
-      function syncHmHost() {
-        const sel = document.getElementById('hm-host-select');
-        sel.innerHTML = hm.players.map((n, i) => `<option value="${i}">${esc(n)}</option>`).join('');
-      }
-      function startHm() {
-        const w = (document.getElementById('hm-word-input').value || '').toUpperCase().replace(/[^A-ZÑ]/g, '');
-        if (w.length < 2) return showToast('Escribe una palabra de al menos 2 letras.');
-        hm.host = Number(document.getElementById('hm-host-select').value || 0);
-        hm.word = w; hm.guessed = new Set(); hm.mistakes = 0; hm.done = false;
-        document.getElementById('hm-word-input').value = '';
-        document.getElementById('hm-host-label').textContent = hm.players[hm.host];
-        document.getElementById('hm-guessers-label').textContent = hm.players.filter((_, i) => i !== hm.host).join(', ');
-        document.getElementById('hm-status-banner').classList.add('hidden');
-        renderHmBoard();
-        showScreen('hangman-play');
-      }
-      function renderHmBoard() {
-        for (let i = 1; i <= 6; i++) document.getElementById('hm-part-' + i).classList.toggle('hidden', i > hm.mistakes);
-        document.getElementById('hm-mistakes-label').textContent = `Errores: ${hm.mistakes} / 6`;
-        const slots = document.getElementById('hm-word-slots');
-        slots.innerHTML = '';
-        let all = true;
-        for (const ch of hm.word) {
-          const rev = hm.guessed.has(ch) || hm.done;
-          if (!hm.guessed.has(ch)) all = false;
-          slots.innerHTML += `<div class="w-10 h-12 rounded-xl border-b-4 border-slate-800 bg-white flex items-center justify-center font-black text-xl">${rev ? ch : ''}</div>`;
+      function submitCustomHangmanWord() {
+        const rawWord = (document.getElementById('hangman-word-input')?.value || '').trim().toUpperCase();
+        const cleanWord = rawWord.replace(/[^A-ZÑÁÉÍÓÚ]/g, '')
+          .replace(/Á/g, 'A').replace(/É/g, 'E').replace(/Í/g, 'I').replace(/Ó/g, 'O').replace(/Ú/g, 'U');
+        if (cleanWord.length < 2) {
+          showToast('Escribe una palabra secreta de al menos 2 letras.');
+          return;
         }
-        const kb = document.getElementById('hm-keyboard');
-        kb.innerHTML = '';
-        ALPHA.forEach((l) => {
-          const used = hm.guessed.has(l);
-          const btn = document.createElement('button');
-          btn.disabled = used || hm.done;
-          btn.textContent = l;
-          btn.className = `py-2 rounded-xl font-black text-xs ${used ? (hm.word.includes(l) ? 'bg-emerald-600 text-white' : 'bg-rose-200 text-rose-800') : 'bg-blue-50 text-blue-900 border border-blue-200'} btn-pop`;
-          btn.onclick = () => {
-            hm.guessed.add(l);
-            if (hm.word.includes(l)) SFX.correct();
-            else { SFX.wrong(); hm.mistakes++; }
-            if (hm.mistakes >= 6) {
-              hm.done = true;
-              const ban = document.getElementById('hm-status-banner');
-              ban.className = 'p-4 rounded-2xl font-extrabold text-sm bg-rose-100 text-rose-950';
-              ban.textContent = `Perdieron. Era: ${hm.word}`;
-              ban.classList.remove('hidden');
-            }
-            renderHmBoard();
-          };
-          kb.appendChild(btn);
-        });
-        if (!hm.done && all) {
-          hm.done = true; SFX.victory();
-          const ban = document.getElementById('hm-status-banner');
-          ban.className = 'p-4 rounded-2xl font-extrabold text-sm bg-emerald-100 text-emerald-950';
-          ban.textContent = `¡Ganaron! Palabra: ${hm.word}`;
-          ban.classList.remove('hidden');
+        const hint = (document.getElementById('hangman-hint-input')?.value || '').trim() || 'Palabra elegida por tu compañero';
+        SFX.turn();
+        state.runtime.customWord = { w: cleanWord, h: hint };
+        state.runtime.settingCustomWord = false;
+        state.runtime.usedLetters = [];
+        state.runtime.wrongCount = 0;
+        renderAhorcado();
+      }
+
+      function guessLetter(l, word) {
+        state.runtime.usedLetters.push(l);
+        if (word.includes(l)) SFX.correct();
+        else { SFX.wrong(); state.runtime.wrongCount++; }
+        renderAhorcado();
+      }
+
+      function nextAhorcado() {
+        SFX.turn();
+        state.runtime.qIndex++;
+        state.runtime.usedLetters = [];
+        state.runtime.wrongCount = 0;
+        state.runtime.customWord = null;
+        if (state.setupConfig.hangmanMode === 'elegir') {
+          state.runtime.turn++;
+          state.runtime.settingCustomWord = true;
         }
+        renderAhorcado();
       }
-
-      // --- IMPOSTOR ---
-      const IBANK = {
-        deportes: [{ w: 'Fútbol', h: 'Balón y porterías' }],
-        comida: [{ w: 'Pizza', h: 'Masa y queso' }],
-        objetos: [{ w: 'Paraguas', h: 'Protege de la lluvia' }],
-        juegos: [{ w: 'Minecraft', h: 'Bloques y cuevas' }],
-        animales: [{ w: 'Delfín', h: 'Mamífero marino' }],
-        lugares: [{ w: 'Playa', h: 'Arena y mar' }],
-        nombres: [{ w: 'Sofía', h: 'Nombre común' }]
-      };
-      const imp = { topic: 'mixto', diff: 'facil', players: ['Jugador 1', 'Jugador 2', 'Jugador 3'], round: 0, idx: 0, entry: null };
-      function renderImpMenu() {
-        document.querySelectorAll('.imp-topic-card').forEach((c) => c.classList.toggle('ring-2', c.dataset.impTopic === imp.topic));
-        document.querySelectorAll('.imp-diff-card').forEach((c) => c.classList.toggle('ring-2', c.dataset.impDiff === imp.diff));
-        document.getElementById('imp-players-count').textContent = imp.players.length;
-        const list = document.getElementById('imp-players-list');
-        list.innerHTML = '';
-        imp.players.forEach((n, i) => {
-          const inp = document.createElement('input');
-          inp.className = 'px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold';
-          inp.value = n;
-          inp.oninput = (e) => { imp.players[i] = e.target.value || `Jugador ${i + 1}`; };
-          list.appendChild(inp);
-        });
-      }
-      function startImp() {
-        const topics = imp.topic === 'mixto' ? Object.keys(IBANK) : [imp.topic];
-        const t = topics[Math.floor(Math.random() * topics.length)];
-        imp.entry = IBANK[t][0];
-        imp.idx = Math.floor(Math.random() * imp.players.length);
-        imp.round++;
-        document.getElementById('imp-round-badge').textContent = `Ronda #${imp.round} · ${t.toUpperCase()} · ${imp.diff.toUpperCase()}`;
-        document.getElementById('imp-final-reveal').classList.add('hidden');
-        document.getElementById('imp-secret-content').textContent = 'Toca un jugador para ver su rol.';
-        const g = document.getElementById('imp-players-grid');
-        g.innerHTML = '';
-        imp.players.forEach((n, i) => {
-          const b = document.createElement('button');
-          b.className = 'p-4 rounded-2xl border-2 border-indigo-200 bg-indigo-50 font-black btn-pop';
-          b.textContent = n;
-          b.onclick = () => {
-            SFX.click();
-            document.getElementById('imp-secret-content').innerHTML = i === imp.idx
-              ? `<strong class="text-rose-400">🕵️ ${esc(n)}: IMPOSTOR</strong> · Pista: <span class="text-amber-300">${esc(imp.entry.h)}</span>`
-              : `<strong class="text-emerald-400">✅ ${esc(n)}: TRIPULANTE</strong> · Palabra: <span class="text-white">${esc(imp.entry.w)}</span>`;
-          };
-          g.appendChild(b);
-        });
-        showScreen('impostor-play');
-      }
-
-      // --- ¿QUÉ TAN BIEN SE CONOCEN? ---
-      const KMODES = [
-        { id: 'amigos', name: 'Amigos', card: '#ff082f', shell: '#63060c' },
-        { id: 'pareja', name: 'Pareja', card: '#0b7bff', shell: '#06264d' },
-        { id: 'mejor_amigo', name: 'Mejor amigo', card: '#16c443', shell: '#094218' },
-        { id: 'familia', name: 'Familia', card: '#ff7b00', shell: '#572700' },
-        { id: 'extra_picante', name: 'Extra picante', card: '#e11d48', shell: '#4c0519' }
-      ];
-      const KQS = [
-        '¿De qué podría quejarse {t} durante horas?',
-        '¿Qué papel tendría {t} en una película de zombis?',
-        '¿Qué plato no sabe cocinar en absoluto {t}?'
-      ];
-      const know = { players: [{ name: 'Jugador 1', score: 0 }, { name: 'Jugador 2', score: 0 }], mode: 'amigos', points: true, goal: 10, asker: 0, target: 1, phase: 'answer', delta: null, q: '' };
-      function renderKnowMenu() {
-        const m = KMODES.find((x) => x.id === know.mode) || KMODES[0];
-        document.getElementById('know-players-count-badge').textContent = know.players.length;
-        document.getElementById('know-mode-badge').textContent = m.name;
-        document.getElementById('know-goal-badge').textContent = know.goal;
-        const knob = document.getElementById('know-points-knob');
-        knob.classList.toggle('translate-x-6', know.points);
-        knob.classList.toggle('translate-x-0', !know.points);
-      }
-      function renderKnowPlayers() {
-        document.getElementById('know-p-count').textContent = know.players.length;
-        const list = document.getElementById('know-players-list');
-        list.innerHTML = '';
-        know.players.forEach((p, i) => {
-          const inp = document.createElement('input');
-          inp.className = 'w-full px-4 py-2.5 rounded-2xl bg-white/10 text-white font-bold';
-          inp.value = p.name;
-          inp.oninput = (e) => { know.players[i].name = e.target.value || `Jugador ${i + 1}`; };
-          list.appendChild(inp);
-        });
-      }
-      function renderKnowModes() {
-        const c = document.getElementById('know-mode-cards');
-        c.innerHTML = '';
-        KMODES.forEach((m) => {
-          const b = document.createElement('button');
-          b.className = 'w-full p-4 rounded-3xl text-left font-black text-xl border-2 border-white/20 btn-pop';
-          b.style.backgroundColor = m.card;
-          b.textContent = m.name + (m.id === know.mode ? ' ✓' : '');
-          b.onclick = () => { know.mode = m.id; renderKnowMenu(); showScreen('know-menu'); };
-          c.appendChild(b);
-        });
-      }
-      function renderKnowGoals() {
-        const l = document.getElementById('know-goal-list');
-        l.innerHTML = '';
-        [3, 5, 10, 15].forEach((g) => {
-          const b = document.createElement('button');
-          b.className = 'w-full px-5 py-4 flex justify-between font-extrabold btn-pop';
-          b.innerHTML = `<span>${g} puntos</span><span>${g === know.goal ? '✓' : ''}</span>`;
-          b.onclick = () => { know.goal = g; renderKnowMenu(); showScreen('know-menu'); };
-          l.appendChild(b);
-        });
-      }
-      function pickKnowQ() {
-        const tpl = KQS[Math.floor(Math.random() * KQS.length)];
-        know.q = tpl.replace('{t}', know.players[know.target].name);
-      }
-      function startKnow() {
-        know.players.forEach((p) => { p.score = 0; });
-        know.asker = 0; know.target = know.players.length > 1 ? 1 : 0; know.phase = 'answer'; know.delta = null;
-        pickKnowQ(); renderKnowPlay(); showScreen('know-play');
-      }
-      function renderKnowPlay() {
-        const m = KMODES.find((x) => x.id === know.mode) || KMODES[0];
-        const shell = document.getElementById('know-play-shell');
-        const card = document.getElementById('know-card');
-        shell.style.backgroundColor = know.phase === 'judge' ? '#052242' : (know.phase === 'scores' ? (know.delta === 1 ? '#094218' : '#63060c') : m.shell);
-        card.style.backgroundColor = know.phase === 'judge' ? '#0b7bff' : (know.phase === 'scores' ? (know.delta === 1 ? '#16c443' : '#ff082f') : m.card);
-        document.getElementById('know-play-mode-title').textContent = m.name;
-        document.getElementById('know-avatar-slot').innerHTML = `<div class="w-24 h-24 rounded-full bg-amber-300 border-4 border-slate-950 flex items-center justify-center text-4xl">🌼</div>`;
-        document.getElementById('know-turn-text').textContent = `Turno de ${know.players[know.asker].name}`;
-        document.getElementById('know-question-text').textContent = know.q;
-        document.getElementById('know-phase-answer').classList.toggle('hidden', know.phase !== 'answer');
-        document.getElementById('know-phase-judge').classList.toggle('hidden', know.phase !== 'judge');
-        document.getElementById('know-phase-scores').classList.toggle('hidden', know.phase !== 'scores');
-        document.getElementById('know-judge-prompt').textContent = `${know.players[know.target].name}, ¿la respuesta era correcta?`;
-        if (know.phase === 'scores') {
-          const g = document.getElementById('know-scores-grid');
-          g.innerHTML = '';
-          know.players.forEach((p, i) => {
-            const b = document.createElement('button');
-            b.className = `p-4 rounded-3xl font-black text-slate-950 btn-pop ${i === know.target ? 'bg-[#bce6c3]' : 'bg-white'}`;
-            b.innerHTML = `<div class="text-2xl">${p.score}</div><div class="text-xs">${esc(p.name)}</div>`;
-            b.onclick = () => {
-              know.asker = (know.asker + 1) % know.players.length;
-              know.target = (know.asker + 1) % know.players.length;
-              know.phase = 'answer'; know.delta = null;
-              pickKnowQ(); renderKnowPlay();
-            };
-            g.appendChild(b);
-          });
-        }
-      }
-
-      // --- VERDAD O RETO ---
-      const TOD = {
-        normal: { t: ['¿Cuál es tu mayor miedo?', '¿Qué mentira dijiste esta semana?'], d: ['Imita a alguien del grupo 20s', 'Habla con acento hasta tu próximo turno'] },
-        picante: { t: ['¿Quién te parece más atractivo del grupo?', '¿Cuál es tu crush secreto?'], d: ['Envía un emoji misterioso a tu último chat', 'Haz 10 sentadillas mirando a los ojos'] },
-        fiesta: { t: ['¿Cuál ha sido tu peor resaca o desvelo?', '¿Qué canción cantas a gritos?'], d: ['Baila 15 segundos sin música', 'Brinda con agua como si fuera champán'] }
-      };
-      const tod = { mode: 'normal', players: ['Jugador 1', 'Jugador 2', 'Jugador 3'], turn: 0 };
-      function renderTod() {
-        document.getElementById('tod-count').textContent = tod.players.length;
-        document.getElementById('tod-turn-name').textContent = tod.players[tod.turn];
-        document.getElementById('tod-players').innerHTML = tod.players.map((p, i) => `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${i === tod.turn ? 'bg-rose-600 text-white' : 'bg-slate-200 text-slate-800'}">${esc(p)}</span>`).join('');
-      }
-
-      // --- ¿QUÉ PREFIERES? ---
-      const WYR = {
-        cotidiano: [['Despertar 1h antes', 'Acostarte 1h después'], ['Sin café', 'Sin azúcar']],
-        amistad: [['Amigo que siempre llega tarde', 'Amigo que lee todo tu chat'], ['Viaje grupal', 'Cena íntima']],
-        viajes: [['Playa todo el año', 'Montaña nevada'], ['Vuelo largo', 'Carretera 14h']],
-        comida: [['Tacos diarios', 'Pizza diaria'], ['Postre salado', 'Plato fuerte dulce']],
-        tecnologia: [['Sin Wi-Fi 1 semana', 'Sin batería >20%'], ['Modo oscuro siempre', 'Modo claro siempre']]
-      };
-      const wyr = { players: ['Jugador 1', 'Jugador 2', 'Jugador 3'], turn: 0, insane: false, pair: WYR.cotidiano[0], votes: [0, 0] };
-      function renderWyr() {
-        document.getElementById('wyr-count').textContent = wyr.players.length;
-        document.getElementById('wyr-turn-name').textContent = wyr.players[wyr.turn];
-        const prefix = wyr.insane ? '🔥 INSANO: ' : '';
-        document.getElementById('wyr-opt-a').textContent = prefix + wyr.pair[0];
-        document.getElementById('wyr-opt-b').textContent = prefix + wyr.pair[1];
-        document.getElementById('wyr-votes').innerHTML = `<div class="p-3 rounded-2xl bg-fuchsia-50 text-fuchsia-900">Opción A: ${wyr.votes[0]} votos</div><div class="p-3 rounded-2xl bg-blue-50 text-blue-900">Opción B: ${wyr.votes[1]} votos</div>`;
-      }
-
-      // --- SUBASTA ---
-      const AUC = {
-        coleccionables: ['Carta Rara 1999', 'Vinilo Firmado'],
-        gadgets: ['Consola Retro', 'Audífonos Pro'],
-        arte: ['Lienzo Abstracto', 'Escultura Mini'],
-        experiencias: ['Pase VIP Estadio', 'Cena Degustación']
-      };
-      const auc = { players: [{ name: 'Jugador 1', budget: 100 }, { name: 'Jugador 2', budget: 100 }], lot: 0, bid: 0, leader: -1 };
-      function renderAuc() {
-        const topic = document.getElementById('auc-topic').value;
-        const pool = AUC[topic] || AUC.coleccionables;
-        document.getElementById('auc-count').textContent = auc.players.length;
-        document.getElementById('auc-item-title').textContent = pool[auc.lot % pool.length];
-        document.getElementById('auc-leader').textContent = auc.leader >= 0 ? auc.players[auc.leader].name : 'Nadie';
-        document.getElementById('auc-bid').textContent = `$${auc.bid}`;
-        document.getElementById('auc-players').innerHTML = auc.players.map((p, i) => `<div class="p-3 rounded-2xl border-2 ${i === auc.leader ? 'border-emerald-500 bg-emerald-50' : 'border-slate-200 bg-white'}"><div class="font-extrabold text-sm">${esc(p.name)}</div><div class="text-xl font-black text-emerald-700">$${p.budget}</div></div>`).join('');
-      }
-
-      // --- EVENTOS GLOBALES ---
-      document.getElementById('btn-home-brand').onclick = () => showScreen('menu');
-      document.getElementById('btn-header-menu').onclick = () => showScreen('menu');
-      document.getElementById('btn-toggle-sound').onclick = () => {
-        soundEnabled = !soundEnabled;
-        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-        document.getElementById('sound-label').textContent = soundEnabled ? 'Sonido' : 'Silencio';
-      };
-      document.querySelectorAll('[data-go-screen]').forEach((b) => b.onclick = () => showScreen(b.dataset.goScreen));
-
-      document.getElementById('pick-game-quiz').onclick = () => { renderQuizMenu(); showScreen('quiz-menu'); };
-      document.getElementById('pick-game-hangman').onclick = () => { renderHmMenu(); showScreen('hangman-menu'); };
-      document.getElementById('pick-game-impostor').onclick = () => { renderImpMenu(); showScreen('impostor-menu'); };
-      document.getElementById('pick-game-know').onclick = () => { renderKnowMenu(); showScreen('know-menu'); };
-      document.getElementById('pick-game-tod').onclick = () => { renderTod(); showScreen('tod'); };
-      document.getElementById('pick-game-wyr').onclick = () => { renderWyr(); showScreen('wyr'); };
-      document.getElementById('pick-game-auction').onclick = () => { renderAuc(); showScreen('auction'); };
-
-      // Quiz
-      document.querySelectorAll('.topic-card').forEach((c) => c.onclick = () => { quiz.topic = c.dataset.topic; renderQuizMenu(); });
-      document.getElementById('btn-add-player').onclick = () => { if (quiz.players.length < MAX_PLAYERS) { quiz.players.push({ name: `Jugador ${quiz.players.length + 1}`, score: 0 }); renderQuizMenu(); } };
-      document.getElementById('btn-remove-player').onclick = () => { if (quiz.players.length > 2) { quiz.players.pop(); renderQuizMenu(); } };
-      document.getElementById('btn-start-quiz').onclick = startQuiz;
-      document.getElementById('btn-next-question').onclick = () => {
-        const p = quiz.players[quiz.turn];
-        if (p.score >= 15) {
-          SFX.victory();
-          document.getElementById('victory-winner-text').textContent = `${p.name} ganó con ${p.score} pts`;
-          document.getElementById('victory-standings').innerHTML = quiz.players.map((x) => `<div class="p-3 rounded-xl bg-slate-50 font-bold flex justify-between"><span>${esc(x.name)}</span><span>${x.score}</span></div>`).join('');
-          return showScreen('victory');
-        }
-        quiz.turn = (quiz.turn + 1) % quiz.players.length;
-        nextQuizQ();
-      };
-      document.getElementById('btn-play-again-quiz').onclick = startQuiz;
-
-      // Ahorcado
-      document.getElementById('hm-add-player').onclick = () => { if (hm.players.length < MAX_PLAYERS) { hm.players.push(`Jugador ${hm.players.length + 1}`); renderHmMenu(); } };
-      document.getElementById('hm-remove-player').onclick = () => { if (hm.players.length > 2) { hm.players.pop(); renderHmMenu(); } };
-      document.getElementById('btn-start-hangman').onclick = startHm;
-      document.getElementById('btn-hm-new-round').onclick = () => { renderHmMenu(); showScreen('hangman-menu'); };
-
-      // Impostor
-      document.querySelectorAll('.imp-topic-card').forEach((c) => c.onclick = () => { imp.topic = c.dataset.impTopic; renderImpMenu(); });
-      document.querySelectorAll('.imp-diff-card').forEach((c) => c.onclick = () => { imp.diff = c.dataset.impDiff; renderImpMenu(); });
-      document.getElementById('imp-add-player').onclick = () => { if (imp.players.length < MAX_PLAYERS) { imp.players.push(`Jugador ${imp.players.length + 1}`); renderImpMenu(); } };
-      document.getElementById('imp-remove-player').onclick = () => { if (imp.players.length > 3) { imp.players.pop(); renderImpMenu(); } };
-      document.getElementById('btn-start-impostor').onclick = startImp;
-      document.getElementById('btn-imp-next-round').onclick = startImp;
-      document.getElementById('btn-imp-hide-secret').onclick = () => { document.getElementById('imp-secret-content').textContent = 'Secreto oculto.'; };
-      document.getElementById('btn-imp-reveal-all').onclick = () => {
-        const el = document.getElementById('imp-final-reveal');
-        el.textContent = `Impostor: ${imp.players[imp.idx]} · Palabra: ${imp.entry.w}`;
-        el.classList.remove('hidden');
-      };
-
-      // ¿Qué tan bien se conocen?
-      document.getElementById('btn-know-help').onclick = () => showToast('Responde en persona, toca Respondido y califica Sí (+1) o No (-1).');
-      document.getElementById('know-open-players').onclick = () => { renderKnowPlayers(); showScreen('know-players'); };
-      document.getElementById('know-open-mode').onclick = () => { renderKnowModes(); showScreen('know-mode'); };
-      document.getElementById('know-open-goal').onclick = () => { renderKnowGoals(); showScreen('know-goal'); };
-      document.getElementById('know-points-toggle').onclick = () => { know.points = !know.points; renderKnowMenu(); };
-      document.getElementById('know-add-player').onclick = () => { if (know.players.length < MAX_PLAYERS) { know.players.push({ name: `Jugador ${know.players.length + 1}`, score: 0 }); renderKnowPlayers(); renderKnowMenu(); } };
-      document.getElementById('know-remove-player').onclick = () => { if (know.players.length > 2) { know.players.pop(); renderKnowPlayers(); renderKnowMenu(); } };
-      document.getElementById('btn-start-know').onclick = startKnow;
-      document.getElementById('btn-know-exit').onclick = () => showScreen('know-menu');
-      document.getElementById('btn-know-new-q').onclick = () => { pickKnowQ(); renderKnowPlay(); };
-      document.getElementById('btn-know-answered').onclick = () => {
-        if (!know.points) { know.asker = (know.asker + 1) % know.players.length; know.target = (know.asker + 1) % know.players.length; pickKnowQ(); return renderKnowPlay(); }
-        know.phase = 'judge'; renderKnowPlay();
-      };
-      const judgeK = (ok) => {
-        const t = know.players[know.target];
-        t.score += ok ? 1 : -1;
-        know.delta = ok ? 1 : -1;
-        ok ? SFX.correct() : SFX.wrong();
-        if (t.score >= know.goal) {
-          SFX.victory();
-          document.getElementById('know-victory-winner').textContent = `${t.name} alcanzó ${t.score} pts`;
-          document.getElementById('know-victory-list').innerHTML = know.players.map((p) => `<div class="p-3 rounded-xl bg-white/10 font-bold flex justify-between"><span>${esc(p.name)}</span><span>${p.score}</span></div>`).join('');
-          return showScreen('know-victory');
-        }
-        know.phase = 'scores'; renderKnowPlay();
-      };
-      document.getElementById('btn-know-yes').onclick = () => judgeK(true);
-      document.getElementById('btn-know-no').onclick = () => judgeK(false);
-      document.getElementById('btn-know-again').onclick = startKnow;
-
-      // Verdad o Reto
-      document.querySelectorAll('.tod-mode-btn').forEach((b) => b.onclick = () => { tod.mode = b.dataset.todMode; document.querySelectorAll('.tod-mode-btn').forEach((x) => x.className = 'tod-mode-btn px-4 py-2 rounded-xl font-extrabold text-sm btn-pop ' + (x === b ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-800')); });
-      document.getElementById('tod-add').onclick = () => { if (tod.players.length < MAX_PLAYERS) { tod.players.push(`Jugador ${tod.players.length + 1}`); renderTod(); } };
-      document.getElementById('tod-remove').onclick = () => { if (tod.players.length > 3) { tod.players.pop(); tod.turn %= tod.players.length; renderTod(); } };
-      document.getElementById('btn-tod-truth').onclick = () => { const arr = TOD[tod.mode].t; document.getElementById('tod-prompt').textContent = 'VERDAD: ' + arr[Math.floor(Math.random() * arr.length)]; };
-      document.getElementById('btn-tod-dare').onclick = () => { const arr = TOD[tod.mode].d; document.getElementById('tod-prompt').textContent = 'RETO: ' + arr[Math.floor(Math.random() * arr.length)]; };
-      document.getElementById('btn-tod-next').onclick = () => { tod.turn = (tod.turn + 1) % tod.players.length; document.getElementById('tod-prompt').textContent = 'Elige Verdad o Reto'; renderTod(); };
-
-      // ¿Qué Prefieres?
-      document.getElementById('wyr-topic').onchange = (e) => { wyr.pair = WYR[e.target.value][0]; wyr.votes = [0, 0]; renderWyr(); };
-      document.getElementById('wyr-insane-toggle').onclick = (e) => { wyr.insane = !wyr.insane; e.target.textContent = wyr.insane ? 'Modo: Insano 🔥' : 'Modo: Normal'; renderWyr(); };
-      document.getElementById('wyr-add').onclick = () => { if (wyr.players.length < MAX_PLAYERS) { wyr.players.push(`Jugador ${wyr.players.length + 1}`); renderWyr(); } };
-      document.getElementById('wyr-remove').onclick = () => { if (wyr.players.length > 3) { wyr.players.pop(); wyr.turn %= wyr.players.length; renderWyr(); } };
-      document.getElementById('wyr-opt-a').onclick = () => { wyr.votes[0]++; SFX.click(); renderWyr(); };
-      document.getElementById('wyr-opt-b').onclick = () => { wyr.votes[1]++; SFX.click(); renderWyr(); };
-      document.getElementById('wyr-next').onclick = () => {
-        const pool = WYR[document.getElementById('wyr-topic').value];
-        wyr.pair = pool[Math.floor(Math.random() * pool.length)];
-        wyr.votes = [0, 0];
-        wyr.turn = (wyr.turn + 1) % wyr.players.length;
-        renderWyr();
-      };
-
-      // Subasta
-      document.getElementById('auc-topic').onchange = renderAuc;
-      document.getElementById('auc-add').onclick = () => { if (auc.players.length < MAX_PLAYERS) { auc.players.push({ name: `Jugador ${auc.players.length + 1}`, budget: 100 }); renderAuc(); } };
-      document.getElementById('auc-remove').onclick = () => { if (auc.players.length > 2) { auc.players.pop(); renderAuc(); } };
-      const placeBid = (inc) => {
-        const nextBid = auc.bid + inc;
-        const cand = auc.players.findIndex((p) => p.budget >= nextBid);
-        if (cand < 0) return showToast('Sin presupuesto suficiente.');
-        auc.bid = nextBid; auc.leader = cand; SFX.click(); renderAuc();
-      };
-      document.getElementById('auc-bid-1').onclick = () => placeBid(1);
-      document.getElementById('auc-bid-5').onclick = () => placeBid(5);
-      document.getElementById('auc-bid-10').onclick = () => placeBid(10);
-      document.getElementById('auc-close').onclick = () => {
-        if (auc.leader >= 0) {
-          auc.players[auc.leader].budget -= auc.bid;
-          SFX.victory();
-          showToast(`Vendido a ${auc.players[auc.leader].name} por $${auc.bid}`);
-        }
-        auc.lot++; auc.bid = 0; auc.leader = -1; renderAuc();
-      };
-
-      renderKnowMenu();
-    })();
-  </script>
-</body>
-</html>
-'''
-
-with open('index.html', 'w', encoding='utf-8') as f:
-    f.write(html_code)
-print('Generated full index.html')
+<!-- ... existing code ... -->
