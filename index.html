@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trivia &amp; Juegos — Cultura General</title>
+  <title>Slash Games — Juega, diviértete y piensa</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -35,10 +35,28 @@
     }
 
     .card-surface {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
       border: 2px solid rgba(29, 78, 216, 0.14);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(250, 204, 21, 0.12);
+    }
+
+    .game-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 30px -8px rgba(15, 23, 42, 0.22);
+      filter: brightness(1.03);
+    }
+    .game-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 45%);
+      pointer-events: none;
     }
 
     .btn-pop {
@@ -62,25 +80,41 @@
 
   <div id="app" class="min-h-screen flex flex-col">
     <!-- HEADER FIJO SUPERIOR -->
-    <header class="bg-white/95 backdrop-blur border-b-2 border-blue-100 sticky top-0 z-30">
+    <header class="bg-white/95 backdrop-blur-md border-b-2 border-amber-200/80 sticky top-0 z-30 shadow-sm">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <button id="btn-home-brand" type="button" class="flex items-center gap-3 text-left btn-pop group">
-          <span class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-emerald-500 text-white flex items-center justify-center font-black text-xl shadow-md">?</span>
+          <span class="w-12 h-12 rounded-2xl bg-[#fef6d8] border-2 border-amber-300 flex items-center justify-center shadow-md overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
+            <svg viewBox="0 0 100 100" class="w-10 h-10" role="img" aria-label="Logo chango Slash Games">
+              <circle cx="22" cy="48" r="14" fill="#6b3e26" />
+              <circle cx="22" cy="48" r="8" fill="#f2c6a0" />
+              <circle cx="78" cy="48" r="14" fill="#6b3e26" />
+              <circle cx="78" cy="48" r="8" fill="#f2c6a0" />
+              <circle cx="50" cy="50" r="31" fill="#6b3e26" />
+              <ellipse cx="50" cy="59" rx="22" ry="18" fill="#f2c6a0" />
+              <circle cx="40" cy="45" r="7" fill="#fffbeb" />
+              <circle cx="60" cy="45" r="7" fill="#fffbeb" />
+              <circle cx="42" cy="45" r="3.5" fill="#0f172a" />
+              <circle cx="58" cy="45" r="3.5" fill="#0f172a" />
+              <path d="M41 67 q9 6 18 0" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </span>
           <div>
-            <div class="font-black text-slate-900 leading-tight group-hover:text-blue-700 transition-colors">Trivia &amp; Juegos</div>
-            <div class="text-xs font-semibold text-emerald-700">Meta Quiz: 15 pts · 10s · Subasta $20/$50/$100</div>
+            <div class="font-black text-slate-900 text-lg md:text-xl leading-none tracking-tight group-hover:text-blue-700 transition-colors">
+              Slash <span class="text-blue-700">Games</span>
+            </div>
+            <div class="text-xs font-bold text-emerald-700 mt-0.5">Juega, diviértete y piensa</div>
           </div>
         </button>
 
         <div class="flex items-center gap-2">
-          <button id="btn-header-avatar" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm border border-amber-200 flex items-center gap-1.5 btn-pop">
+          <button id="btn-header-avatar" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm border border-amber-200 flex items-center gap-1.5 shadow-sm btn-pop">
             <span id="header-p1-badge" class="w-6 h-6 rounded-full inline-flex items-center justify-center text-xs shadow-sm">🐵</span>
             <span class="hidden sm:inline">Avatares</span>
           </button>
-          <button id="btn-header-menu" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-sm border border-blue-200 btn-pop">
+          <button id="btn-header-menu" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-sm border border-blue-200 shadow-sm btn-pop">
             Menú
           </button>
-          <button id="btn-toggle-sound" type="button" aria-pressed="true" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 flex items-center gap-1.5 btn-pop">
+          <button id="btn-toggle-sound" type="button" aria-pressed="true" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 flex items-center gap-1.5 shadow-sm btn-pop">
             <span id="sound-icon">🔊</span>
             <span id="sound-label" class="hidden sm:inline">Sonido</span>
           </button>
@@ -92,61 +126,86 @@
 
       <!-- 1. MENÚ PRINCIPAL -->
       <section id="screen-menu" class="animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 md:p-8 grid md:grid-cols-12 gap-6 items-center">
+        <div class="card-surface rounded-[2rem] p-6 md:p-8 grid md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-7 space-y-4">
-            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase tracking-wider">
-              Laboratorio Web · 2 a 10 Jugadores
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase tracking-wider">
+                🎮 7 Juegos en Grupo
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+                👥 2 a 10 Jugadores
+              </span>
+            </div>
             <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
               Aprende, debate y <span class="text-blue-700">gana</span> en grupo
             </h1>
-            <p class="text-slate-600 font-medium">
-              Elige entre Quiz de Cultura General, El Ahorcado, El Impostor, Verdad o Reto, ¿Qué Prefieres?, Subasta o <strong>¿Qué tan bien se conocen?</strong>
+            <p class="text-slate-600 font-medium text-sm md:text-base">
+              Elige tu juego favorito en <strong>Slash Games</strong> y personaliza el chango y color de tu perfil.
             </p>
-            <div class="grid sm:grid-cols-2 gap-3 pt-2">
-              <button id="pick-game-quiz" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-left shadow-lg shadow-blue-600/20 btn-pop">
-                <div class="text-2xl mb-1">🧠</div>
-                <div class="font-black text-lg">Quiz Cultura General</div>
-                <div class="text-xs text-blue-100 font-semibold">+1 / -1 · 15 para ganar</div>
+            <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
+              <button id="pick-game-quiz" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 text-white text-left shadow-lg shadow-blue-600/20 btn-pop border border-white/20">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">🧠</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">2–10 J</span>
+                </div>
+                <div class="font-black text-lg leading-tight">Quiz Cultura General</div>
+                <div class="text-xs text-blue-100 font-semibold mt-0.5">+1 / -1 · 10s · Meta 15 pts</div>
               </button>
-              <button id="pick-game-tod" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white text-left shadow-lg shadow-rose-600/20 btn-pop">
-                <div class="text-2xl mb-1">🎲</div>
-                <div class="font-black text-lg">Verdad o Reto</div>
-                <div class="text-xs text-rose-100 font-semibold">Mín. 3 · Normal · Picante · Fiesta</div>
+              <button id="pick-game-tod" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-rose-600 to-rose-700 text-white text-left shadow-lg shadow-rose-600/20 btn-pop border border-white/20">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">🎲</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
+                </div>
+                <div class="font-black text-lg leading-tight">Verdad o Reto</div>
+                <div class="text-xs text-rose-100 font-semibold mt-0.5">Normal · Picante · Fiesta</div>
               </button>
-              <button id="pick-game-hangman" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 text-white text-left shadow-lg shadow-emerald-600/20 btn-pop">
-                <div class="text-2xl mb-1">🪢</div>
-                <div class="font-black text-lg">El Ahorcado</div>
-                <div class="text-xs text-emerald-100 font-semibold">Sin tiempo · Cuerda café</div>
+              <button id="pick-game-hangman" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white text-left shadow-lg shadow-emerald-600/20 btn-pop border border-white/20">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">🪢</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">2–10 J</span>
+                </div>
+                <div class="font-black text-lg leading-tight">El Ahorcado</div>
+                <div class="text-xs text-emerald-100 font-semibold mt-0.5">Sin tiempo · Cuerda café</div>
               </button>
-              <button id="pick-game-impostor" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white text-left shadow-lg shadow-indigo-900/25 btn-pop">
-                <div class="text-2xl mb-1">🕵️</div>
-                <div class="font-black text-lg">El Impostor</div>
-                <div class="text-xs text-indigo-200 font-semibold">Sin tiempo · Infinito · Con pistas y emojis</div>
+              <button id="pick-game-impostor" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 text-white text-left shadow-lg shadow-indigo-900/25 btn-pop border border-white/15">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">🕵️</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
+                </div>
+                <div class="font-black text-lg leading-tight">El Impostor</div>
+                <div class="text-xs text-indigo-200 font-semibold mt-0.5">Sin tiempo · Infinito · Pistas</div>
               </button>
-              <button id="pick-game-wyr" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-purple-700 hover:from-fuchsia-700 hover:to-purple-800 text-white text-left shadow-lg shadow-fuchsia-600/25 btn-pop">
-                <div class="text-2xl mb-1">⚖️</div>
-                <div class="font-black text-lg">¿Qué Prefieres?</div>
-                <div class="text-xs text-fuchsia-100 font-semibold">Mín. 3 · 5 temas · Normal e Insano</div>
+              <button id="pick-game-wyr" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-purple-700 text-white text-left shadow-lg shadow-fuchsia-600/25 btn-pop border border-white/20">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">⚖️</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
+                </div>
+                <div class="font-black text-lg leading-tight">¿Qué Prefieres?</div>
+                <div class="text-xs text-fuchsia-100 font-semibold mt-0.5">5 temas · Normal e Insano</div>
               </button>
-              <button id="pick-game-auction" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-amber-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-slate-950 text-left shadow-lg shadow-amber-500/25 btn-pop">
-                <div class="text-2xl mb-1">🏷️</div>
-                <div class="font-black text-lg">Subasta $20·$50·$100</div>
-                <div class="text-xs font-extrabold text-slate-900/80">Mín. 2 · 4 temas · Puja +$1</div>
+              <button id="pick-game-auction" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-amber-500 to-emerald-600 text-slate-950 text-left shadow-lg shadow-amber-500/25 btn-pop border border-white/30">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-2xl">🏷️</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/15 text-[10px] font-black uppercase">Mín. 2</span>
+                </div>
+                <div class="font-black text-lg leading-tight">Subasta $20·$50·$100</div>
+                <div class="text-xs font-extrabold text-slate-900/80 mt-0.5">4 temas · Puja +$1</div>
               </button>
 
               <!-- Nuevo juego destacado -->
-              <button id="pick-game-wky" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 hover:from-sky-600 hover:to-blue-800 text-white text-left shadow-lg shadow-sky-500/25 btn-pop sm:col-span-2 ring-2 ring-amber-300">
-                <div class="flex items-center justify-between">
-                  <div class="text-2xl mb-1">🫂</div>
+              <button id="pick-game-wky" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-sky-500 to-blue-700 text-white text-left shadow-lg shadow-sky-500/25 btn-pop sm:col-span-2 ring-2 ring-amber-300 border border-white/25">
+                <div class="flex items-center justify-between mb-1">
+                  <div class="flex items-center gap-2">
+                    <span class="text-2xl">🫂</span>
+                    <div class="font-black text-lg">¿Qué tan bien se conocen?</div>
+                  </div>
                   <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black text-[10px] uppercase">Nuevo</span>
                 </div>
-                <div class="font-black text-lg">¿Qué tan bien se conocen?</div>
                 <div class="text-xs text-sky-100 font-semibold">En persona · +1 / -1 · Meta 5, 10 o 15 pts · 5 modos</div>
               </button>
 
               <!-- Acceso destacado a Avatares y Colores -->
-              <button id="pick-game-avatars" type="button" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-950 text-left btn-pop sm:col-span-2 flex items-center justify-between gap-3">
+              <button id="pick-game-avatars" type="button" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-950 text-left btn-pop sm:col-span-2 flex items-center justify-between gap-3 shadow-sm">
                 <div class="flex items-center gap-3">
                   <div id="menu-p1-preview" class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-sm border-2 border-white shrink-0">🐵</div>
                   <div>
@@ -319,7 +378,7 @@
           </div>
           <div id="tod-avatar" class="w-24 h-24 rounded-3xl mx-auto flex items-center justify-center text-5xl shadow-lg border-4 border-white">🐵</div>
           <div id="tod-player-name" class="text-2xl font-black text-slate-900"></div>
-          <div id="tod-card" class="p-5 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-lg min-h-[100px] flex items-center justify-center">
+          <div id="tod-card" class="p-5 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-lg min-h-[110px] flex items-center justify-center">
             Elige Verdad o Reto 👇
           </div>
           <div class="grid grid-cols-2 gap-3">
@@ -480,7 +539,7 @@
             <button id="wyr-opt-a" type="button" class="p-6 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-black text-lg shadow-lg btn-pop min-h-[140px] flex flex-col items-center justify-center gap-2"></button>
             <button id="wyr-opt-b" type="button" class="p-6 rounded-3xl bg-gradient-to-br from-fuchsia-600 to-rose-600 text-white font-black text-lg shadow-lg btn-pop min-h-[140px] flex flex-col items-center justify-center gap-2"></button>
           </div>
-          <div id="wyr-vote-info" class="text-sm font-bold text-slate-600">Voten en persona o pulsen una opción para ver votos.</div>
+          <div id="wyr-vote-info" class="text-sm font-bold text-slate-600">Voten en persona o pulsen una opción para contar votos.</div>
           <button id="btn-wyr-next" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-black btn-pop">Siguiente dilema →</button>
         </div>
       </section>
@@ -530,7 +589,7 @@
             <div class="text-xs font-bold text-slate-600">Líder actual: <strong id="auc-leader">—</strong></div>
           </div>
           <div id="auc-bid-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-          <button id="btn-auc-sell" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-black btn-pop">🔨 ¡Vendido! Siguiente lote</button>
+          <button id="btn-auc-sell" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-black btn-pop">🔨 ¡Vendido! Adjudicar ganador</button>
         </div>
       </section>
 
@@ -639,47 +698,61 @@
   </div>
 
   <script>
-    // --- SISTEMA DE SONIDO (WEB AUDIO API) ---
+    // --- SISTEMA DE SONIDO DE ALTO VOLUMEN (Web Audio API con masterGain = 0.85) ---
     let soundEnabled = true;
     let audioCtx = null;
+    let masterGain = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.85;
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
 
     function playTone(type) {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        ensureAudio();
         const now = audioCtx.currentTime;
+        const playOsc = (freq, wave, start, dur, vol = 0.35, endFreq = null) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + start);
+          if (endFreq !== null) osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
+          gain.gain.setValueAtTime(vol, now + start);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now + start);
+          osc.stop(now + start + dur + 0.02);
+        };
+
         if (type === 'click') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(520, now);
-          gain.gain.setValueAtTime(0.06, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-          osc.start(now); osc.stop(now + 0.08);
+          playOsc(640, 'triangle', 0, 0.09, 0.32, 420);
         } else if (type === 'ok') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(523.25, now);
-          osc.frequency.setValueAtTime(659.25, now + 0.09);
-          osc.frequency.setValueAtTime(783.99, now + 0.18);
-          gain.gain.setValueAtTime(0.12, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-          osc.start(now); osc.stop(now + 0.35);
+          playOsc(523.25, 'triangle', 0, 0.14, 0.45);
+          playOsc(659.25, 'triangle', 0.09, 0.16, 0.48);
+          playOsc(783.99, 'triangle', 0.18, 0.28, 0.55);
         } else if (type === 'bad') {
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(220, now);
-          osc.frequency.linearRampToValueAtTime(140, now + 0.25);
-          gain.gain.setValueAtTime(0.08, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-          osc.start(now); osc.stop(now + 0.28);
+          playOsc(240, 'sawtooth', 0, 0.18, 0.38, 170);
+          playOsc(160, 'sawtooth', 0.12, 0.28, 0.42, 95);
         } else if (type === 'win') {
-          osc.type = 'triangle';
-          [523, 659, 784, 1046].forEach((f, idx) => osc.frequency.setValueAtTime(f, now + idx * 0.1));
-          gain.gain.setValueAtTime(0.14, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
-          osc.start(now); osc.stop(now + 0.6);
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            playOsc(f, 'triangle', idx * 0.11, 0.32, 0.55);
+          });
+        } else if (type === 'turn') {
+          playOsc(440, 'sine', 0, 0.12, 0.38, 660);
+        } else if (type === 'bid') {
+          playOsc(780, 'square', 0, 0.08, 0.22, 980);
+          playOsc(1040, 'triangle', 0.06, 0.14, 0.35);
+        } else if (type === 'reveal') {
+          playOsc(330, 'sine', 0, 0.16, 0.38, 590);
+          playOsc(590, 'triangle', 0.1, 0.2, 0.34, 880);
         }
       } catch (e) {}
     }
@@ -708,7 +781,7 @@
     ];
 
     let savedProfile = null;
-    try { savedProfile = JSON.parse(localStorage.getItem('trivia_p1_profile') || 'null'); } catch (e) {}
+    try { savedProfile = JSON.parse(localStorage.getItem('slash_games_p1') || 'null'); } catch (e) {}
     const globalP1 = savedProfile && typeof savedProfile.monkeyId === 'number'
       ? savedProfile
       : { name: 'Jugador 1', monkeyId: 0, colorId: 0 };
@@ -776,7 +849,7 @@
       showScreen('victory');
     }
 
-    function renderPlayersEditor(containerId, countId, list, minCount) {
+    function renderPlayersEditor(containerId, countId, list) {
       $(countId).textContent = list.length;
       $(containerId).innerHTML = list.map((p, i) => {
         const m = MONKEYS[p.monkeyId] || MONKEYS[0];
@@ -795,7 +868,7 @@
           list[idx].name = e.target.value;
           if (idx === 0) {
             globalP1.name = e.target.value || 'Jugador 1';
-            try { localStorage.setItem('trivia_p1_profile', JSON.stringify(globalP1)); } catch (err) {}
+            try { localStorage.setItem('slash_games_p1', JSON.stringify(globalP1)); } catch (err) {}
           }
         };
       });
@@ -834,7 +907,7 @@
     $('btn-save-avatar').onclick = () => {
       tempP1.name = $('p1-name-input').value.trim() || 'Jugador 1';
       Object.assign(globalP1, tempP1);
-      try { localStorage.setItem('trivia_p1_profile', JSON.stringify(globalP1)); } catch (e) {}
+      try { localStorage.setItem('slash_games_p1', JSON.stringify(globalP1)); } catch (e) {}
       syncGlobalP1();
       playTone('ok');
       showToast('¡Jugador 1 guardado para todos los juegos!');
@@ -874,7 +947,7 @@
         </button>
       `).join('');
       document.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => { quizState.topic = b.dataset.qt; playTone('click'); renderQuizMenu(); });
-      renderPlayersEditor('quiz-p-list', 'quiz-p-count', quizState.players, 2);
+      renderPlayersEditor('quiz-p-list', 'quiz-p-count', quizState.players);
     }
     $('quiz-add-p').onclick = () => { if (quizState.players.length < 10) { const i = quizState.players.length; quizState.players.push({ name: `Jugador ${i+1}`, monkeyId: i%15, colorId: i%15, score: 0 }); renderQuizMenu(); } };
     $('quiz-rm-p').onclick = () => { if (quizState.players.length > 2) { quizState.players.pop(); renderQuizMenu(); } };
@@ -924,13 +997,35 @@
       if (p.score >= 15) setTimeout(() => showVictory(p, quizState.players, () => $('btn-start-quiz').click()), 600);
     }
     $('btn-start-quiz').onclick = () => { quizState.players.forEach(p => p.score = 0); quizState.turn = 0; showScreen('quiz-play'); loadQuizQuestion(); };
-    $('btn-quiz-next').onclick = () => { quizState.turn = (quizState.turn + 1) % quizState.players.length; loadQuizQuestion(); };
+    $('btn-quiz-next').onclick = () => { quizState.turn = (quizState.turn + 1) % quizState.players.length; playTone('turn'); loadQuizQuestion(); };
 
     // --- 2. VERDAD O RETO ---
     const TOD_DATA = {
-      normal: { v: ['¿Cuál es tu mayor miedo?', '¿Cuál es tu comida favorita?', '¿Qué es lo más raro que has soñado?'], r: ['Haz 10 sentadillas.', 'Habla con acento durante 1 minuto.', 'Imita a otro jugador.'] },
-      picante: { v: ['¿Quién te parece más atractivo/a aquí?', '¿Cuál ha sido tu peor cita?', '¿Te han roto el corazón?'], r: ['Envía un emoji de fuego a tu 3er contacto.', 'Deja que el grupo lea tu última búsqueda.', 'Sostén la mirada con alguien 20 segundos.'] },
-      fiesta: { v: ['¿Cuál es la anécdota más loca en una fiesta?', '¿Qué es lo más vergonzoso que has hecho?', '¿Cuál es tu talento oculto?'], r: ['Baila 15 segundos sin música.', 'Canta el coro de tu canción favorita.', 'Haz un brindis épico por el Jugador 1.'] }
+      normal: {
+        v: ['¿Cuál es tu mayor miedo?', '¿Cuál es tu comida favorita?', '¿Qué es lo más raro que has soñado?', '¿Cuál ha sido tu peor corte de cabello?'],
+        r: ['Haz 10 sentadillas.', 'Habla con acento durante 1 minuto.', 'Imita a otro jugador durante 20 segundos.', 'Cuenta un chiste sin reírte.']
+      },
+      picante: {
+        v: [
+          '¿Con quién de este grupo tendrías una cita secreta sin que nadie se entere?',
+          '¿Cuál es la mentira más grande que le dijiste a tu ex o a un crush?',
+          '¿Qué es lo más atrevido que has enviado por mensaje y luego te arrepentiste?',
+          '¿A quién de aquí le darías un beso si fuera parte de un reto obligatorio?',
+          '¿Cuál ha sido tu peor experiencia o oso en una cita romántica?',
+          '¿Has revisado alguna vez el celular de tu pareja o crush a escondidas?'
+        ],
+        r: [
+          'Envía un emoji de fuego 🔥 a tu 3er contacto de WhatsApp sin dar contexto.',
+          'Deja que el grupo vea tu última búsqueda en Google o TikTok.',
+          'Sostén la mirada con la persona de tu derecha 20 segundos sin reírte.',
+          'Muestra la última foto de tu galería (si es secreta, di qué es).',
+          'Manda un audio diciendo "Ya no puedo más con este secreto..." y cuelga.'
+        ]
+      },
+      fiesta: {
+        v: ['¿Cuál es la anécdota más loca en una fiesta?', '¿Qué es lo más vergonzoso que has hecho por llamar la atención?', '¿Cuál es tu talento oculto?'],
+        r: ['Baila 15 segundos sin música.', 'Canta el coro de tu canción favorita a todo volumen.', 'Haz un brindis épico por el Jugador 1.']
+      }
     };
     const todState = { mode: 'normal', players: makePlayersArray(3), turn: 0 };
     function renderTodMenu() {
@@ -938,7 +1033,7 @@
         <button type="button" data-tm="${k}" class="p-3 rounded-2xl border-2 font-black text-sm btn-pop ${todState.mode === k ? 'border-rose-600 bg-rose-50 text-rose-800' : 'border-slate-200 bg-white'}">${n}</button>
       `).join('');
       document.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { todState.mode = b.dataset.tm; playTone('click'); renderTodMenu(); });
-      renderPlayersEditor('tod-p-list', 'tod-p-count', todState.players, 3);
+      renderPlayersEditor('tod-p-list', 'tod-p-count', todState.players);
     }
     $('tod-add-p').onclick = () => { if (todState.players.length < 10) { const i = todState.players.length; todState.players.push({ name: `Jugador ${i+1}`, monkeyId: i%15, colorId: i%15, score: 0 }); renderTodMenu(); } };
     $('tod-rm-p').onclick = () => { if (todState.players.length > 3) { todState.players.pop(); renderTodMenu(); } };
@@ -951,14 +1046,14 @@
       $('tod-card').textContent = 'Elige Verdad o Reto 👇';
     }
     $('btn-start-tod').onclick = () => { todState.turn = 0; showScreen('tod-play'); renderTodPlay(); };
-    $('btn-tod-verdad').onclick = () => { const list = TOD_DATA[todState.mode].v; $('tod-card').textContent = list[Math.floor(Math.random()*list.length)]; playTone('ok'); };
-    $('btn-tod-reto').onclick = () => { const list = TOD_DATA[todState.mode].r; $('tod-card').textContent = list[Math.floor(Math.random()*list.length)]; playTone('ok'); };
-    $('btn-tod-next').onclick = () => { todState.turn = (todState.turn + 1) % todState.players.length; renderTodPlay(); playTone('click'); };
+    $('btn-tod-verdad').onclick = () => { const list = TOD_DATA[todState.mode].v; $('tod-card').textContent = list[Math.floor(Math.random()*list.length)]; playTone('reveal'); };
+    $('btn-tod-reto').onclick = () => { const list = TOD_DATA[todState.mode].r; $('tod-card').textContent = list[Math.floor(Math.random()*list.length)]; playTone('reveal'); };
+    $('btn-tod-next').onclick = () => { todState.turn = (todState.turn + 1) % todState.players.length; renderTodPlay(); playTone('turn'); };
 
     // --- 3. EL AHORCADO ---
     const hmState = { players: makePlayersArray(2), word: '', guessed: [], mistakes: 0 };
     function renderHmMenu() {
-      renderPlayersEditor('hm-p-list', 'hm-p-count', hmState.players, 2);
+      renderPlayersEditor('hm-p-list', 'hm-p-count', hmState.players);
       $('hm-host-select').innerHTML = hmState.players.map((p, i) => `<option value="${i}">${MONKEYS[p.monkeyId].icon} ${p.name}</option>`).join('');
     }
     $('hm-add-p').onclick = () => { if (hmState.players.length < 10) { const i = hmState.players.length; hmState.players.push({ name: `Jugador ${i+1}`, monkeyId: i%15, colorId: i%15, score: 0 }); renderHmMenu(); } };
@@ -1013,7 +1108,7 @@
       document.querySelectorAll('[data-it]').forEach(b => b.onclick = () => { impState.topic = b.dataset.it; playTone('click'); renderImpMenu(); });
       $('imp-diff-grid').innerHTML = [['facil','🟢 Fácil'],['medio','🟡 Medio'],['dificil','🔴 Difícil']].map(([k,n]) => `<button type="button" data-idiff="${k}" class="p-3 rounded-2xl border-2 font-extrabold text-sm btn-pop ${impState.diff === k ? 'border-emerald-600 bg-emerald-50' : 'border-slate-200 bg-white'}">${n}</button>`).join('');
       document.querySelectorAll('[data-idiff]').forEach(b => b.onclick = () => { impState.diff = b.dataset.idiff; playTone('click'); renderImpMenu(); });
-      renderPlayersEditor('imp-p-list', 'imp-p-count', impState.players, 3);
+      renderPlayersEditor('imp-p-list', 'imp-p-count', impState.players);
     }
     $('imp-add-p').onclick = () => { if (impState.players.length < 10) { const i = impState.players.length; impState.players.push({ name: `Jugador ${i+1}`, monkeyId: i%15, colorId: i%15, score: 0 }); renderImpMenu(); } };
     $('imp-rm-p').onclick = () => { if (impState.players.length > 3) { impState.players.pop(); renderImpMenu(); } };
@@ -1035,18 +1130,18 @@
           const idx = Number(card.dataset.impcard);
           const open = card.dataset.open === '1';
           const lbl = card.querySelector('.imp-secret');
-          if (open) { card.dataset.open = '0'; lbl.textContent = 'Toca para ver tu rol'; lbl.className = 'imp-secret text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl'; }
+          if (open) { card.dataset.open = '0'; lbl.textContent = 'Toca para ver tu rol'; lbl.className = 'imp-secret text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl'; playTone('click'); }
           else {
             card.dataset.open = '1';
             if (idx === impState.impIndex) { lbl.textContent = `🕵️ IMPOSTOR · Pista: ${impState.diff === 'dificil' ? 'Sin pista' : impState.hint}`; lbl.className = 'imp-secret text-xs font-black text-white bg-rose-600 px-3 py-1.5 rounded-xl'; }
             else { lbl.textContent = `✅ Palabra: ${impState.word}`; lbl.className = 'imp-secret text-xs font-black text-white bg-emerald-600 px-3 py-1.5 rounded-xl'; }
+            playTone('reveal');
           }
-          playTone('click');
         };
       });
     }
     $('btn-start-imp').onclick = () => { showScreen('impostor-play'); startImpRound(); };
-    $('btn-imp-new-round').onclick = () => { startImpRound(); playTone('ok'); };
+    $('btn-imp-new-round').onclick = () => { startImpRound(); playTone('turn'); };
 
     // --- 5. ¿QUÉ PREFIERES? ---
     const WYR_DATA = {
@@ -1054,7 +1149,11 @@
         ['Volar', 'Ser invisible'], ['Vivir en la playa', 'Vivir en la montaña'], ['No usar celular 1 mes', 'No ver TV 1 mes'], ['Hablar con animales', 'Hablar todos los idiomas']
       ],
       insano: [
-        ['Saber cómo morirás', 'Saber cuándo morirás'], ['Comer solo pizza toda tu vida', 'No volver a comer pizza jamás'], ['Leer mentes sin poder apagarlo', 'Que todos lean la tuya']
+        ['Que todos vean tu historial de Google en una pantalla gigante', 'Que tu mamá lea todos tus chats de WhatsApp en voz alta'],
+        ['Besar a tu peor ex durante 10 segundos', 'Raparte la cabeza hoy mismo'],
+        ['Decir en voz alta tu mayor secreto ahora', 'Pagarle la comida a todo el grupo'],
+        ['Quedarte sin celular una semana', 'Tener que enviar un mensaje de "te extraño" a tu último ex'],
+        ['Leer mentes sin poder apagarlo jamás', 'Que todos escuchen cada cosa que piensas']
       ]
     };
     const wyrState = { topic: 'mixto', mode: 'normal', votesA: 0, votesB: 0 };
@@ -1079,7 +1178,7 @@
     $('btn-start-wyr').onclick = () => { showScreen('wyr-play'); loadWyr(); };
     $('wyr-opt-a').onclick = () => { wyrState.votesA++; $('wyr-va').textContent = `${wyrState.votesA} votos`; playTone('ok'); };
     $('wyr-opt-b').onclick = () => { wyrState.votesB++; $('wyr-vb').textContent = `${wyrState.votesB} votos`; playTone('ok'); };
-    $('btn-wyr-next').onclick = () => { loadWyr(); playTone('click'); };
+    $('btn-wyr-next').onclick = () => { loadWyr(); playTone('turn'); };
 
     // --- 6. SUBASTA $20·$50·$100 ---
     const AUC_ITEMS = { autos: ['Ferrari Clásico','Deportivo Eléctrico','Camioneta 4x4'], arte: ['Cuadro Dorado','Escultura Antigua','Jarrón Imperial'], tech: ['Laptop Gamer','Dron 4K','Consola Retro'], joyas: ['Reloj de Oro','Anillo de Diamante','Collar Real'] };
@@ -1087,7 +1186,7 @@
     function renderAucMenu() {
       $('auc-topic-grid').innerHTML = [['autos','🚗 Autos'],['arte','🎨 Arte'],['tech','💻 Tech'],['joyas','💎 Joyas']].map(([k,n]) => `<button type="button" data-at="${k}" class="p-3 rounded-2xl border-2 font-extrabold text-sm btn-pop ${aucState.topic === k ? 'border-amber-500 bg-amber-50' : 'border-slate-200 bg-white'}">${n}</button>`).join('');
       document.querySelectorAll('[data-at]').forEach(b => b.onclick = () => { aucState.topic = b.dataset.at; playTone('click'); renderAucMenu(); });
-      renderPlayersEditor('auc-p-list', 'auc-p-count', aucState.players, 2);
+      renderPlayersEditor('auc-p-list', 'auc-p-count', aucState.players);
     }
     $('auc-add-p').onclick = () => { if (aucState.players.length < 10) { const i = aucState.players.length; aucState.players.push({ name: `Jugador ${i+1}`, monkeyId: i%15, colorId: i%15, score: 0 }); renderAucMenu(); } };
     $('auc-rm-p').onclick = () => { if (aucState.players.length > 2) { aucState.players.pop(); renderAucMenu(); } };
@@ -1105,25 +1204,49 @@
         const p = aucState.players[Number(b.dataset.bidp)];
         aucState.bid += 1; aucState.leader = p.name;
         $('auc-bid-val').textContent = aucState.bid; $('auc-leader').textContent = p.name;
-        playTone('click');
+        playTone('bid');
       });
     }
     document.querySelectorAll('.auc-base-btn').forEach(b => b.onclick = () => { loadAucLot(Number(b.dataset.aucBase)); playTone('click'); });
     $('btn-start-auc').onclick = () => { showScreen('auction-play'); loadAucLot(20); };
-    $('btn-auc-sell').onclick = () => { showToast(`¡Vendido a ${aucState.leader} por $${aucState.bid}!`); playTone('ok'); loadAucLot(20); };
+    $('btn-auc-sell').onclick = () => { showToast(`¡Vendido a ${aucState.leader} por $${aucState.bid}!`); playTone('win'); loadAucLot(20); };
 
     // --- 7. ¿QUÉ TAN BIEN SE CONOCEN? ---
     const WKY_MODES = {
-      amigos: { name: 'Amigos', icon: '🧡', desc: 'Descubrid quién conoce mejor a quién. Perfecto para grupos de amigos.', questions: ['¿De qué podría quejarse {target} durante horas?', '¿Qué papel tendría {target} en una película de zombis?', '¿Qué plato no sabe cocinar en absoluto {target}?'] },
-      pareja: { name: 'Pareja', icon: '❤️', desc: 'Poned a prueba vuestra conexión. Dulce, divertido y revelador.', questions: ['¿Cuál fue la primera impresión que tuviste de {target}?', '¿Qué detalle pequeño hace más feliz a {target}?', '¿Cuál es el plan ideal de domingo para {target}?'] },
-      mejor_amigo: { name: 'Mejor amigo', icon: '💜', desc: 'Preguntas que solo los verdaderos mejores amigos deberían saber.', questions: ['¿Cuál es la anécdota más vergonzosa de {target}?', '¿A quién llamaría {target} primero si se mete en problemas?', '¿Cuál es el miedo más raro de {target}?'] },
-      familia: { name: 'Familia', icon: '👨‍👩‍👧‍👦', desc: 'Recuerdos, costumbres y datos curiosos en familia.', questions: ['¿Cuál era el juguete favorito de {target} de niño/a?', '¿Qué comida de casa es la favorita absoluta de {target}?', '¿Qué tarea del hogar evita {target} a toda costa?'] },
-      picante: { name: 'Extra picante', icon: '🔥', desc: 'Preguntas atrevidas, confesiones inesperadas y risas.', questions: ['¿Qué es lo primero que {target} mira en alguien que le gusta?', '¿Cuál es la red flag que {target} suele ignorar?', '¿Qué mensaje se arrepiente {target} de haber enviado?'] }
+      amigos: {
+        name: 'Amigos', icon: '🧡', desc: 'Descubrid quién conoce mejor a quién. Perfecto para grupos de amigos.',
+        questions: ['¿De qué podría quejarse {target} durante horas?', '¿Qué papel tendría {target} en una película de zombis?', '¿Qué plato no sabe cocinar en absoluto {target}?', '¿Qué excusa usa siempre {target} para llegar tarde?', '¿En qué gastaría {target} si ganara la lotería hoy?']
+      },
+      pareja: {
+        name: 'Pareja', icon: '❤️', desc: 'Poned a prueba vuestra conexión. Dulce, divertido y revelador.',
+        questions: ['¿Cuál fue la primera impresión que tuviste de {target}?', '¿Qué detalle pequeño hace más feliz a {target}?', '¿Cuál es el plan ideal de domingo para {target}?', '¿Qué comida pediría {target} en una cita sorpresa?']
+      },
+      mejor_amigo: {
+        name: 'Mejor amigo', icon: '💜', desc: 'Preguntas que solo los verdaderos mejores amigos deberían saber.',
+        questions: ['¿Cuál es la anécdota más vergonzosa de {target}?', '¿A quién llamaría {target} primero si se mete en problemas?', '¿Cuál es el miedo más raro de {target}?', '¿Qué compra impulsiva haría {target} sin pensarlo?']
+      },
+      familia: {
+        name: 'Familia', icon: '👨‍👩‍👧‍👦', desc: 'Recuerdos, costumbres y datos curiosos en familia.',
+        questions: ['¿Cuál era el juguete favorito de {target} de niño/a?', '¿Qué comida de casa es la favorita absoluta de {target}?', '¿Qué tarea del hogar evita {target} a toda costa?', '¿Cuál es la frase típica que siempre repite {target}?']
+      },
+      picante: {
+        name: 'Extra picante', icon: '🔥', desc: 'Preguntas atrevidas, confesiones inesperadas y un montón de risas.',
+        questions: [
+          '¿Qué es lo más loco o atrevido que {target} ha hecho por alguien que le gustaba?',
+          '¿Cuál es la red flag gigante que {target} siempre ignora cuando se enamora?',
+          '¿A quién de este grupo besaría {target} si tuviera que elegir ahora mismo?',
+          '¿Qué mensaje comprometedor se arrepiente {target} de haber enviado en la madrugada?',
+          '¿Cuál es la mentira más descarada que {target} ha inventado para zafarse de una cita?',
+          '¿Qué parte del cuerpo es lo primero que {target} mira en alguien que le atrae?',
+          '¿Con qué tipo de persona caería {target} rendido/a aunque sepa que es mala idea?',
+          '¿Qué secreto de su ex cree {target} que nadie en este cuarto sabe todavía?'
+        ]
+      }
     };
     const wkyState = { mode: 'amigos', pointsEnabled: true, targetPoints: 10, players: makePlayersArray(2), turnIndex: 0, targetIndex: 1, currentQuestion: '' };
 
     function renderWkyMenu() {
-      renderPlayersEditor('wky-players-list', 'wky-players-count', wkyState.players, 2);
+      renderPlayersEditor('wky-players-list', 'wky-players-count', wkyState.players);
       $('wky-mode-grid').innerHTML = Object.entries(WKY_MODES).map(([key, mode]) => `
         <button type="button" data-wky-mode="${key}" class="p-4 rounded-2xl border-2 text-left btn-pop ${wkyState.mode === key ? 'border-blue-600 bg-sky-50 ring-2 ring-blue-300' : 'border-slate-200 bg-white'}">
           <div class="flex items-center justify-between mb-1"><span class="text-2xl">${mode.icon}</span>${wkyState.mode === key ? '<span class="text-blue-600 font-black">✓</span>' : ''}</div>
@@ -1198,11 +1321,11 @@
       }
     }
     $('btn-start-wky').onclick = () => { wkyState.players.forEach(p => p.score = 0); wkyState.turnIndex = 0; pickWkyQuestion(); showScreen('wky-play'); renderWkyTurn(); };
-    $('btn-wky-reroll').onclick = () => { pickWkyQuestion(); renderWkyTurn(); playTone('click'); };
+    $('btn-wky-reroll').onclick = () => { pickWkyQuestion(); renderWkyTurn(); playTone('turn'); };
     $('btn-wky-answered').onclick = () => { $('wky-actions-ask').classList.add('hidden'); $('wky-actions-judge').classList.remove('hidden'); playTone('click'); };
     $('btn-wky-yes').onclick = () => applyWkyJudge(true);
     $('btn-wky-no').onclick = () => applyWkyJudge(false);
-    $('btn-wky-next').onclick = () => { wkyState.turnIndex = (wkyState.turnIndex + 1) % wkyState.players.length; pickWkyQuestion(); renderWkyTurn(); playTone('click'); };
+    $('btn-wky-next').onclick = () => { wkyState.turnIndex = (wkyState.turnIndex + 1) % wkyState.players.length; pickWkyQuestion(); renderWkyTurn(); playTone('turn'); };
 
     // --- NAVEGACIÓN ---
     document.querySelectorAll('[data-go-screen]').forEach(b => b.onclick = () => showScreen(b.dataset.goScreen));
