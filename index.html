@@ -83,21 +83,7 @@
     <header class="bg-white/95 backdrop-blur-md border-b-2 border-amber-200/80 sticky top-0 z-30 shadow-sm">
       <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
         <button id="btn-home-brand" type="button" class="flex items-center gap-3 text-left btn-pop group">
-          <span class="w-12 h-12 rounded-2xl bg-[#fef6d8] border-2 border-amber-300 flex items-center justify-center shadow-md overflow-hidden shrink-0 group-hover:scale-105 transition-transform">
-            <svg viewBox="0 0 100 100" class="w-10 h-10" role="img" aria-label="Logo chango Slash Games">
-              <circle cx="22" cy="48" r="14" fill="#6b3e26" />
-              <circle cx="22" cy="48" r="8" fill="#f2c6a0" />
-              <circle cx="78" cy="48" r="14" fill="#6b3e26" />
-              <circle cx="78" cy="48" r="8" fill="#f2c6a0" />
-              <circle cx="50" cy="50" r="31" fill="#6b3e26" />
-              <ellipse cx="50" cy="59" rx="22" ry="18" fill="#f2c6a0" />
-              <circle cx="40" cy="45" r="7" fill="#fffbeb" />
-              <circle cx="60" cy="45" r="7" fill="#fffbeb" />
-              <circle cx="42" cy="45" r="3.5" fill="#0f172a" />
-              <circle cx="58" cy="45" r="3.5" fill="#0f172a" />
-              <path d="M41 67 q9 6 18 0" fill="none" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round" />
-            </svg>
-          </span>
+          <span id="header-logo-wrap" class="w-12 h-12 rounded-2xl bg-[#fef6d8] border-2 border-amber-300 flex items-center justify-center shadow-md overflow-hidden shrink-0 group-hover:scale-105 transition-transform"></span>
           <div>
             <div class="font-black text-slate-900 text-lg md:text-xl leading-none tracking-tight group-hover:text-blue-700 transition-colors">
               Slash <span class="text-blue-700">Games</span>
@@ -108,8 +94,8 @@
 
         <div class="flex items-center gap-2">
           <button id="btn-header-avatar" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm border border-amber-200 flex items-center gap-1.5 shadow-sm btn-pop">
-            <span id="header-p1-badge" class="w-6 h-6 rounded-full inline-flex items-center justify-center text-xs shadow-sm">🐵</span>
-            <span class="hidden sm:inline">Avatares</span>
+            <span id="header-p1-badge" class="w-7 h-7 rounded-full inline-flex items-center justify-center overflow-hidden shadow-sm border border-white shrink-0"></span>
+            <span class="hidden sm:inline">Avatar / Color</span>
           </button>
           <button id="btn-header-menu" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-sm border border-blue-200 shadow-sm btn-pop">
             Menú
@@ -140,7 +126,7 @@
               Aprende, debate y <span class="text-blue-700">gana</span> en grupo
             </h1>
             <p class="text-slate-600 font-medium text-sm md:text-base">
-              Elige tu juego favorito en <strong>Slash Games</strong> y personaliza el chango y color de tu perfil.
+              Elige tu juego favorito en <strong>Slash Games</strong>. Todos los changos son gráficos SVG universales que se ven idénticos en cualquier celular o PC.
             </p>
             <div class="grid sm:grid-cols-2 gap-3.5 pt-2">
               <button id="pick-game-quiz" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 text-white text-left shadow-lg shadow-blue-600/20 btn-pop border border-white/20">
@@ -207,10 +193,10 @@
               <!-- Acceso destacado a Avatares y Colores -->
               <button id="pick-game-avatars" type="button" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-950 text-left btn-pop sm:col-span-2 flex items-center justify-between gap-3 shadow-sm">
                 <div class="flex items-center gap-3">
-                  <div id="menu-p1-preview" class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-2xl shadow-sm border-2 border-white shrink-0">🐵</div>
+                  <div id="menu-p1-preview" class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-sm border-2 border-white overflow-hidden shrink-0"></div>
                   <div>
                     <div class="font-black text-sm">Avatares y Colores del Jugador 1</div>
-                    <div class="text-xs font-semibold text-amber-800">Elige entre 15 changos y 15 colores para todos los juegos</div>
+                    <div class="text-xs font-semibold text-amber-800">15 changos vectoriales SVG universales + 15 colores</div>
                   </div>
                 </div>
                 <span class="font-black text-amber-700 text-sm pr-1">Editar →</span>
@@ -218,40 +204,10 @@
             </div>
           </div>
 
-          <!-- Mono pensante SVG -->
-          <div class="md:col-span-5 flex flex-col items-center justify-center bg-[#fef6d8] rounded-3xl p-4 border-2 border-amber-300/70">
-            <svg viewBox="0 0 320 320" class="w-56 h-56 md:w-64 md:h-64 drop-shadow-md" role="img" aria-label="Mono pensante con signos de interrogación">
-              <ellipse cx="160" cy="285" rx="96" ry="16" fill="#e6cfa0" opacity="0.7" />
-              <path d="M210 245 C278 252, 294 205, 255 194 C232 188, 228 214, 248 216" fill="none" stroke="#6b3e26" stroke-width="11" stroke-linecap="round" />
-              <ellipse cx="110" cy="252" rx="34" ry="18" fill="#6b3e26" />
-              <ellipse cx="210" cy="252" rx="34" ry="18" fill="#6b3e26" />
-              <ellipse cx="105" cy="258" rx="22" ry="11" fill="#f2c6a0" />
-              <ellipse cx="215" cy="258" rx="22" ry="11" fill="#f2c6a0" />
-              <ellipse cx="160" cy="202" rx="52" ry="58" fill="#6b3e26" />
-              <ellipse cx="160" cy="208" rx="34" ry="40" fill="#f2c6a0" />
-              <path d="M114 176 Q84 128 118 82" fill="none" stroke="#6b3e26" stroke-width="20" stroke-linecap="round" />
-              <circle cx="122" cy="76" r="16" fill="#f2c6a0" />
-              <path d="M206 176 Q234 212 198 232" fill="none" stroke="#6b3e26" stroke-width="20" stroke-linecap="round" />
-              <circle cx="195" cy="233" r="15" fill="#f2c6a0" />
-              <circle cx="96" cy="122" r="24" fill="#6b3e26" />
-              <circle cx="96" cy="122" r="13" fill="#f2c6a0" />
-              <circle cx="224" cy="122" r="24" fill="#6b3e26" />
-              <circle cx="224" cy="122" r="13" fill="#f2c6a0" />
-              <circle cx="160" cy="122" r="64" fill="#6b3e26" />
-              <ellipse cx="160" cy="134" rx="46" ry="38" fill="#f2c6a0" />
-              <circle cx="141" cy="114" r="17" fill="#fffbeb" />
-              <circle cx="179" cy="114" r="17" fill="#fffbeb" />
-              <circle cx="144" cy="108" r="7" fill="#0f172a" />
-              <circle cx="176" cy="108" r="7" fill="#0f172a" />
-              <circle cx="146" cy="105" r="2.5" fill="#ffffff" />
-              <circle cx="178" cy="105" r="2.5" fill="#ffffff" />
-              <path d="M126 91 Q143 84 156 93" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
-              <path d="M164 93 Q179 81 196 88" fill="none" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
-              <path d="M146 152 Q160 144 174 153" fill="none" stroke="#0f172a" stroke-width="4" stroke-linecap="round" />
-              <text x="236" y="76" font-family="Inter,sans-serif" font-size="56" font-weight="900" fill="#facc15" stroke="#0f172a" stroke-width="3">?</text>
-              <text x="272" y="114" font-family="Inter,sans-serif" font-size="36" font-weight="900" fill="#facc15" stroke="#0f172a" stroke-width="2.5">?</text>
-            </svg>
-            <div class="text-xs font-extrabold text-amber-900 mt-1">¿Te sabes la respuesta?</div>
+          <!-- Mascota Chango Clásico Original en el menú (siempre fijo) -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center bg-[#fef6d8] rounded-3xl p-6 border-2 border-amber-300/70 space-y-3">
+            <div id="menu-mascot-wrap" class="w-56 h-56 md:w-64 md:h-64 flex items-center justify-center drop-shadow-lg"></div>
+            <div id="menu-mascot-label" class="px-4 py-1.5 rounded-full bg-white border border-amber-300 text-xs font-extrabold text-amber-900 shadow-sm">¿Te sabes la respuesta?</div>
           </div>
         </div>
       </section>
@@ -262,12 +218,12 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-black text-slate-900">Avatares y Colores</h2>
-              <p class="text-slate-600 text-sm font-medium">Elige entre <strong>15 changos</strong> y <strong>15 colores</strong>. El Jugador 1 usará tu elección en todos los juegos.</p>
+              <p class="text-slate-600 text-sm font-medium">Elige entre <strong>15 changos SVG universales</strong> y <strong>15 colores</strong>. Se ven idénticos en iPhone, Samsung y PC.</p>
             </div>
             <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Volver</button>
           </div>
           <div class="flex flex-col sm:flex-row items-center gap-5 p-5 rounded-3xl bg-slate-900 text-white">
-            <div id="avatar-live-preview" class="w-24 h-24 rounded-3xl flex items-center justify-center text-5xl shadow-xl border-4 border-white/80">🐵</div>
+            <div id="avatar-live-preview" class="w-28 h-28 rounded-3xl flex items-center justify-center shadow-xl border-4 border-white/80 overflow-hidden shrink-0"></div>
             <div class="text-center sm:text-left space-y-1.5 flex-1 w-full">
               <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Vista previa · Jugador 1</div>
               <input id="p1-name-input" type="text" maxlength="16" class="bg-white/10 border border-white/25 rounded-xl px-3.5 py-2 font-black text-xl text-white focus:outline-none focus:border-amber-300 w-full sm:w-auto" />
@@ -275,7 +231,7 @@
             </div>
           </div>
           <div class="space-y-3">
-            <h3 class="font-extrabold text-slate-900 text-lg">1. Elige tu Chango (15 disponibles)</h3>
+            <h3 class="font-extrabold text-slate-900 text-lg">1. Elige tu Chango Universal (15 disponibles)</h3>
             <div id="monkey-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
           </div>
           <div class="space-y-3 border-t border-slate-200 pt-5">
@@ -320,7 +276,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-2.5">
               <span id="quiz-topic-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase">Mixto</span>
-              <span id="quiz-turn-badge" class="px-3 py-1 rounded-full text-white font-extrabold text-xs flex items-center gap-1.5"></span>
+              <span id="quiz-turn-badge" class="pl-1 pr-3 py-1 rounded-full text-white font-extrabold text-xs flex items-center gap-1.5"></span>
             </div>
             <div class="flex items-center gap-2">
               <div id="quiz-timer-text" class="px-3.5 py-1.5 rounded-xl bg-blue-700 text-white font-black text-sm">10s</div>
@@ -376,7 +332,7 @@
             <span id="tod-mode-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs uppercase">Normal</span>
             <button type="button" data-go-screen="tod-menu" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Salir</button>
           </div>
-          <div id="tod-avatar" class="w-24 h-24 rounded-3xl mx-auto flex items-center justify-center text-5xl shadow-lg border-4 border-white">🐵</div>
+          <div id="tod-avatar" class="w-28 h-28 rounded-3xl mx-auto flex items-center justify-center shadow-lg border-4 border-white overflow-hidden"></div>
           <div id="tod-player-name" class="text-2xl font-black text-slate-900"></div>
           <div id="tod-card" class="p-5 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-lg min-h-[110px] flex items-center justify-center">
             Elige Verdad o Reto 👇
@@ -648,7 +604,7 @@
           <button type="button" data-go-screen="wky-menu" class="px-3.5 py-1.5 rounded-xl bg-white/90 text-slate-800 font-black text-xs shadow-sm border border-slate-200 btn-pop">✕ Salir</button>
         </div>
         <div id="wky-card" class="rounded-[2.2rem] p-7 text-white text-center shadow-2xl transition-colors duration-300 min-h-[380px] flex flex-col items-center justify-between border-4 border-white/30">
-          <div id="wky-card-avatar" class="w-28 h-28 rounded-3xl bg-white/20 backdrop-blur flex items-center justify-center text-7xl shadow-lg border-2 border-white/40">🐵</div>
+          <div id="wky-card-avatar" class="w-28 h-28 rounded-3xl bg-white/20 backdrop-blur flex items-center justify-center shadow-lg border-2 border-white/40 overflow-hidden"></div>
           <div class="space-y-4 my-4">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-950/35 backdrop-blur font-extrabold text-sm">
               <span>✊</span><span id="wky-turn-label">Turno de Jugador 1</span>
@@ -683,7 +639,7 @@
       <!-- PANTALLA VICTORIA COMPARTIDA -->
       <section id="screen-victory" class="hidden animate-pop">
         <div class="card-surface rounded-3xl p-8 text-center space-y-5 max-w-md mx-auto">
-          <div id="win-avatar" class="w-24 h-24 rounded-3xl mx-auto flex items-center justify-center text-6xl shadow-xl border-4 border-white">🏆</div>
+          <div id="win-avatar" class="w-28 h-28 rounded-3xl mx-auto flex items-center justify-center shadow-xl border-4 border-white overflow-hidden"></div>
           <h2 class="text-3xl font-black text-slate-900">¡Tenemos Campeón!</h2>
           <p id="win-text" class="text-xl font-extrabold text-emerald-700"></p>
           <div id="win-standings" class="space-y-2 text-left"></div>
@@ -757,70 +713,244 @@
       } catch (e) {}
     }
 
-    // --- CATÁLOGO DE 15 CHANGOS Y 15 COLORES ---
+    // --- CATÁLOGO DE 15 CHANGOS UNIVERSALES SVG ---
     const MONKEYS = [
-      { id: 0, icon: '🐵', name: 'Clásico' }, { id: 1, icon: '🙈', name: 'Tímido' },
-      { id: 2, icon: '🙉', name: 'Sordo' }, { id: 3, icon: '🙊', name: 'Callado' },
-      { id: 4, icon: '🐒', name: 'Salvaje' }, { id: 5, icon: '🦍', name: 'Gorila' },
-      { id: 6, icon: '🦧', name: 'Orangután' }, { id: 7, icon: '🤠', name: 'Vaquero' },
-      { id: 8, icon: '😎', name: 'Cool' }, { id: 9, icon: '🥳', name: 'Fiestero' },
-      { id: 10, icon: '🤓', name: 'Genio' }, { id: 11, icon: '😈', name: 'Travieso' },
-      { id: 12, icon: '👑', name: 'Rey' }, { id: 13, icon: '🤯', name: 'Explotado' },
-      { id: 14, icon: '🥶', name: 'Frío' }
+      { id: 0, name: 'Clásico' },
+      { id: 1, name: 'Lentes Sol' },
+      { id: 2, name: 'Corona' },
+      { id: 3, name: 'Gamer' },
+      { id: 4, name: 'Pirata' },
+      { id: 5, name: 'Chef' },
+      { id: 6, name: 'Ninja' },
+      { id: 7, name: 'Detective' },
+      { id: 8, name: 'Astronauta' },
+      { id: 9, name: 'Rockstar' },
+      { id: 10, name: 'Mago' },
+      { id: 11, name: 'Nerd' },
+      { id: 12, name: 'Científico' },
+      { id: 13, name: 'Fiesta' },
+      { id: 14, name: 'Ángel' }
     ];
 
+    /**
+     * Chango Mascota Clásico Original de Slash Games (fijo en la pantalla de inicio y barra superior).
+     * Chango marrón tierno y pensante sentado, con orejas grandes, carita crema, ojos redondos mirando hacia arriba,
+     * boquita dudosa, cola en espiral a un lado y signos "?" amarillos/naranjas flotando.
+     */
+    function getClassicMascotSvg(size = 240) {
+      return `
+        <svg viewBox="0 0 220 220" width="${size}" height="${size}" class="block shrink-0" role="img" aria-label="Chango mascota clásico pensante de Slash Games">
+          <!-- Sombra en el suelo -->
+          <ellipse cx="105" cy="196" rx="54" ry="10" fill="rgba(120, 53, 15, 0.14)"/>
+
+          <!-- Signos de interrogación flotando arriba a la derecha -->
+          <g transform="translate(152, 22) rotate(12)">
+            <text x="0" y="34" font-family="Inter, sans-serif" font-size="42" font-weight="900" fill="#facc15" stroke="#78350f" stroke-width="2.5" stroke-linejoin="round">?</text>
+          </g>
+          <g transform="translate(178, 60) rotate(22)">
+            <text x="0" y="24" font-family="Inter, sans-serif" font-size="28" font-weight="900" fill="#f59e0b" stroke="#78350f" stroke-width="2" stroke-linejoin="round">?</text>
+          </g>
+
+          <!-- Cola en espiral enroscada a la derecha -->
+          <path d="M132 172 C164 176, 178 152, 168 134 C160 120, 143 124, 144 136 C145 144, 154 146, 157 140"
+                fill="none" stroke="#6b3e26" stroke-width="11" stroke-linecap="round"/>
+          <path d="M132 172 C164 176, 178 152, 168 134 C160 120, 143 124, 144 136 C145 144, 154 146, 157 140"
+                fill="none" stroke="#452314" stroke-width="11" stroke-linecap="round" opacity="0.22" transform="translate(0, 2)"/>
+
+          <!-- Patitas / Pies sentados -->
+          <ellipse cx="76" cy="184" rx="22" ry="11" fill="#6b3e26" stroke="#452314" stroke-width="2.5" transform="rotate(-8 76 184)"/>
+          <ellipse cx="74" cy="185" rx="13" ry="6.5" fill="#f2c6a0" transform="rotate(-8 74 185)"/>
+          <ellipse cx="132" cy="184" rx="22" ry="11" fill="#6b3e26" stroke="#452314" stroke-width="2.5" transform="rotate(8 132 184)"/>
+          <ellipse cx="134" cy="185" rx="13" ry="6.5" fill="#f2c6a0" transform="rotate(8 134 185)"/>
+
+          <!-- Cuerpo sentado -->
+          <ellipse cx="104" cy="154" rx="34" ry="38" fill="#6b3e26" stroke="#452314" stroke-width="2.5"/>
+          <!-- Pancita crema -->
+          <ellipse cx="104" cy="156" rx="22" ry="26" fill="#f2c6a0"/>
+
+          <!-- Brazo izquierdo apoyado -->
+          <path d="M74 136 C60 148, 62 170, 74 178" fill="none" stroke="#6b3e26" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="76" cy="179" r="8" fill="#f2c6a0" stroke="#452314" stroke-width="2"/>
+
+          <!-- Brazo derecho levantado rascándose la cabeza (pensante) -->
+          <path d="M134 136 C152 126, 152 104, 138 92" fill="none" stroke="#6b3e26" stroke-width="13" stroke-linecap="round"/>
+          <circle cx="136" cy="90" r="8.5" fill="#f2c6a0" stroke="#452314" stroke-width="2"/>
+
+          <!-- Orejas grandes -->
+          <circle cx="52" cy="86" r="19" fill="#6b3e26" stroke="#452314" stroke-width="2.5"/>
+          <circle cx="52" cy="86" r="10.5" fill="#f2c6a0"/>
+          <circle cx="156" cy="86" r="19" fill="#6b3e26" stroke="#452314" stroke-width="2.5"/>
+          <circle cx="156" cy="86" r="10.5" fill="#f2c6a0"/>
+
+          <!-- Cabeza -->
+          <circle cx="104" cy="86" r="46" fill="#6b3e26" stroke="#452314" stroke-width="2.5"/>
+          <!-- Mechón de pelo tierno -->
+          <path d="M96 42 Q104 28 112 42" fill="#6b3e26" stroke="#452314" stroke-width="2.5" stroke-linejoin="round"/>
+
+          <!-- Carita crema -->
+          <path d="M69 92 C69 65, 93 58, 104 72 C115 58, 139 65, 139 92 C139 116, 122 124, 104 124 C86 124, 69 116, 69 92 Z" fill="#f2c6a0"/>
+
+          <!-- Cejas pensativas -->
+          <path d="M78 72 Q88 66 96 71" fill="none" stroke="#452314" stroke-width="3" stroke-linecap="round"/>
+          <path d="M112 69 Q122 61 131 68" fill="none" stroke="#452314" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Ojos grandes redondos mirando hacia arriba / pensativos -->
+          <ellipse cx="89" cy="84" rx="10.5" ry="12" fill="#ffffff" stroke="#452314" stroke-width="1.8"/>
+          <ellipse cx="119" cy="84" rx="10.5" ry="12" fill="#ffffff" stroke="#452314" stroke-width="1.8"/>
+          <!-- Pupilas mirando arriba a la derecha hacia los signos "?" -->
+          <circle cx="92" cy="80" r="5.5" fill="#0f172a"/>
+          <circle cx="122" cy="80" r="5.5" fill="#0f172a"/>
+          <circle cx="94" cy="78" r="2" fill="#ffffff"/>
+          <circle cx="124" cy="78" r="2" fill="#ffffff"/>
+
+          <!-- Rubor suave en mejillas -->
+          <ellipse cx="77" cy="99" rx="5.5" ry="3.2" fill="#f43f5e" opacity="0.22"/>
+          <ellipse cx="131" cy="99" rx="5.5" ry="3.2" fill="#f43f5e" opacity="0.22"/>
+
+          <!-- Nariz -->
+          <ellipse cx="100" cy="99" rx="2.4" ry="3.2" fill="#452314"/>
+          <ellipse cx="108" cy="99" rx="2.4" ry="3.2" fill="#452314"/>
+
+          <!-- Boquita dudosa / curva pensativa -->
+          <path d="M93 111 Q103 107 113 112" fill="none" stroke="#452314" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    // --- UTILIDADES, COLORES, PERFIL GLOBAL Y 15 CHANGOS SVG ---
+    const $ = id => document.getElementById(id);
+
     const COLORS = [
-      { id: 0, hex: '#2563eb', name: 'Azul Rey' }, { id: 1, hex: '#f97316', name: 'Naranja' },
-      { id: 2, hex: '#059669', name: 'Esmeralda' }, { id: 3, hex: '#e11d48', name: 'Rojo Carmesí' },
-      { id: 4, hex: '#9333ea', name: 'Morado' }, { id: 5, hex: '#eab308', name: 'Amarillo' },
-      { id: 6, hex: '#0ea5e9', name: 'Celeste' }, { id: 7, hex: '#ec4899', name: 'Rosa' },
-      { id: 8, hex: '#14b8a6', name: 'Turquesa' }, { id: 9, hex: '#6366f1', name: 'Índigo' },
-      { id: 10, hex: '#84cc16', name: 'Lima' }, { id: 11, hex: '#ef4444', name: 'Rojo Vivo' },
-      { id: 12, hex: '#7c3aed', name: 'Violeta' }, { id: 13, hex: '#f59e0b', name: 'Ámbar' },
+      { id: 0, hex: '#2563eb', name: 'Azul Rey' },
+      { id: 1, hex: '#f97316', name: 'Naranja' },
+      { id: 2, hex: '#059669', name: 'Esmeralda' },
+      { id: 3, hex: '#e11d48', name: 'Rojo Carmesí' },
+      { id: 4, hex: '#9333ea', name: 'Morado' },
+      { id: 5, hex: '#eab308', name: 'Amarillo' },
+      { id: 6, hex: '#0ea5e9', name: 'Celeste' },
+      { id: 7, hex: '#ec4899', name: 'Rosa' },
+      { id: 8, hex: '#14b8a6', name: 'Turquesa' },
+      { id: 9, hex: '#6366f1', name: 'Índigo' },
+      { id: 10, hex: '#84cc16', name: 'Lima' },
+      { id: 11, hex: '#ef4444', name: 'Rojo Vivo' },
+      { id: 12, hex: '#7c3aed', name: 'Violeta' },
+      { id: 13, hex: '#f59e0b', name: 'Ámbar' },
       { id: 14, hex: '#334155', name: 'Pizarra' }
     ];
 
-    let savedProfile = null;
-    try { savedProfile = JSON.parse(localStorage.getItem('slash_games_p1') || 'null'); } catch (e) {}
-    const globalP1 = savedProfile && typeof savedProfile.monkeyId === 'number'
-      ? savedProfile
+    let savedP1 = null;
+    try { savedP1 = JSON.parse(localStorage.getItem('slash_games_p1') || 'null'); } catch (e) {}
+    const globalP1 = savedP1 && typeof savedP1 === 'object'
+      ? {
+          name: savedP1.name || 'Jugador 1',
+          monkeyId: Number.isInteger(savedP1.monkeyId) ? savedP1.monkeyId : 0,
+          colorId: Number.isInteger(savedP1.colorId) ? savedP1.colorId : 0
+        }
       : { name: 'Jugador 1', monkeyId: 0, colorId: 0 };
 
-    const $ = id => document.getElementById(id);
+    function makePlayersArray(count) {
+      return Array.from({ length: count }, (_, i) => i === 0
+        ? { name: globalP1.name, monkeyId: globalP1.monkeyId, colorId: globalP1.colorId, score: 0 }
+        : { name: `Jugador ${i + 1}`, monkeyId: i % MONKEYS.length, colorId: i % COLORS.length, score: 0 }
+      );
+    }
 
     function showToast(msg) {
       const t = $('toast');
+      if (!t) return;
       t.textContent = msg;
       t.style.opacity = '1';
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+      window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2400);
     }
 
     function showScreen(screenId) {
-      clearInterval(quizState.timerId);
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       const target = $('screen-' + screenId);
       if (target) target.classList.remove('hidden');
-      syncGlobalP1();
       playTone('click');
+      syncGlobalP1();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function makePlayersArray(count) {
-      const arr = [];
-      for (let i = 0; i < count; i++) {
-        if (i === 0) arr.push({ name: globalP1.name, monkeyId: globalP1.monkeyId, colorId: globalP1.colorId, score: 0 });
-        else arr.push({ name: `Jugador ${i + 1}`, monkeyId: i % MONKEYS.length, colorId: i % COLORS.length, score: 0 });
+    function getMonkeySvg(id, bgHex = '#2563eb', size = 64) {
+      const mId = Number(id) || 0;
+      let acc = '';
+      if (mId === 1) {
+        // Lentes Sol
+        acc = `<rect x="26" y="42" width="22" height="12" rx="4" fill="#0f172a"/><rect x="52" y="42" width="22" height="12" rx="4" fill="#0f172a"/><line x1="48" y1="47" x2="52" y2="47" stroke="#0f172a" stroke-width="3"/><line x1="30" y1="45" x2="36" y2="45" stroke="#ffffff" stroke-width="1.5" opacity="0.6"/>`;
+      } else if (mId === 2) {
+        // Corona
+        acc = `<polygon points="30,26 36,10 50,20 64,10 70,26" fill="#facc15" stroke="#b45309" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="18" r="2.5" fill="#ef4444"/>`;
+      } else if (mId === 3) {
+        // Gamer (audífonos)
+        acc = `<path d="M22,48 A28,28 0 0,1 78,48" fill="none" stroke="#1e293b" stroke-width="6"/><rect x="14" y="42" width="10" height="18" rx="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/><rect x="76" y="42" width="10" height="18" rx="4" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>`;
+      } else if (mId === 4) {
+        // Pirata (parche + pañuelo)
+        acc = `<path d="M24,34 Q50,18 76,34 L76,26 Q50,12 24,26 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/><circle cx="60" cy="48" r="7.5" fill="#0f172a"/><line x1="30" y1="36" x2="72" y2="54" stroke="#0f172a" stroke-width="2.5"/>`;
+      } else if (mId === 5) {
+        // Chef
+        acc = `<path d="M30,28 C22,18 32,8 42,14 C46,6 54,6 58,14 C68,8 78,18 70,28 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/><rect x="30" y="25" width="40" height="6" rx="2" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>`;
+      } else if (mId === 6) {
+        // Ninja
+        acc = `<rect x="23" y="28" width="54" height="10" rx="2" fill="#dc2626"/><rect x="44" y="29.5" width="12" height="7" rx="1.5" fill="#cbd5e1"/><path d="M77,32 L90,26 L86,36 Z" fill="#dc2626"/>`;
+      } else if (mId === 7) {
+        // Detective
+        acc = `<ellipse cx="50" cy="27" rx="30" ry="6" fill="#78350f"/><path d="M32,27 Q50,8 68,27 Z" fill="#92400e"/><rect x="33" y="22" width="34" height="4" fill="#1e293b"/>`;
+      } else if (mId === 8) {
+        // Astronauta
+        acc = `<circle cx="50" cy="50" r="38" fill="rgba(224,242,254,0.22)" stroke="#e2e8f0" stroke-width="4"/><path d="M26,34 Q40,20 56,22" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.7" stroke-linecap="round"/>`;
+      } else if (mId === 9) {
+        // Rockstar (estrella en ojo)
+        acc = `<polygon points="39,40 42,46 48,47 43,51 45,57 39,54 33,57 35,51 30,47 36,46" fill="#facc15" stroke="#ca8a04" stroke-width="1.2"/>`;
+      } else if (mId === 10) {
+        // Mago
+        acc = `<ellipse cx="50" cy="28" rx="29" ry="5" fill="#4f46e5"/><polygon points="32,28 50,4 68,28" fill="#4338ca"/><circle cx="50" cy="18" r="3" fill="#fde047"/>`;
+      } else if (mId === 11) {
+        // Nerd (gafas redondas)
+        acc = `<circle cx="38" cy="48" r="9" fill="rgba(255,255,255,0.25)" stroke="#0f172a" stroke-width="2.8"/><circle cx="62" cy="48" r="9" fill="rgba(255,255,255,0.25)" stroke="#0f172a" stroke-width="2.8"/><line x1="47" y1="48" x2="53" y2="48" stroke="#0f172a" stroke-width="2.8"/>`;
+      } else if (mId === 12) {
+        // Científico (goggles)
+        acc = `<rect x="24" y="25" width="52" height="8" rx="3" fill="#334155"/><circle cx="39" cy="29" r="7" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/><circle cx="61" cy="29" r="7" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>`;
+      } else if (mId === 13) {
+        // Fiesta
+        acc = `<polygon points="36,28 50,4 64,28" fill="#ec4899" stroke="#be185d" stroke-width="1.8"/><circle cx="50" cy="5" r="4" fill="#facc15"/><line x1="41" y1="20" x2="59" y2="20" stroke="#fde047" stroke-width="2.5"/>`;
+      } else if (mId === 14) {
+        // Ángel
+        acc = `<ellipse cx="50" cy="14" rx="20" ry="5.5" fill="none" stroke="#fde047" stroke-width="4"/>`;
       }
-      return arr;
+
+      return `
+        <svg viewBox="0 0 100 100" width="${size}" height="${size}" class="block shrink-0" role="img" aria-label="Avatar chango">
+          <rect width="100" height="100" rx="22" fill="${bgHex}"/>
+          <circle cx="20" cy="50" r="12" fill="#7c4a2d" stroke="#4a2815" stroke-width="2"/>
+          <circle cx="20" cy="50" r="6.5" fill="#f3c8a2"/>
+          <circle cx="80" cy="50" r="12" fill="#7c4a2d" stroke="#4a2815" stroke-width="2"/>
+          <circle cx="80" cy="50" r="6.5" fill="#f3c8a2"/>
+          <circle cx="50" cy="52" r="28" fill="#7c4a2d" stroke="#4a2815" stroke-width="2"/>
+          <path d="M29,56 C29,39 43,35 50,44 C57,35 71,39 71,56 C71,71 61,76 50,76 C39,76 29,71 29,56 Z" fill="#f3c8a2"/>
+          <circle cx="40" cy="48" r="4.8" fill="#0f172a"/>
+          <circle cx="41.5" cy="46.5" r="1.6" fill="#ffffff"/>
+          <circle cx="60" cy="48" r="4.8" fill="#0f172a"/>
+          <circle cx="61.5" cy="46.5" r="1.6" fill="#ffffff"/>
+          <ellipse cx="47.5" cy="58" rx="1.6" ry="2.1" fill="#4a2815"/>
+          <ellipse cx="52.5" cy="58" rx="1.6" ry="2.1" fill="#4a2815"/>
+          <path d="M40,65 Q50,72 60,65" fill="none" stroke="#4a2815" stroke-width="2.8" stroke-linecap="round"/>
+          ${acc}
+        </svg>
+      `;
     }
 
     function syncGlobalP1() {
-      const m = MONKEYS[globalP1.monkeyId] || MONKEYS[0];
       const c = COLORS[globalP1.colorId] || COLORS[0];
-      $('header-p1-badge').textContent = m.icon;
-      $('header-p1-badge').style.backgroundColor = c.hex;
-      $('menu-p1-preview').textContent = m.icon;
-      $('menu-p1-preview').style.backgroundColor = c.hex;
+      // La barra superior y la mascota de la pantalla de inicio SIEMPRE usan el chango clásico original
+      $('header-logo-wrap').innerHTML = getClassicMascotSvg(42);
+      $('menu-mascot-wrap').innerHTML = getClassicMascotSvg(232);
+      $('menu-mascot-label').textContent = '¿Te sabes la respuesta?';
+
+      // El avatar SVG personalizable del Jugador 1 se muestra en su botón y dentro de los 7 juegos
+      $('header-p1-badge').innerHTML = getMonkeySvg(globalP1.monkeyId, c.hex, 28);
+      $('menu-p1-preview').innerHTML = getMonkeySvg(globalP1.monkeyId, c.hex, 48);
 
       [quizState.players, todState.players, hmState.players, impState.players, aucState.players, wkyState.players].forEach(list => {
         if (list && list[0]) {
@@ -833,15 +963,17 @@
 
     function showVictory(winner, list, replayFn) {
       playTone('win');
-      const m = MONKEYS[winner.monkeyId] || MONKEYS[0];
       const c = COLORS[winner.colorId] || COLORS[0];
-      $('win-avatar').textContent = m.icon;
-      $('win-avatar').style.backgroundColor = c.hex;
+      $('win-avatar').innerHTML = getMonkeySvg(winner.monkeyId, c.hex, 112);
       $('win-text').textContent = `¡${winner.name} ganó con ${winner.score} puntos!`;
       const sorted = [...list].sort((a, b) => b.score - a.score);
       $('win-standings').innerHTML = sorted.map((p, i) => `
         <div class="flex items-center justify-between px-4 py-2.5 rounded-2xl bg-slate-100 font-bold">
-          <span>${i + 1}. ${(MONKEYS[p.monkeyId] || MONKEYS[0]).icon} ${p.name}</span>
+          <div class="flex items-center gap-2.5">
+            <span>${i + 1}.</span>
+            <span class="w-8 h-8 rounded-full overflow-hidden inline-flex">${getMonkeySvg(p.monkeyId, (COLORS[p.colorId]||COLORS[0]).hex, 32)}</span>
+            <span>${p.name}</span>
+          </div>
           <span class="font-black">${p.score} pts</span>
         </div>
       `).join('');
@@ -852,11 +984,10 @@
     function renderPlayersEditor(containerId, countId, list) {
       $(countId).textContent = list.length;
       $(containerId).innerHTML = list.map((p, i) => {
-        const m = MONKEYS[p.monkeyId] || MONKEYS[0];
         const c = COLORS[p.colorId] || COLORS[0];
         return `
           <div class="flex items-center gap-3 p-2.5 rounded-2xl border-2 border-slate-200 bg-white">
-            <span class="w-9 h-9 rounded-xl flex items-center justify-center text-xl shrink-0" style="background:${c.hex}">${m.icon}</span>
+            <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 overflow-hidden">${getMonkeySvg(p.monkeyId, c.hex, 40)}</span>
             <input type="text" data-p-idx="${i}" value="${p.name}" maxlength="16" class="flex-1 font-extrabold text-slate-900 focus:outline-none min-w-0" />
             ${i === 0 ? '<span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">TÚ</span>' : ''}
           </div>
@@ -889,13 +1020,12 @@
       $('p1-name-input').value = tempP1.name;
       const m = MONKEYS[tempP1.monkeyId];
       const c = COLORS[tempP1.colorId];
-      $('avatar-live-preview').textContent = m.icon;
-      $('avatar-live-preview').style.backgroundColor = c.hex;
+      $('avatar-live-preview').innerHTML = getMonkeySvg(tempP1.monkeyId, c.hex, 112);
       $('avatar-selection-label').textContent = `Chango ${m.name} · ${c.name}`;
       $('monkey-grid').innerHTML = MONKEYS.map(item => `
-        <button type="button" data-m="${item.id}" class="p-3 rounded-2xl border-2 text-center btn-pop ${tempP1.monkeyId === item.id ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-300' : 'border-slate-200 bg-white'}">
-          <div class="text-3xl">${item.icon}</div>
-          <div class="text-xs font-extrabold text-slate-700 mt-1 truncate">${item.name}</div>
+        <button type="button" data-m="${item.id}" class="p-3 rounded-2xl border-2 text-center flex flex-col items-center btn-pop ${tempP1.monkeyId === item.id ? 'border-blue-600 bg-blue-50 ring-2 ring-blue-300' : 'border-slate-200 bg-white'}">
+          <div class="w-12 h-12 rounded-xl overflow-hidden">${getMonkeySvg(item.id, c.hex, 48)}</div>
+          <div class="text-xs font-extrabold text-slate-700 mt-1.5 truncate w-full">${item.name}</div>
         </button>
       `).join('');
       $('color-grid').innerHTML = COLORS.map(item => `
@@ -959,7 +1089,7 @@
       quizState.current = pool[Math.floor(Math.random() * pool.length)];
       const p = quizState.players[quizState.turn];
       $('quiz-topic-badge').textContent = quizState.topic;
-      $('quiz-turn-badge').textContent = `${MONKEYS[p.monkeyId].icon} ${p.name}`;
+      $('quiz-turn-badge').innerHTML = `<span class="w-6 h-6 rounded-full overflow-hidden inline-flex">${getMonkeySvg(p.monkeyId, COLORS[p.colorId].hex, 24)}</span><span>${p.name}</span>`;
       $('quiz-turn-badge').style.backgroundColor = COLORS[p.colorId].hex;
       $('quiz-question-text').textContent = quizState.current.q;
       $('quiz-feedback').classList.add('hidden');
@@ -968,8 +1098,9 @@
       `).join('');
       document.querySelectorAll('[data-qopt]').forEach(b => b.onclick = () => answerQuiz(Number(b.dataset.qopt)));
       $('quiz-scoreboard').innerHTML = quizState.players.map((pl, idx) => `
-        <div class="p-2.5 rounded-2xl border-2 ${idx === quizState.turn ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white'} text-center">
-          <div class="text-xs font-bold truncate">${MONKEYS[pl.monkeyId].icon} ${pl.name}</div>
+        <div class="p-2.5 rounded-2xl border-2 ${idx === quizState.turn ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white'} flex flex-col items-center gap-1">
+          <div class="w-8 h-8 rounded-full overflow-hidden">${getMonkeySvg(pl.monkeyId, COLORS[pl.colorId].hex, 32)}</div>
+          <div class="text-xs font-bold truncate max-w-full">${pl.name}</div>
           <div class="text-lg font-black">${pl.score}</div>
         </div>
       `).join('');
@@ -1040,8 +1171,7 @@
     function renderTodPlay() {
       const p = todState.players[todState.turn];
       $('tod-mode-badge').textContent = todState.mode;
-      $('tod-avatar').textContent = MONKEYS[p.monkeyId].icon;
-      $('tod-avatar').style.backgroundColor = COLORS[p.colorId].hex;
+      $('tod-avatar').innerHTML = getMonkeySvg(p.monkeyId, COLORS[p.colorId].hex, 112);
       $('tod-player-name').textContent = `Turno de ${p.name}`;
       $('tod-card').textContent = 'Elige Verdad o Reto 👇';
     }
@@ -1054,7 +1184,7 @@
     const hmState = { players: makePlayersArray(2), word: '', guessed: [], mistakes: 0 };
     function renderHmMenu() {
       renderPlayersEditor('hm-p-list', 'hm-p-count', hmState.players);
-      $('hm-host-select').innerHTML = hmState.players.map((p, i) => `<option value="${i}">${MONKEYS[p.monkeyId].icon} ${p.name}</option>`).join('');
+      $('hm-host-select').innerHTML = hmState.players.map((p, i) => `<option value="${i}">${p.name} (${MONKEYS[p.monkeyId].name})</option>`).join('');
     }
     $('hm-add-p').onclick = () => { if (hmState.players.length < 10) { const i = hmState.players.length; hmState.players.push({ name: `Jugador ${i+1}`, monkeyId: i%15, colorId: i%15, score: 0 }); renderHmMenu(); } };
     $('hm-rm-p').onclick = () => { if (hmState.players.length > 2) { hmState.players.pop(); renderHmMenu(); } };
@@ -1120,7 +1250,7 @@
       $('imp-round-badge').textContent = `${impState.topic} · ${impState.diff}`;
       $('imp-cards-grid').innerHTML = impState.players.map((p, idx) => `
         <button type="button" data-impcard="${idx}" data-open="0" class="p-5 rounded-3xl border-2 border-slate-200 bg-white hover:border-indigo-500 text-center space-y-2 btn-pop">
-          <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-2xl" style="background:${COLORS[p.colorId].hex}">${MONKEYS[p.monkeyId].icon}</div>
+          <div class="w-14 h-14 rounded-2xl mx-auto overflow-hidden">${getMonkeySvg(p.monkeyId, COLORS[p.colorId].hex, 56)}</div>
           <div class="font-black text-slate-900">${p.name}</div>
           <div class="imp-secret text-xs font-extrabold text-indigo-700 bg-indigo-50 px-3 py-1.5 rounded-xl">Toca para ver tu rol</div>
         </button>
@@ -1198,7 +1328,10 @@
       $('auc-bid-val').textContent = aucState.bid;
       $('auc-leader').textContent = aucState.leader;
       $('auc-bid-buttons').innerHTML = aucState.players.map((p, idx) => `
-        <button type="button" data-bidp="${idx}" class="p-3 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 font-extrabold text-xs btn-pop">${MONKEYS[p.monkeyId].icon} ${p.name} (+$1)</button>
+        <button type="button" data-bidp="${idx}" class="p-2.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 font-extrabold text-xs flex items-center justify-center gap-2 btn-pop">
+          <span class="w-7 h-7 rounded-full overflow-hidden inline-flex shrink-0">${getMonkeySvg(p.monkeyId, COLORS[p.colorId].hex, 28)}</span>
+          <span class="truncate">${p.name} (+$1)</span>
+        </button>
       `).join('');
       document.querySelectorAll('[data-bidp]').forEach(b => b.onclick = () => {
         const p = aucState.players[Number(b.dataset.bidp)];
@@ -1272,12 +1405,23 @@
       const raw = WKY_MODES[wkyState.mode].questions;
       wkyState.currentQuestion = raw[Math.floor(Math.random() * raw.length)].replaceAll('{target}', wkyState.players[wkyState.targetIndex].name);
     }
+    function renderWkyScoreboard() {
+      $('wky-scoreboard').innerHTML = wkyState.players.map((p, i) => `
+        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white shadow-sm border-2 ${i === wkyState.turnIndex ? 'border-slate-900' : 'border-slate-200'}">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 overflow-hidden">${getMonkeySvg(p.monkeyId, COLORS[p.colorId].hex, 32)}</span>
+            <span class="font-extrabold text-xs text-slate-900 truncate">${p.name}</span>
+          </div>
+          <span class="font-black text-base text-slate-900 pl-2">${p.score}</span>
+        </div>
+      `).join('');
+    }
     function renderWkyTurn() {
       const active = wkyState.players[wkyState.turnIndex];
       const target = wkyState.players[wkyState.targetIndex];
       $('wky-play-mode-label').textContent = WKY_MODES[wkyState.mode].name;
       $('wky-card').style.backgroundColor = COLORS[active.colorId].hex;
-      $('wky-card-avatar').textContent = MONKEYS[active.monkeyId].icon;
+      $('wky-card-avatar').innerHTML = getMonkeySvg(active.monkeyId, COLORS[active.colorId].hex, 108);
       $('wky-turn-label').textContent = `Turno de ${active.name}`;
       $('wky-question-text').textContent = wkyState.currentQuestion;
       $('wky-card-status-badge').classList.add('hidden');
@@ -1287,15 +1431,7 @@
       $('wky-judge-prompt').textContent = `${target.name}, ¿la respuesta era correcta?`;
       $('wky-scoreboard-wrap').classList.toggle('hidden', !wkyState.pointsEnabled);
       $('wky-target-label').textContent = `Meta: ${wkyState.targetPoints} pts`;
-      $('wky-scoreboard').innerHTML = wkyState.players.map((p, i) => `
-        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white shadow-sm border-2 ${i === wkyState.turnIndex ? 'border-slate-900' : 'border-slate-200'}">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-lg shrink-0" style="background:${COLORS[p.colorId].hex}">${MONKEYS[p.monkeyId].icon}</span>
-            <span class="font-extrabold text-xs text-slate-900 truncate">${p.name}</span>
-          </div>
-          <span class="font-black text-base text-slate-900 pl-2">${p.score}</span>
-        </div>
-      `).join('');
+      renderWkyScoreboard();
     }
     function applyWkyJudge(ok) {
       const active = wkyState.players[wkyState.turnIndex];
@@ -1307,15 +1443,7 @@
       $('wky-actions-judge').classList.add('hidden');
       $('wky-actions-next').classList.remove('hidden');
       playTone(ok ? 'ok' : 'bad');
-      $('wky-scoreboard').innerHTML = wkyState.players.map((p, i) => `
-        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white shadow-sm border-2 ${i === wkyState.turnIndex ? 'border-slate-900' : 'border-slate-200'}">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-8 h-8 rounded-lg flex items-center justify-center text-lg shrink-0" style="background:${COLORS[p.colorId].hex}">${MONKEYS[p.monkeyId].icon}</span>
-            <span class="font-extrabold text-xs text-slate-900 truncate">${p.name}</span>
-          </div>
-          <span class="font-black text-base text-slate-900 pl-2">${p.score}</span>
-        </div>
-      `).join('');
+      renderWkyScoreboard();
       if (wkyState.pointsEnabled && active.score >= wkyState.targetPoints) {
         setTimeout(() => showVictory(active, wkyState.players, () => $('btn-start-wky').click()), 700);
       }
