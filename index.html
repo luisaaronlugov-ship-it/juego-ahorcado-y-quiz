@@ -107,9 +107,9 @@
               Aprende, debate y <span class="text-blue-700">gana</span> en grupo
             </h1>
             <p class="text-slate-600 font-medium">
-              Elige entre Quiz de Cultura General, El Ahorcado o El Impostor para jugar en la misma pantalla.
+              Elige entre Quiz de Cultura General, El Ahorcado, El Impostor o Verdad o Reto para jugar en la misma pantalla.
             </p>
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-3 pt-2">
               <button id="pick-game-quiz" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-left shadow-lg shadow-blue-600/20 btn-pop">
                 <div class="text-2xl mb-1">🧠</div>
                 <div class="font-black text-lg">Quiz Cultura General</div>
@@ -120,10 +120,15 @@
                 <div class="font-black text-lg">El Ahorcado</div>
                 <div class="text-xs text-emerald-100 font-semibold">Sin tiempo · Cuerda café</div>
               </button>
-              <button id="pick-game-impostor" type="button" class="sm:col-span-2 lg:col-span-1 p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white text-left shadow-lg shadow-indigo-900/25 btn-pop">
+              <button id="pick-game-impostor" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 hover:from-slate-900 hover:to-indigo-950 text-white text-left shadow-lg shadow-indigo-900/25 btn-pop">
                 <div class="text-2xl mb-1">🕵️</div>
                 <div class="font-black text-lg">El Impostor</div>
                 <div class="text-xs text-indigo-200 font-semibold">Sin tiempo · Infinito · Con pistas y emojis</div>
+              </button>
+              <button id="pick-game-tod" type="button" class="p-4 rounded-2xl bg-gradient-to-br from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white text-left shadow-lg shadow-rose-600/25 btn-pop">
+                <div class="text-2xl mb-1">🎲</div>
+                <div class="font-black text-lg">Verdad o Reto</div>
+                <div class="text-xs text-rose-100 font-semibold">Mín. 3 · Normal · Picante · Fiesta</div>
               </button>
             </div>
           </div>
@@ -516,6 +521,109 @@
         </div>
       </section>
 
+
+      <!-- PANTALLA: MENÚ VERDAD O RETO -->
+      <section id="screen-tod-menu" class="hidden animate-pop space-y-6">
+        <div class="card-surface rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Menú de Verdad o Reto</h2>
+              <p class="text-slate-600 text-sm font-medium">Sin tiempo · Mín. 3 jugadores · Elige el ambiente</p>
+            </div>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">
+              ← Cambiar juego
+            </button>
+          </div>
+
+          <div class="space-y-2.5">
+            <h3 class="font-extrabold text-slate-900 text-lg">1. Elige el modo</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <button type="button" data-tod-mode="normal" class="tod-mode-card p-4 rounded-2xl border-2 border-blue-200 bg-white hover:border-blue-600 text-left btn-pop">
+                <div class="text-2xl">😊</div>
+                <div class="font-extrabold text-slate-900 mt-1">Normal</div>
+                <div class="text-xs text-slate-500 font-semibold">Preguntas y retos suaves</div>
+              </button>
+              <button type="button" data-tod-mode="picante" class="tod-mode-card p-4 rounded-2xl border-2 border-rose-200 bg-rose-50/50 hover:border-rose-600 text-left btn-pop">
+                <div class="text-2xl">🌶️</div>
+                <div class="font-extrabold text-slate-900 mt-1">Picante</div>
+                <div class="text-xs text-rose-700 font-semibold">Verdades más fuertes · retos normales</div>
+              </button>
+              <button type="button" data-tod-mode="fiesta" class="tod-mode-card p-4 rounded-2xl border-2 border-amber-200 bg-amber-50/60 hover:border-amber-500 text-left btn-pop">
+                <div class="text-2xl">🎉</div>
+                <div class="font-extrabold text-slate-900 mt-1">Fiesta</div>
+                <div class="text-xs text-amber-800 font-semibold">Para reírse en grupo</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="border-t border-slate-200 pt-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-extrabold text-slate-900 text-lg">Jugadores (<span id="tod-players-count">3</span>/10 · mín. 3)</h3>
+              <div class="flex items-center gap-2">
+                <button id="tod-remove-player" type="button" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="tod-add-player" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-pop">+ Agregar</button>
+              </div>
+            </div>
+            <div id="tod-players-list" class="grid sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <div class="flex justify-end">
+            <button id="btn-start-tod" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-orange-500 hover:from-rose-700 hover:to-orange-600 text-white font-black text-lg shadow-lg btn-pop">
+              ¡Empezar Verdad o Reto!
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA: PARTIDA VERDAD O RETO -->
+      <section id="screen-tod-play" class="hidden animate-pop space-y-5">
+        <div class="card-surface rounded-3xl p-5 md:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="tod-mode-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs uppercase">Normal</span>
+              <span class="text-sm font-bold text-slate-600">Turno de: <strong id="tod-current-player" class="text-rose-700">Jugador 1</strong></span>
+            </div>
+            <button type="button" data-go-screen="tod-menu" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">Salir</button>
+          </div>
+
+          <div id="tod-choice-row" class="grid sm:grid-cols-2 gap-3">
+            <button id="btn-tod-truth" type="button" class="p-5 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white text-center shadow-lg btn-pop">
+              <div class="text-3xl mb-1">🗣️</div>
+              <div class="font-black text-xl">Verdad</div>
+              <div class="text-xs text-blue-100 font-semibold">Responde con sinceridad</div>
+            </button>
+            <button id="btn-tod-dare" type="button" class="p-5 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-center shadow-lg btn-pop">
+              <div class="text-3xl mb-1">🎯</div>
+              <div class="font-black text-xl">Reto</div>
+              <div class="text-xs text-emerald-100 font-semibold">Cumple el desafío</div>
+            </button>
+          </div>
+
+          <div id="tod-card" class="hidden p-5 rounded-2xl border-2 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="tod-type-badge" class="px-3 py-1 rounded-full font-extrabold text-xs uppercase">Verdad</span>
+              <button id="btn-tod-insane" type="button" class="hidden px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-black text-xs border border-orange-300 btn-pop shadow">
+                🔥 Modo Insano
+              </button>
+            </div>
+            <p id="tod-prompt-text" class="text-xl md:text-2xl font-black text-slate-900 leading-snug"></p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="btn-tod-done" type="button" class="px-5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm btn-pop">
+                Hecho · Siguiente turno →
+              </button>
+              <button id="btn-tod-skip" type="button" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">
+                Otra carta
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-surface rounded-3xl p-5">
+          <h3 class="font-extrabold text-slate-900 mb-3">Orden de turnos</h3>
+          <div id="tod-turn-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
+        </div>
+      </section>
+
       <!-- Modal privado para ver rol de El Impostor -->
       <div id="imp-role-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="card-surface rounded-3xl p-6 max-w-md w-full text-center space-y-4 animate-pop">
@@ -564,6 +672,126 @@
       medio: 'Medio',
       dificil: 'Difícil'
     };
+
+    const TOD_MODE_LABELS = {
+      normal: 'Normal',
+      picante: 'Picante',
+      fiesta: 'Fiesta'
+    };
+
+    const TOD_DATA = {
+      normal: {
+        truths: [
+          '¿Cuál es tu miedo más raro?',
+          '¿Qué es lo más vergonzoso que has hecho en público?',
+          '¿A quién del grupo le confiarías un secreto?',
+          '¿Cuál es tu mayor arrepentimiento del último año?',
+          '¿Qué talento oculto tienes?',
+          '¿Quién de aquí sería el peor compañero de viaje?',
+          '¿Cuál es tu canción vergonzosa favorita?',
+          '¿Qué mentira pequeña dices a menudo?',
+          '¿Cuál fue tu crush de la infancia?',
+          '¿Qué es lo más raro que tienes en tu historial de búsqueda?',
+          'Si pudieras borrar un recuerdo, ¿cuál sería?',
+          '¿Quién del grupo es el más dramático?',
+          '¿Qué hábito malo no puedes dejar?',
+          '¿Cuál es tu peor cita o plan fallido?',
+          '¿A quién imitas cuando nadie te ve?'
+        ],
+        dares: [
+          'Habla 20 segundos con acento inventado.',
+          'Imita a alguien del grupo hasta que adivinen quién es.',
+          'Haz 10 sentadillas contando en voz alta.',
+          'Canta el coro de una canción que elijan los demás.',
+          'Envía un emoji random a alguien de tus contactos (sin explicar).',
+          'Cuenta un chiste malo y ríe como si fuera el mejor.',
+          'Camina como modelo por la sala durante 15 segundos.',
+          'Di el abecedario al revés sin mirar el celular.',
+          'Haz una cara rara y mantenla 10 segundos.',
+          'Inventa un apodo para cada jugador en 30 segundos.',
+          'Baila sin música durante 15 segundos.',
+          'Habla solo en preguntas durante 1 minuto.',
+          'Deja que el grupo elija tu próxima pose para una foto.',
+          'Cuenta una historia de 30 segundos usando solo 3 palabras clave que te den.',
+          'Haz el sonido de 3 animales que el grupo elija.'
+        ]
+      },
+      picante: {
+        truths: [
+          '¿Cuál es tu mayor “red flag” en una relación?',
+          '¿Alguna vez has tenido un crush con alguien del grupo?',
+          '¿Qué es lo más atrevido que has hecho y nadie sabe?',
+          '¿Prefieres que te escriban primero o que te persigan un poco?',
+          '¿Cuál es tu fantasía más inocente pero que te da pena admitir?',
+          '¿Has fingido que te gusta algo solo para quedar bien?',
+          '¿Quién del grupo te parece más atractivo/a (sin drama)?',
+          '¿Cuál es tu mayor inseguridad en una cita?',
+          '¿Has enviado un mensaje a las 3 a.m. del que te arrepientes?',
+          '¿Qué harías si tu crush te escribiera ahora mismo?',
+          '¿Cuál es tu “green flag” favorita en alguien?',
+          '¿Has stalked el perfil de alguien más de lo normal?',
+          '¿Qué es lo más picante que has dicho en una conversación?',
+          '¿Prefieres química intensa o confianza total?',
+          '¿Cuál fue tu momento más “awkward” con alguien que te gustaba?'
+        ],
+        dares: null
+      },
+      fiesta: {
+        truths: [
+          '¿Quién del grupo sobreviviría menos a un karaoke improvisado?',
+          '¿Cuál es tu peor baile en una fiesta?',
+          '¿Qué canción te pone en modo “fiesta” al instante?',
+          '¿Quién aquí se quedaría dormido primero en una pijamada?',
+          '¿Cuál es tu snack de madrugada favorito?',
+          '¿Quién del grupo haría el mejor DJ?',
+          '¿Qué disfraz absurdo usarías en una fiesta de disfraces?',
+          '¿Cuál es tu historia más caótica de una reunión?',
+          '¿Quién del grupo es el rey/reina de los memes?',
+          '¿Qué juego de mesa termina siempre en discusión?',
+          '¿Quién del grupo habla más cuando está nervioso?',
+          '¿Cuál es tu “frase de borracho” aunque no bebas?',
+          '¿Quién organizaría la peor (o mejor) sorpresa de cumpleaños?',
+          '¿Qué tendencia ridícula seguirías solo por presión del grupo?',
+          '¿Quién aquí haría el mejor stand-up de 1 minuto?'
+        ],
+        dares: [
+          'Inventa un grito de guerra del grupo y grítalo.',
+          'Haz de presentador de TV durante 20 segundos.',
+          'Elige una canción y coreografía improvisada de 15 segundos.',
+          'Di un discurso motivacional ridículo a un objeto de la sala.',
+          'Haz un comercial de un producto inventado.',
+          'Imita a un influencer exagerado durante 20 segundos.',
+          'Crea un apodo de “estrella de reality” para cada uno.',
+          'Haz una ronda de “yo nunca…” con 3 frases.',
+          'Baila como si estuvieras en una boda con tíos mirando.',
+          'Narra en cámara lenta lo que está pasando en la sala.',
+          'Haz un toast (brindis) épico aunque no haya bebida.',
+          'Representa una escena de telenovela con alguien del grupo.',
+          'Canta el cumpleaños feliz en versión ópera.',
+          'Haz 5 poses de “red carpet” seguidas.',
+          'Cuenta un secreto inventado y muy dramático.'
+        ]
+      }
+    };
+    TOD_DATA.picante.dares = TOD_DATA.normal.dares;
+
+    const TOD_INSANE_DARES = [
+      'Habla 30 segundos fingiendo que eres un robot enamorado del WiFi.',
+      'Deja que el grupo te ponga un filtro mental: actúa como “villano de película” 40 segundos.',
+      'Haz un rap improvisado de 4 líneas sobre la persona a tu izquierda.',
+      'Camina por la sala como si el piso estuviera hecho de lava (sin tocar “islas”).',
+      'Cuenta tu día como si fuera un trailer de película de acción.',
+      'Imita a 3 personas del grupo en cadena sin parar.',
+      'Haz un TikTok imaginario: presenta, baila y cierra con “like y suscríbete”.',
+      'Di cumplidos exagerados a todos en menos de 40 segundos.',
+      'Actúa una pelea de espadachines con una cuchara o lápiz.',
+      'Habla en “modo comentario deportivo” sobre lo que hace cada uno por 1 minuto.',
+      'Inventa una teoría conspirativa absurda sobre el grupo.',
+      'Haz el sonido de una alarma y “despierta” a todos de forma cómica.',
+      'Crea un baile de victoria y úsalo cada vez que alguien cumpla un reto.',
+      'Narra en voz de documental de naturaleza lo que hace la persona a tu derecha.',
+      'Haz una declaración de amor a un objeto random de la sala.'
+    ];
 
     const RAW_TOPICS = {
       futbol: [
@@ -876,6 +1104,15 @@
         seen: new Set(),
         revealed: false,
         recentByCategory: {}
+      },
+      tod: {
+        mode: 'normal',
+        turnIndex: 0,
+        lastType: null,
+        insane: false,
+        recentTruths: [],
+        recentDares: [],
+        recentDaresInsane: []
       }
     };
 
@@ -887,7 +1124,9 @@
       'hangman-menu': document.getElementById('screen-hangman-menu'),
       'hangman-play': document.getElementById('screen-hangman-play'),
       'impostor-menu': document.getElementById('screen-impostor-menu'),
-      'impostor-play': document.getElementById('screen-impostor-play')
+      'impostor-play': document.getElementById('screen-impostor-play'),
+      'tod-menu': document.getElementById('screen-tod-menu'),
+      'tod-play': document.getElementById('screen-tod-play')
     };
 
     const toastEl = document.getElementById('toast');
@@ -925,6 +1164,12 @@
       if (name === 'impostor-menu') {
         renderPlayers('imp-players-list', 'imp-players-count', true);
       }
+      if (name === 'tod-menu') {
+        while (state.players.length < 3) {
+          state.players.push({ name: `Jugador ${state.players.length + 1}`, score: 0 });
+        }
+        renderPlayers('tod-players-list', 'tod-players-count', true);
+      }
     }
 
     function renderPlayers(containerId, countId, showEmoji = false) {
@@ -960,6 +1205,7 @@
       renderPlayers('players-list', 'players-count-label');
       renderPlayers('hm-players-list', 'hm-players-count');
       renderPlayers('imp-players-list', 'imp-players-count', true);
+      renderPlayers('tod-players-list', 'tod-players-count', true);
       syncHangmanHostSelect();
     }
 
@@ -974,6 +1220,7 @@
       renderPlayers('players-list', 'players-count-label');
       renderPlayers('hm-players-list', 'hm-players-count');
       renderPlayers('imp-players-list', 'imp-players-count', true);
+      renderPlayers('tod-players-list', 'tod-players-count', true);
       syncHangmanHostSelect();
     }
 
@@ -1514,10 +1761,127 @@
       renderImpostorBoard();
     }
 
+
+    // ==================== VERDAD O RETO ====================
+    function selectTodMode(mode) {
+      SoundFX.pop();
+      state.tod.mode = mode;
+      document.querySelectorAll('.tod-mode-card').forEach((card) => {
+        const active = card.dataset.todMode === mode;
+        card.classList.toggle('ring-4', active);
+        card.classList.toggle('ring-rose-300', active);
+        card.classList.toggle('border-rose-600', active);
+      });
+    }
+
+    function pickFromPool(pool, recent, maxRecent = 8) {
+      const available = pool.filter((x) => !recent.includes(x));
+      const list = available.length ? available : pool;
+      const item = list[Math.floor(Math.random() * list.length)];
+      const next = [...recent.filter((r) => r !== item), item];
+      if (next.length > maxRecent) next.splice(0, next.length - maxRecent);
+      return { item, next };
+    }
+
+    function startTod() {
+      SoundFX.pop();
+      const names = getCleanPlayerNames();
+      if (names.length < 3) {
+        showToast('Agrega al menos 3 jugadores para Verdad o Reto.');
+        return;
+      }
+      state.players = names.map((name, i) => ({ name, score: state.players[i]?.score || 0 }));
+      state.tod.turnIndex = 0;
+      state.tod.lastType = null;
+      state.tod.insane = false;
+      state.tod.recentTruths = [];
+      state.tod.recentDares = [];
+      state.tod.recentDaresInsane = [];
+      setScreen('tod-play');
+      renderTodTurnList();
+      showTodChoice();
+    }
+
+    function renderTodTurnList() {
+      const names = getCleanPlayerNames();
+      const el = document.getElementById('tod-turn-list');
+      el.innerHTML = '';
+      names.forEach((name, i) => {
+        const isTurn = i === state.tod.turnIndex;
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl border-2 ${isTurn ? 'border-rose-600 bg-rose-50' : 'border-slate-200 bg-white'}`;
+        card.innerHTML = `
+          <div class="text-lg">${PLAYER_EMOJIS[i % PLAYER_EMOJIS.length]}</div>
+          <div class="text-xs font-extrabold text-slate-700 truncate">${name}</div>
+          ${isTurn ? '<div class="text-[10px] font-black text-rose-700">EN TURNO</div>' : ''}
+        `;
+        el.appendChild(card);
+      });
+      document.getElementById('tod-current-player').textContent = names[state.tod.turnIndex];
+      document.getElementById('tod-mode-badge').textContent = TOD_MODE_LABELS[state.tod.mode] || 'Normal';
+    }
+
+    function showTodChoice() {
+      document.getElementById('tod-choice-row').classList.remove('hidden');
+      document.getElementById('tod-card').classList.add('hidden');
+      document.getElementById('btn-tod-insane').classList.add('hidden');
+      state.tod.insane = false;
+      renderTodTurnList();
+    }
+
+    function showTodPrompt(type) {
+      SoundFX.pop();
+      state.tod.lastType = type;
+      const mode = state.tod.mode;
+      const data = TOD_DATA[mode] || TOD_DATA.normal;
+      let textPrompt = '';
+
+      if (type === 'truth') {
+        const picked = pickFromPool(data.truths, state.tod.recentTruths);
+        state.tod.recentTruths = picked.next;
+        textPrompt = picked.item;
+      } else {
+        const pool = state.tod.insane ? TOD_INSANE_DARES : data.dares;
+        const recent = state.tod.insane ? state.tod.recentDaresInsane : state.tod.recentDares;
+        const picked = pickFromPool(pool, recent);
+        if (state.tod.insane) state.tod.recentDaresInsane = picked.next;
+        else state.tod.recentDares = picked.next;
+        textPrompt = picked.item;
+      }
+
+      document.getElementById('tod-choice-row').classList.add('hidden');
+      const card = document.getElementById('tod-card');
+      card.classList.remove('hidden', 'border-blue-300', 'bg-blue-50', 'border-emerald-300', 'bg-emerald-50', 'border-orange-300', 'bg-orange-50');
+      const badge = document.getElementById('tod-type-badge');
+      const insaneBtn = document.getElementById('btn-tod-insane');
+
+      if (type === 'truth') {
+        card.classList.add('border-blue-300', 'bg-blue-50');
+        badge.className = 'px-3 py-1 rounded-full font-extrabold text-xs uppercase bg-blue-600 text-white';
+        badge.textContent = '🗣️ Verdad';
+        insaneBtn.classList.add('hidden');
+      } else {
+        card.classList.add(state.tod.insane ? 'border-orange-300' : 'border-emerald-300', state.tod.insane ? 'bg-orange-50' : 'bg-emerald-50');
+        badge.className = `px-3 py-1 rounded-full font-extrabold text-xs uppercase ${state.tod.insane ? 'bg-orange-500 text-white' : 'bg-emerald-600 text-white'}`;
+        badge.textContent = state.tod.insane ? '🔥 Reto Insano' : '🎯 Reto';
+        insaneBtn.classList.remove('hidden');
+        insaneBtn.textContent = state.tod.insane ? '✅ Insano ON · otra carta' : '🔥 Modo Insano';
+      }
+
+      document.getElementById('tod-prompt-text').textContent = textPrompt;
+    }
+
+    function todNextTurn() {
+      SoundFX.pop();
+      state.tod.turnIndex = (state.tod.turnIndex + 1) % state.players.length;
+      showTodChoice();
+    }
+
     // ==================== EVENTOS ====================
     document.getElementById('pick-game-quiz').addEventListener('click', () => { SoundFX.pop(); setScreen('quiz-menu'); });
     document.getElementById('pick-game-hangman').addEventListener('click', () => { SoundFX.pop(); setScreen('hangman-menu'); });
     document.getElementById('pick-game-impostor').addEventListener('click', () => { SoundFX.pop(); setScreen('impostor-menu'); });
+    document.getElementById('pick-game-tod').addEventListener('click', () => { SoundFX.pop(); setScreen('tod-menu'); });
     document.getElementById('btn-home-brand').addEventListener('click', () => { SoundFX.pop(); setScreen('menu'); });
     document.getElementById('btn-header-menu').addEventListener('click', () => { SoundFX.pop(); setScreen('menu'); });
 
@@ -1535,6 +1899,15 @@
     document.getElementById('hm-remove-player').addEventListener('click', removePlayer);
     document.getElementById('imp-add-player').addEventListener('click', addPlayer);
     document.getElementById('imp-remove-player').addEventListener('click', removePlayer);
+    document.getElementById('tod-add-player').addEventListener('click', addPlayer);
+    document.getElementById('tod-remove-player').addEventListener('click', () => {
+      if (state.screen === 'tod-menu' && state.players.length <= 3) {
+        SoundFX.pop();
+        showToast('Mínimo 3 jugadores en Verdad o Reto.');
+        return;
+      }
+      removePlayer();
+    });
 
     document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
     document.getElementById('btn-next-question').addEventListener('click', () => { SoundFX.pop(); nextQuestion(); });
@@ -1564,9 +1937,26 @@
       showToast(state.soundEnabled ? 'Sonido activado.' : 'Sonido silenciado.');
     });
 
+    document.querySelectorAll('.tod-mode-card').forEach((card) => {
+      card.addEventListener('click', () => selectTodMode(card.dataset.todMode));
+    });
+    document.getElementById('btn-start-tod').addEventListener('click', startTod);
+    document.getElementById('btn-tod-truth').addEventListener('click', () => showTodPrompt('truth'));
+    document.getElementById('btn-tod-dare').addEventListener('click', () => showTodPrompt('dare'));
+    document.getElementById('btn-tod-done').addEventListener('click', todNextTurn);
+    document.getElementById('btn-tod-skip').addEventListener('click', () => {
+      if (state.tod.lastType) showTodPrompt(state.tod.lastType);
+    });
+    document.getElementById('btn-tod-insane').addEventListener('click', () => {
+      state.tod.insane = true;
+      showTodPrompt('dare');
+      showToast('🔥 Modo Insano activado para este reto.');
+    });
+
     selectTopic('mixto');
     selectImpostorTopic('mixto');
     selectImpostorDifficulty('facil');
+    selectTodMode('normal');
     renderPlayers('players-list', 'players-count-label');
     syncHangmanHostSelect();
   </script>
