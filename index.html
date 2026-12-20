@@ -93,10 +93,6 @@
         </button>
 
         <div class="flex items-center gap-2">
-          <button id="btn-header-account" type="button" class="px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-sm border border-indigo-200 flex items-center gap-1.5 shadow-sm btn-pop">
-            <span>👤</span>
-            <span id="header-account-label" class="hidden sm:inline">Cuenta</span>
-          </button>
           <button id="btn-header-avatar" type="button" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm border border-amber-200 flex items-center gap-1.5 shadow-sm btn-pop">
             <span id="header-p1-badge" class="w-7 h-7 rounded-full inline-flex items-center justify-center overflow-hidden shadow-sm border border-white shrink-0"></span>
             <span class="hidden sm:inline">Avatar / Color</span>
@@ -114,16 +110,16 @@
 
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 md:py-8">
 
-      <!-- 1. MENÚ PRINCIPAL (EXACTAMENTE IGUAL AL ORIGINAL) -->
+      <!-- 1. MENÚ PRINCIPAL -->
       <section id="screen-menu" class="animate-pop space-y-6">
         <div class="card-surface rounded-[2rem] p-6 md:p-8 grid md:grid-cols-12 gap-6 items-center">
           <div class="md:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-2">
               <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase tracking-wider">
-                🎮 8 Juegos en Grupo
+                🎮 7 Juegos en Grupo
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
-                👥 1 a 10 Jugadores
+                👥 2 a 10 Jugadores
               </span>
             </div>
             <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
@@ -152,10 +148,10 @@
               <button id="pick-game-hangman" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-700 text-white text-left shadow-lg shadow-emerald-600/20 btn-pop border border-white/20">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-2xl">🪢</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1–10 J</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">2–10 J</span>
                 </div>
                 <div class="font-black text-lg leading-tight">El Ahorcado</div>
-                <div class="text-xs text-emerald-100 font-semibold mt-0.5">Sin tiempo · Cuerda café · Bots</div>
+                <div class="text-xs text-emerald-100 font-semibold mt-0.5">Sin tiempo · Cuerda café</div>
               </button>
               <button id="pick-game-impostor" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-slate-800 to-indigo-900 text-white text-left shadow-lg shadow-indigo-900/25 btn-pop border border-white/15">
                 <div class="flex items-center justify-between mb-1.5">
@@ -176,10 +172,10 @@
               <button id="pick-game-auction" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-amber-500 to-emerald-600 text-slate-950 text-left shadow-lg shadow-amber-500/25 btn-pop border border-white/30">
                 <div class="flex items-center justify-between mb-1.5">
                   <span class="text-2xl">🏷️</span>
-                  <span class="px-2 py-0.5 rounded-full bg-black/15 text-[10px] font-black uppercase">1–10 J</span>
+                  <span class="px-2 py-0.5 rounded-full bg-black/15 text-[10px] font-black uppercase">Mín. 2</span>
                 </div>
                 <div class="font-black text-lg leading-tight">Subasta $20·$50·$100</div>
-                <div class="text-xs font-extrabold text-slate-900/80 mt-0.5">4 temas · Puja +$1 · Bots</div>
+                <div class="text-xs font-extrabold text-slate-900/80 mt-0.5">4 temas · Puja +$1</div>
               </button>
 
               <!-- Nuevo juego destacado -->
@@ -192,18 +188,6 @@
                   <span class="px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 font-black text-[10px] uppercase">Nuevo</span>
                 </div>
                 <div class="text-xs text-sky-100 font-semibold">En persona · +1 / -1 · Meta 5, 10 o 15 pts · 5 modos</div>
-              </button>
-
-              <!-- Nuevo: Akinator -->
-              <button id="pick-game-akinator" type="button" class="game-card p-4 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white text-left shadow-lg shadow-orange-500/25 btn-pop sm:col-span-2 border border-white/25">
-                <div class="flex items-center justify-between mb-1">
-                  <div class="flex items-center gap-2">
-                    <span class="text-2xl">🧞</span>
-                    <div class="font-black text-lg">Akinator Chango</div>
-                  </div>
-                  <span class="px-2.5 py-0.5 rounded-full bg-white/25 text-white font-black text-[10px] uppercase">1 J · IA</span>
-                </div>
-                <div class="text-xs text-amber-100 font-semibold">Piensa en un personaje · Sí / No / Probablemente · Adivina en preguntas</div>
               </button>
 
               <!-- Acceso destacado a Avatares y Colores -->
@@ -228,28 +212,20 @@
         </div>
       </section>
 
-      <!-- 1B. AVATARES Y COLORES -->
+      <!-- 2. AVATARES Y COLORES -->
       <section id="screen-avatars" class="hidden animate-pop space-y-6">
         <div class="card-surface rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-black text-slate-900">Avatares y Colores</h2>
-              <p class="text-slate-600 text-sm font-medium">Elige qué perfil editar (máx. 10) y personaliza entre <strong>15 changos SVG</strong> y <strong>15 colores</strong>.</p>
+              <p class="text-slate-600 text-sm font-medium">Elige entre <strong>15 changos SVG universales</strong> y <strong>15 colores</strong>. Se ven idénticos en iPhone, Samsung y PC.</p>
             </div>
             <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Volver</button>
-          </div>
-          <!-- Selector de perfil a editar -->
-          <div class="p-4 rounded-2xl bg-amber-50 border-2 border-amber-200 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-sm text-amber-950">¿Qué cuenta / personaje quieres editar?</span>
-              <span id="avatar-profile-count" class="px-2.5 py-0.5 rounded-full bg-white border border-amber-300 text-xs font-black text-amber-900">1 / 10</span>
-            </div>
-            <select id="avatar-target-select" class="w-full px-4 py-2.5 rounded-xl border-2 border-amber-300 bg-white font-bold text-sm text-slate-900"></select>
           </div>
           <div class="flex flex-col sm:flex-row items-center gap-5 p-5 rounded-3xl bg-slate-900 text-white">
             <div id="avatar-live-preview" class="w-28 h-28 rounded-3xl flex items-center justify-center shadow-xl border-4 border-white/80 overflow-hidden shrink-0"></div>
             <div class="text-center sm:text-left space-y-1.5 flex-1 w-full">
-              <div id="avatar-editing-label" class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Vista previa · Jugador 1</div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Vista previa · Jugador 1</div>
               <input id="p1-name-input" type="text" maxlength="16" class="bg-white/10 border border-white/25 rounded-xl px-3.5 py-2 font-black text-xl text-white focus:outline-none focus:border-amber-300 w-full sm:w-auto" />
               <div id="avatar-selection-label" class="text-xs font-semibold text-slate-300"></div>
             </div>
@@ -263,40 +239,132 @@
             <div id="color-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
           </div>
           <div class="flex justify-end">
-            <button id="btn-save-avatar" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg shadow-lg btn-pop">Guardar cambios del perfil</button>
+            <button id="btn-save-avatar" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg shadow-lg btn-pop">Guardar Jugador 1</button>
           </div>
         </div>
       </section>
 
-      <!-- 2. EL AHORCADO — MENÚ (CON + BOT Y DIFICULTAD) -->
+      <!-- 3. QUIZ CULTURA GENERAL -->
+      <section id="screen-quiz-menu" class="hidden animate-pop space-y-6">
+        <div class="card-surface rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Quiz Cultura General</h2>
+              <p class="text-slate-600 text-sm font-medium">10s por pregunta · +1 acierto / -1 fallo · Meta 15 pts</p>
+            </div>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Cambiar juego</button>
+          </div>
+          <div id="quiz-topic-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+          <div class="space-y-3 border-t border-slate-200 pt-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="quiz-p-count">2</span>/10)</h3>
+              <div class="flex gap-2">
+                <button id="quiz-rm-p" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="quiz-add-p" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
+              </div>
+            </div>
+            <div id="quiz-p-list" class="grid sm:grid-cols-2 gap-2.5"></div>
+          </div>
+          <div class="flex justify-end">
+            <button id="btn-start-quiz" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-emerald-600 text-white font-black text-lg shadow-lg btn-pop">¡Comenzar Quiz!</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-quiz-play" class="hidden animate-pop space-y-5">
+        <div class="card-surface rounded-3xl p-5 md:p-7 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span id="quiz-topic-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase">Mixto</span>
+              <span id="quiz-turn-badge" class="pl-1 pr-3 py-1 rounded-full text-white font-extrabold text-xs flex items-center gap-1.5"></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <div id="quiz-timer-text" class="px-3.5 py-1.5 rounded-xl bg-blue-700 text-white font-black text-sm">10s</div>
+              <button type="button" data-go-screen="quiz-menu" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Salir</button>
+            </div>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+            <div id="quiz-timer-bar" class="h-full bg-gradient-to-r from-emerald-500 to-blue-600 transition-all duration-100" style="width:100%"></div>
+          </div>
+          <h2 id="quiz-question-text" class="text-xl md:text-2xl font-black text-slate-900"></h2>
+          <div id="quiz-options" class="grid gap-3"></div>
+          <div id="quiz-feedback" class="hidden p-4 rounded-2xl font-bold text-sm flex flex-wrap items-center justify-between gap-3">
+            <span id="quiz-feedback-msg"></span>
+            <button id="btn-quiz-next" type="button" class="px-5 py-2 rounded-xl bg-slate-900 text-white font-extrabold btn-pop">Siguiente →</button>
+          </div>
+        </div>
+        <div class="card-surface rounded-3xl p-5">
+          <div class="font-extrabold text-slate-900 mb-3">Marcador (Meta: 15 puntos)</div>
+          <div id="quiz-scoreboard" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 4. VERDAD O RETO -->
+      <section id="screen-tod-menu" class="hidden animate-pop space-y-6">
+        <div class="card-surface rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Verdad o Reto</h2>
+              <p class="text-slate-600 text-sm font-medium">Mín. 3 jugadores · Normal · Picante · Fiesta</p>
+            </div>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Cambiar juego</button>
+          </div>
+          <div id="tod-mode-grid" class="grid grid-cols-3 gap-3"></div>
+          <div class="space-y-3 border-t border-slate-200 pt-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="tod-p-count">3</span>/10)</h3>
+              <div class="flex gap-2">
+                <button id="tod-rm-p" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="tod-add-p" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
+              </div>
+            </div>
+            <div id="tod-p-list" class="grid sm:grid-cols-2 gap-2.5"></div>
+          </div>
+          <div class="flex justify-end">
+            <button id="btn-start-tod" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-pink-600 text-white font-black text-lg shadow-lg btn-pop">¡Jugar Verdad o Reto!</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-tod-play" class="hidden animate-pop max-w-lg mx-auto space-y-5">
+        <div class="card-surface rounded-3xl p-6 text-center space-y-5">
+          <div class="flex items-center justify-between">
+            <span id="tod-mode-badge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-extrabold text-xs uppercase">Normal</span>
+            <button type="button" data-go-screen="tod-menu" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Salir</button>
+          </div>
+          <div id="tod-avatar" class="w-28 h-28 rounded-3xl mx-auto flex items-center justify-center shadow-lg border-4 border-white overflow-hidden"></div>
+          <div id="tod-player-name" class="text-2xl font-black text-slate-900"></div>
+          <div id="tod-card" class="p-5 rounded-2xl bg-slate-100 text-slate-800 font-extrabold text-lg min-h-[110px] flex items-center justify-center">
+            Elige Verdad o Reto 👇
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button id="btn-tod-verdad" type="button" class="py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black btn-pop">💬 Verdad</button>
+            <button id="btn-tod-reto" type="button" class="py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black btn-pop">🔥 Reto</button>
+          </div>
+          <button id="btn-tod-next" type="button" class="w-full py-3.5 rounded-2xl bg-slate-900 text-white font-black btn-pop">Siguiente turno →</button>
+        </div>
+      </section>
+
+      <!-- 5. EL AHORCADO -->
       <section id="screen-hangman-menu" class="hidden animate-pop space-y-6">
         <div class="card-surface rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 class="text-2xl md:text-3xl font-black text-slate-900">El Ahorcado</h2>
-              <p class="text-slate-600 text-sm font-medium">Sin tiempo · Cuerda café · Elige anfitrión, palabra secreta y bots</p>
+              <p class="text-slate-600 text-sm font-medium">Sin tiempo · Cuerda café · Elige anfitrión y palabra secreta</p>
             </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Cambiar juego</button>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Cambiar juego</button>
           </div>
-
-          <!-- Dificultad de los bots -->
-          <div class="space-y-2 border-b border-slate-200 pb-4">
-            <label class="block font-extrabold text-sm text-slate-800">Dificultad de los bots</label>
-            <div id="hm-diff-grid" class="grid grid-cols-3 gap-2.5"></div>
-          </div>
-
           <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="hm-p-count">1</span>/10)</h3>
-              <div class="flex flex-wrap gap-2">
-                <button id="hm-rm-p" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
-                <button id="hm-add-p" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-pop">+ Agregar</button>
-                <button id="hm-add-bot" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm btn-pop">🤖 + Bot</button>
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="hm-p-count">2</span>/10)</h3>
+              <div class="flex gap-2">
+                <button id="hm-rm-p" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="hm-add-p" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
               </div>
             </div>
             <div id="hm-p-list" class="grid sm:grid-cols-2 gap-2.5"></div>
           </div>
-
           <div class="grid md:grid-cols-2 gap-4">
             <div>
               <label class="block font-extrabold text-sm text-slate-800 mb-1">Jugador que pone la palabra</label>
@@ -304,30 +372,25 @@
             </div>
             <div>
               <label class="block font-extrabold text-sm text-slate-800 mb-1">Palabra secreta (solo letras)</label>
-              <input id="hm-word-input" type="password" maxlength="20" placeholder="Ej. MURCIELAGO (vacío = aleatoria)" class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white font-bold" />
+              <input id="hm-word-input" type="password" maxlength="20" placeholder="Ej. MURCIELAGO" class="w-full px-4 py-3 rounded-2xl border-2 border-emerald-200 bg-white font-bold" />
             </div>
           </div>
-
           <div class="flex justify-end">
             <button id="btn-start-hm" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-lg shadow-lg btn-pop">Iniciar Ronda</button>
           </div>
         </div>
       </section>
 
-      <!-- 3. EL AHORCADO — JUEGO -->
       <section id="screen-hangman-play" class="hidden animate-pop space-y-5">
         <div class="card-surface rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="space-y-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase">Cuerda Café · 6 Intentos</span>
-                <span id="hm-turn-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs">Turno: Jugador 1</span>
-              </div>
-              <div class="text-sm font-bold text-slate-700">Anfitrión: <strong id="hm-host-label" class="text-blue-700"></strong></div>
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase">Cuerda Café · 6 Intentos</span>
+              <div class="text-sm font-bold text-slate-700 mt-1">Anfitrión: <strong id="hm-host-label" class="text-blue-700"></strong></div>
             </div>
             <div class="flex gap-2">
-              <button id="btn-hm-new" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs border border-blue-200 btn-pop">Nueva palabra</button>
-              <button type="button" data-go-screen="hangman-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">Menú</button>
+              <button id="btn-hm-new" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 text-blue-800 font-bold text-xs border border-blue-200 btn-pop">Nueva palabra</button>
+              <button type="button" data-go-screen="hangman-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Menú</button>
             </div>
           </div>
           <div class="grid md:grid-cols-12 gap-6 items-center">
@@ -356,1500 +419,50 @@
         </div>
       </section>
 
-      <!-- 4. SUBASTA ($20 · $50 · $100) — MENÚ -->
-      <section id="screen-auction-menu" class="hidden animate-pop space-y-6">
+      <!-- 6. EL IMPOSTOR -->
+      <section id="screen-impostor-menu" class="hidden animate-pop space-y-6">
         <div class="card-surface rounded-3xl p-6 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Subasta $20·$50·$100</h2>
-              <p class="text-slate-600 text-sm font-medium">Mín. 2 jugadores · Presupuesto $100 · Puja +$1 · Bots con IA</p>
+              <h2 class="text-2xl md:text-3xl font-black text-slate-900">El Impostor</h2>
+              <p class="text-slate-600 text-sm font-medium">Mín. 3 jugadores · 8 temas · Fácil, Medio, Difícil</p>
             </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Cambiar juego</button>
+            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-sm btn-pop">← Cambiar juego</button>
           </div>
-
-          <!-- Dificultad de los bots -->
-          <div class="space-y-2 border-b border-slate-200 pb-4">
-            <label class="block font-extrabold text-sm text-slate-800">Dificultad de los bots</label>
-            <div id="auc-diff-grid" class="grid grid-cols-3 gap-2.5"></div>
-          </div>
-
-          <!-- 4 Temas de Subasta -->
-          <div class="space-y-2 border-b border-slate-200 pb-4">
-            <label class="block font-extrabold text-sm text-slate-800">Tema de la subasta (4 temas)</label>
-            <div id="auc-topic-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
-          </div>
-
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="auc-p-count">1</span>/10)</h3>
-              <div class="flex flex-wrap gap-2">
-                <button id="auc-rm-p" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
-                <button id="auc-add-p" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm btn-pop">+ Agregar</button>
-                <button id="auc-add-bot" type="button" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm btn-pop">🤖 + Bot</button>
-              </div>
-            </div>
-            <div id="auc-p-list" class="grid sm:grid-cols-2 gap-2.5"></div>
-          </div>
-
-          <div class="flex justify-end">
-            <button id="btn-start-auc" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-emerald-600 text-slate-950 font-black text-lg shadow-lg btn-pop">¡Comenzar Subasta!</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. SUBASTA ($20 · $50 · $100) — JUEGO -->
-      <section id="screen-auction-play" class="hidden animate-pop space-y-5">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="auc-round-badge" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase">Lote 1 / 3</span>
-              <span id="auc-diff-badge" class="px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs uppercase">IA: Normal</span>
-            </div>
-            <div class="flex gap-2">
-              <button id="btn-auc-restart" type="button" class="px-3.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-xs border border-blue-200 btn-pop">Reiniciar</button>
-              <button type="button" data-go-screen="auction-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs btn-pop">Menú</button>
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-5 bg-[#fef6d8] rounded-3xl p-6 border-2 border-amber-300 text-center space-y-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Lote en Subasta</div>
-              <div id="auc-lot-name" class="text-2xl font-black text-slate-900">Reliquia Dorada</div>
-              <div id="auc-lot-value" class="text-4xl font-black text-emerald-700">$20</div>
-              <div id="auc-current-bid" class="text-sm font-extrabold text-blue-800 pt-1">Puja actual: $0 · Líder: Nadie</div>
-            </div>
-
-            <div class="md:col-span-7 space-y-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-slate-900 text-white">
-                <div class="text-sm font-extrabold">Turno actual: <span id="auc-turn-name" class="text-amber-300">Jugador 1</span></div>
-                <div class="text-xs font-bold text-emerald-300">Presupuesto: <span id="auc-turn-budget">$100</span></div>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <button id="btn-auc-bid" type="button" class="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow btn-pop disabled:opacity-50">
-                  Puja +$1
-                </button>
-                <button id="btn-auc-pass" type="button" class="py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-black text-base shadow btn-pop disabled:opacity-50">
-                  Pasar
-                </button>
-              </div>
-              <div id="auc-log" class="p-4 rounded-2xl bg-slate-100 text-slate-800 font-semibold text-xs space-y-1 max-h-36 overflow-y-auto border border-slate-200"></div>
-            </div>
-          </div>
-
-          <div class="border-t border-slate-200 pt-4">
-            <div class="font-extrabold text-slate-900 mb-3">Presupuestos y Lotes Ganados</div>
-            <div id="auc-scoreboard" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. AKINATOR CHANGO -->
-      <section id="screen-akinator" class="hidden animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Akinator Chango</h2>
-              <p class="text-slate-600 text-sm font-medium">Piensa en un personaje real o ficticio y respóndeme con sinceridad.</p>
-            </div>
-            <div class="flex gap-2">
-              <button id="btn-aki-undo" type="button" class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 font-bold text-sm border border-blue-200 btn-pop disabled:opacity-40" disabled>← Anterior</button>
-              <button id="btn-aki-restart" type="button" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-sm border border-amber-200 btn-pop">Reiniciar</button>
-              <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Menú</button>
-            </div>
-          </div>
-
-          <!-- Barra de confianza interactiva -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs font-extrabold text-slate-700">
-              <span id="aki-mood-label">🤔 Analizando pistas...</span>
-              <span id="aki-confidence-label">Confianza: 10%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-              <div id="aki-confidence-bar" class="h-full bg-gradient-to-r from-amber-400 via-orange-500 to-emerald-500 transition-all duration-300" style="width:10%"></div>
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-5 flex flex-col items-center justify-center bg-[#fef6d8] rounded-3xl p-6 border-2 border-amber-300/70 space-y-3">
-              <div id="aki-mascot-wrap" class="w-48 h-48 flex items-center justify-center drop-shadow-md transition-transform duration-300"></div>
-              <div id="aki-progress-badge" class="px-3.5 py-1 rounded-full bg-white border border-amber-300 text-xs font-extrabold text-amber-900">Pregunta 1</div>
-            </div>
-
-            <div class="md:col-span-7 space-y-4">
-              <div id="aki-question-box" class="p-5 rounded-3xl bg-slate-900 text-white space-y-2 shadow-lg">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300" id="aki-box-label">El Genio Chango pregunta:</div>
-                <div id="aki-question-text" class="text-xl md:text-2xl font-black leading-snug">¿Tu personaje es real?</div>
-              </div>
-
-              <div id="aki-answers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <button type="button" data-aki-val="2" class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow btn-pop">Sí</button>
-                <button type="button" data-aki-val="-2" class="py-3.5 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-sm shadow btn-pop">No</button>
-                <button type="button" data-aki-val="1" class="py-3.5 px-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-black text-sm shadow btn-pop">Probablemente sí</button>
-                <button type="button" data-aki-val="-1" class="py-3.5 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm shadow btn-pop">Probablemente no</button>
-                <button type="button" data-aki-val="0" class="py-3 px-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black text-sm sm:col-span-2 btn-pop">No lo sé</button>
-              </div>
-
-              <div id="aki-guess-actions" class="hidden grid grid-cols-2 gap-3">
-                <button id="btn-aki-yes" type="button" class="py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-base shadow btn-pop">¡Sí, adivinaste!</button>
-                <button id="btn-aki-no" type="button" class="py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-base shadow btn-pop">No, sigue intentando</button>
-              </div>
-
-              <!-- Aprender personaje nuevo si se rinde -->
-              <div id="aki-learn-box" class="hidden p-4 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-2.5">
-                <div class="font-extrabold text-sm text-amber-950">¿En qué personaje estabas pensando? Lo recordaré para la próxima:</div>
-                <div class="flex gap-2">
-                  <input id="aki-learn-input" type="text" maxlength="32" placeholder="Ej. Luffy, Batman, Lionel Messi..." class="flex-1 px-3.5 py-2 rounded-xl border-2 border-amber-200 bg-white font-bold text-sm" />
-                  <button id="btn-aki-learn-save" type="button" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-sm btn-pop">Guardar</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. CUENTAS Y GUARDADO -->
-      <section id="screen-accounts" class="hidden animate-pop space-y-6">
-        <div class="card-surface rounded-3xl p-6 space-y-6">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-2xl md:text-3xl font-black text-slate-900">Cuentas Guardadas</h2>
-              <p class="text-slate-600 text-sm font-medium">Vincula tu cuenta principal de Google y guarda hasta <strong>10 perfiles</strong> dentro de ella.</p>
-            </div>
-            <button type="button" data-go-screen="menu" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm btn-pop">← Volver</button>
-          </div>
-
-          <!-- Cuenta principal con Google -->
-          <div class="p-5 rounded-3xl bg-white border-2 border-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-            <div class="space-y-1">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Cuenta Principal (Google)</div>
-              <div id="acc-google-status" class="font-black text-slate-900 text-lg">Sin vincular (modo local)</div>
-              <div class="text-xs font-semibold text-slate-500">Agrega tu correo de Google para identificar tu cuenta principal.</div>
-            </div>
-            <div class="flex flex-wrap gap-2 w-full sm:w-auto">
-              <input id="acc-google-email" type="email" placeholder="tu@gmail.com" class="flex-1 sm:w-52 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 font-bold text-sm" />
-              <button id="btn-acc-google" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-black text-sm flex items-center gap-2 shadow btn-pop">
-                <span>G</span><span>Continuar con Google</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-5">
-            <div class="p-5 rounded-3xl bg-slate-50 border-2 border-slate-200 space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="font-black text-slate-900">Crear perfil en tu cuenta</div>
-                <span id="acc-limit-badge" class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-black text-xs">0 / 10</span>
-              </div>
-              <input id="acc-name-input" type="text" maxlength="20" placeholder="Nombre de la cuenta (ej. Luis)" class="w-full px-4 py-3 rounded-2xl border-2 border-blue-200 bg-white font-bold text-sm" />
-              <button id="btn-acc-save" type="button" class="w-full py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-black text-sm shadow btn-pop">Guardar perfil actual (máx. 10)</button>
-            </div>
-
-            <div class="p-5 rounded-3xl bg-amber-50 border-2 border-amber-200 space-y-2">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Perfil activo</div>
-              <div id="acc-active-name" class="text-2xl font-black text-slate-900">Invitado</div>
-              <div id="acc-active-meta" class="text-xs font-bold text-amber-900"></div>
-            </div>
-          </div>
-
+          <div id="imp-topic-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+          <div id="imp-diff-grid" class="grid grid-cols-3 gap-2.5"></div>
           <div class="space-y-3 border-t border-slate-200 pt-4">
-            <h3 class="font-extrabold text-slate-900">Tus perfiles guardados (máx. 10)</h3>
-            <div id="acc-list" class="grid sm:grid-cols-2 gap-3"></div>
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-slate-900">Jugadores (<span id="imp-p-count">3</span>/10)</h3>
+              <div class="flex gap-2">
+                <button id="imp-rm-p" type="button" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm border border-rose-200 btn-pop">- Quitar</button>
+                <button id="imp-add-p" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold text-sm btn-pop">+ Agregar</button>
+              </div>
+            </div>
+            <div id="imp-p-list" class="grid sm:grid-cols-2 gap-2.5"></div>
+          </div>
+          <div class="flex justify-end">
+            <button id="btn-start-imp" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-slate-800 to-indigo-800 text-white font-black text-lg shadow-lg btn-pop">¡Repartir Roles!</button>
           </div>
         </div>
       </section>
 
-    </main>
-  </div>
-
-  <script>
-    // =========================================================================
-    // Helpers UI, SVGs, Sonido y persistencia
-    // =========================================================================
-    const MONKEY_STYLES = [
-      { id: 'clasico', name: 'Clásico', fur: '#78350f', ear: '#92400e', face: '#fef08a', acc: 'none' },
-      { id: 'sabio', name: 'Sabio', fur: '#57534e', ear: '#78716c', face: '#e7e5e4', acc: 'glasses' },
-      { id: 'rey', name: 'Rey', fur: '#92400e', ear: '#b45309', face: '#fde68a', acc: 'crown' },
-      { id: 'ninja', name: 'Ninja', fur: '#1e293b', ear: '#334155', face: '#cbd5e1', acc: 'band' },
-      { id: 'surf', name: 'Surf', fur: '#0369a1', ear: '#0284c7', face: '#bae6fd', acc: 'visor' },
-      { id: 'chef', name: 'Chef', fur: '#7c2d12', ear: '#9a3412', face: '#fed7aa', acc: 'hat' },
-      { id: 'astro', name: 'Astro', fur: '#312e81', ear: '#4338ca', face: '#e0e7ff', acc: 'dome' },
-      { id: 'rock', name: 'Rock', fur: '#881337', ear: '#9f1239', face: '#fecdd3', acc: 'mohawk' },
-      { id: 'selva', name: 'Selva', fur: '#065f46', ear: '#047857', face: '#a7f3d0', acc: 'leaf' },
-      { id: 'oro', name: 'Oro', fur: '#a16207', ear: '#ca8a04', face: '#fef9c3', acc: 'crown' },
-      { id: 'cyber', name: 'Cyber', fur: '#0f172a', ear: '#0e7490', face: '#cffafe', acc: 'visor' },
-      { id: 'mimo', name: 'Mimo', fur: '#334155', ear: '#475569', face: '#f8fafc', acc: 'beret' },
-      { id: 'pirata', name: 'Pirata', fur: '#451a03', ear: '#78350f', face: '#fde68a', acc: 'patch' },
-      { id: 'panda', name: 'Panda', fur: '#18181b', ear: '#09090b', face: '#ffffff', acc: 'ears' },
-      { id: 'sol', name: 'Solar', fur: '#c2410c', ear: '#ea580c', face: '#ffedd5', acc: 'halo' }
-    ];
-
-    const PLAYER_COLORS = [
-      { name: 'Azul', hex: '#1d4ed8' },
-      { name: 'Esmeralda', hex: '#059669' },
-      { name: 'Rosa', hex: '#e11d48' },
-      { name: 'Ámbar', hex: '#d97706' },
-      { name: 'Índigo', hex: '#4338ca' },
-      { name: 'Cian', hex: '#0891b2' },
-      { name: 'Fucsia', hex: '#c026d3' },
-      { name: 'Lima', hex: '#65a30d' },
-      { name: 'Naranja', hex: '#ea580c' },
-      { name: 'Violeta', hex: '#7c3aed' },
-      { name: 'Coral', hex: '#f43f5e' },
-      { name: 'Teal', hex: '#0d9488' },
-      { name: 'Pizarra', hex: '#334155' },
-      { name: 'Rubí', hex: '#be123c' },
-      { name: 'Cobalto', hex: '#2563eb' }
-    ];
-
-    function buildMonkeySvg(styleId = 'clasico', showQuestion = false) {
-      const s = MONKEY_STYLES.find(m => m.id === styleId) || MONKEY_STYLES[0];
-      let accSvg = '';
-      if (s.acc === 'crown') accSvg = `<polygon points="62,50 74,24 90,42 106,24 118,50" fill="#facc15" stroke="#854d0e" stroke-width="3" />`;
-      if (s.acc === 'glasses') accSvg = `<rect x="58" y="82" width="26" height="18" rx="4" fill="none" stroke="#0f172a" stroke-width="4" /><rect x="96" y="82" width="26" height="18" rx="4" fill="none" stroke="#0f172a" stroke-width="4" /><line x1="84" y1="90" x2="96" y2="90" stroke="#0f172a" stroke-width="4" />`;
-      if (s.acc === 'band') accSvg = `<rect x="38" y="64" width="104" height="14" rx="5" fill="#dc2626" />`;
-      if (s.acc === 'visor') accSvg = `<rect x="54" y="80" width="72" height="20" rx="8" fill="#06b6d4" opacity="0.88" />`;
-      if (s.acc === 'hat') accSvg = `<ellipse cx="90" cy="40" rx="34" ry="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="3" />`;
-      if (s.acc === 'dome') accSvg = `<circle cx="90" cy="96" r="66" fill="none" stroke="#38bdf8" stroke-width="4" opacity="0.7" />`;
-      if (s.acc === 'mohawk') accSvg = `<path d="M78,48 L90,14 L102,48 Z" fill="#f43f5e" />`;
-      if (s.acc === 'leaf') accSvg = `<ellipse cx="96" cy="36" rx="22" ry="10" transform="rotate(-22 96 36)" fill="#10b981" />`;
-      if (s.acc === 'beret') accSvg = `<ellipse cx="94" cy="44" rx="36" ry="14" fill="#e11d48" />`;
-      if (s.acc === 'patch') accSvg = `<circle cx="105" cy="92" r="11" fill="#0f172a" /><line x1="58" y1="78" x2="122" y2="104" stroke="#0f172a" stroke-width="3" />`;
-      if (s.acc === 'ears') accSvg = `<circle cx="46" cy="48" r="16" fill="#09090b" /><circle cx="134" cy="48" r="16" fill="#09090b" />`;
-      if (s.acc === 'halo') accSvg = `<ellipse cx="90" cy="28" rx="30" ry="7" fill="none" stroke="#facc15" stroke-width="5" />`;
-
-      return `
-        <svg viewBox="0 0 180 180" class="w-full h-full" aria-hidden="true">
-          <circle cx="42" cy="92" r="22" fill="${s.ear}" />
-          <circle cx="138" cy="92" r="22" fill="${s.ear}" />
-          <circle cx="90" cy="98" r="52" fill="${s.fur}" />
-          <ellipse cx="90" cy="112" rx="34" ry="27" fill="${s.face}" />
-          <circle cx="75" cy="92" r="6" fill="#0f172a" />
-          <circle cx="105" cy="92" r="6" fill="#0f172a" />
-          <path d="M74 120 q16 12 32 0" stroke="#0f172a" stroke-width="6" fill="none" stroke-linecap="round" />
-          ${accSvg}
-          ${showQuestion ? `<text x="134" y="48" font-size="34" font-weight="900" fill="#1d4ed8">?</text>` : ''}
-        </svg>`;
-    }
-
-    const MONKEY_SVG = buildMonkeySvg('clasico', true);
-    const LOGO_SVG = buildMonkeySvg('clasico', false);
-    const PHOTO_MONKEY_SVG = `
-      <svg viewBox="0 0 240 240" class="w-full h-full" aria-hidden="true">
-        <ellipse cx="120" cy="212" rx="52" ry="12" fill="rgba(120,53,15,0.14)" />
-        <path d="M148 184 C190 190 202 150 184 126 C172 110 154 118 164 134 C170 144 162 154 150 152" fill="none" stroke="#5c3317" stroke-width="14" stroke-linecap="round" />
-        <path d="M148 184 C190 190 202 150 184 126 C172 110 154 118 164 134 C170 144 162 154 150 152" fill="none" stroke="#78421b" stroke-width="9" stroke-linecap="round" />
-        <path d="M142 132 C164 120 174 96 158 76" fill="none" stroke="#451f0a" stroke-width="18" stroke-linecap="round" />
-        <path d="M142 132 C164 120 174 96 158 76" fill="none" stroke="#78421b" stroke-width="12" stroke-linecap="round" />
-        <ellipse cx="112" cy="166" rx="34" ry="38" fill="#6b3a17" stroke="#3d1e0a" stroke-width="4" />
-        <ellipse cx="110" cy="170" rx="22" ry="26" fill="#f6d5a4" />
-        <path d="M84 138 C64 146 60 176 74 192" fill="none" stroke="#3d1e0a" stroke-width="18" stroke-linecap="round" />
-        <path d="M84 138 C64 146 60 176 74 192" fill="none" stroke="#78421b" stroke-width="12" stroke-linecap="round" />
-        <ellipse cx="86" cy="198" rx="16" ry="10" fill="#f6d5a4" stroke="#3d1e0a" stroke-width="4" />
-        <ellipse cx="136" cy="198" rx="16" ry="10" fill="#f6d5a4" stroke="#3d1e0a" stroke-width="4" />
-        <circle cx="64" cy="96" r="19" fill="#6b3a17" stroke="#3d1e0a" stroke-width="4" />
-        <circle cx="64" cy="96" r="11" fill="#f6d5a4" />
-        <circle cx="164" cy="96" r="19" fill="#6b3a17" stroke="#3d1e0a" stroke-width="4" />
-        <circle cx="164" cy="96" r="11" fill="#f6d5a4" />
-        <ellipse cx="114" cy="96" rx="46" ry="42" fill="#6b3a17" stroke="#3d1e0a" stroke-width="4" />
-        <ellipse cx="114" cy="108" rx="34" ry="25" fill="#f6d5a4" />
-        <circle cx="98" cy="88" r="16" fill="#ffffff" stroke="#3d1e0a" stroke-width="3.5" />
-        <circle cx="130" cy="88" r="16" fill="#ffffff" stroke="#3d1e0a" stroke-width="3.5" />
-        <circle cx="101" cy="86" r="7.5" fill="#0f172a" />
-        <circle cx="133" cy="86" r="7.5" fill="#0f172a" />
-        <circle cx="98" cy="83" r="2.8" fill="#ffffff" />
-        <circle cx="130" cy="83" r="2.8" fill="#ffffff" />
-        <path d="M84 68 Q98 60 108 69" fill="none" stroke="#3d1e0a" stroke-width="4" stroke-linecap="round" />
-        <path d="M120 69 Q130 60 144 68" fill="none" stroke="#3d1e0a" stroke-width="4" stroke-linecap="round" />
-        <ellipse cx="114" cy="108" rx="4.5" ry="3" fill="#3d1e0a" />
-        <path d="M104 121 Q114 115 124 121" fill="none" stroke="#3d1e0a" stroke-width="3.8" stroke-linecap="round" />
-        <text x="172" y="54" font-family="Inter,sans-serif" font-size="38" font-weight="900" fill="#eab308" stroke="#78350f" stroke-width="2" transform="rotate(14 172 54)">?</text>
-        <text x="192" y="88" font-family="Inter,sans-serif" font-size="24" font-weight="900" fill="#f59e0b" stroke="#78350f" stroke-width="1.6" transform="rotate(24 192 88)">?</text>
-      </svg>`;
-
-    const p1Profile = (() => {
-      const def = { name: 'Jugador 1', monkey: 'clasico', color: '#1d4ed8' };
-      try {
-        const saved = JSON.parse(localStorage.getItem('slash_games_p1_profile') || 'null');
-        return saved ? { ...def, ...saved } : def;
-      } catch (_) {
-        return def;
-      }
-    })();
-
-    let soundEnabled = true;
-    let audioCtx = null;
-    function playTone(freq, duration = 0.12, type = 'sine') {
-      if (!soundEnabled) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_) {}
-    }
-
-    function syncHeaderAndMenuProfile() {
-      document.getElementById('header-logo-wrap').innerHTML = LOGO_SVG;
-      const badge = document.getElementById('header-p1-badge');
-      badge.style.backgroundColor = p1Profile.color;
-      badge.innerHTML = `<span class="w-full h-full flex items-center justify-center p-0.5">${buildMonkeySvg(p1Profile.monkey, false)}</span>`;
-
-      const menuPrev = document.getElementById('menu-p1-preview');
-      menuPrev.style.backgroundColor = p1Profile.color;
-      menuPrev.innerHTML = `<span class="w-full h-full flex items-center justify-center p-1">${buildMonkeySvg(p1Profile.monkey, false)}</span>`;
-
-      document.getElementById('menu-mascot-wrap').innerHTML = PHOTO_MONKEY_SVG;
-      const akiMascot = document.getElementById('aki-mascot-wrap');
-      if (akiMascot) akiMascot.innerHTML = PHOTO_MONKEY_SVG;
-    }
-
-    syncHeaderAndMenuProfile();
-
-    // =========================================================================
-    // Toast, Timers y Dificultad de Bots (persistente en localStorage)
-    // =========================================================================
-    const DIFF_LABELS = { facil: 'Fácil', normal: 'Normal', dificil: 'Difícil' };
-    let botDifficulty = (() => {
-      try {
-        const saved = localStorage.getItem('slash_games_bot_diff');
-        return DIFF_LABELS[saved] ? saved : 'normal';
-      } catch (_) {
-        return 'normal';
-      }
-    })();
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('opacity-0');
-      el.classList.add('opacity-100');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100');
-        el.classList.add('opacity-0');
-      }, 2400);
-    }
-
-    const activeTimers = new Set();
-    function scheduleTimer(fn, ms) {
-      const id = setTimeout(() => {
-        activeTimers.delete(id);
-        fn();
-      }, ms);
-      activeTimers.add(id);
-      return id;
-    }
-
-    function clearAllTimers() {
-      activeTimers.forEach(id => clearTimeout(id));
-      activeTimers.clear();
-    }
-
-    function setBotDifficulty(diff) {
-      if (!DIFF_LABELS[diff]) return;
-      botDifficulty = diff;
-      try { localStorage.setItem('slash_games_bot_diff', diff); } catch (_) {}
-      renderDiffSelectors();
-      if (!document.getElementById('screen-hangman-menu').classList.contains('hidden')) renderHmMenu();
-      if (!document.getElementById('screen-auction-menu').classList.contains('hidden')) renderAucMenu();
-      showToast(`Dificultad de bots: ${DIFF_LABELS[diff]}`);
-    }
-
-    function renderDiffSelectors() {
-      const badge = document.getElementById('auc-diff-badge');
-      if (badge) badge.textContent = `IA: ${DIFF_LABELS[botDifficulty]}`;
-
-      ['hm-diff-grid', 'auc-diff-grid'].forEach(gridId => {
-        const grid = document.getElementById(gridId);
-        if (!grid) return;
-        grid.innerHTML = '';
-        Object.entries(DIFF_LABELS).forEach(([key, label]) => {
-          const active = key === botDifficulty;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.textContent = label;
-          btn.className = `py-2.5 px-3 rounded-2xl font-extrabold text-sm border-2 btn-pop ${
-            active
-              ? 'bg-blue-700 text-white border-blue-800 shadow-md'
-              : 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50'
-          }`;
-          btn.addEventListener('click', () => setBotDifficulty(key));
-          grid.appendChild(btn);
-        });
-      });
-    }
-
-    // =========================================================================
-    // Navegación entre pantallas y botones del Header / Menú
-    // =========================================================================
-    const SCREEN_IDS = [
-      'menu',
-      'avatars',
-      'hangman-menu',
-      'hangman-play',
-      'auction-menu',
-      'auction-play',
-      'akinator',
-      'accounts'
-    ];
-
-    function goScreen(name) {
-      clearAllTimers();
-      SCREEN_IDS.forEach(id => {
-        const el = document.getElementById(`screen-${id}`);
-        if (el) el.classList.toggle('hidden', id !== name);
-      });
-      if (name === 'avatars') renderAvatarScreen();
-      if (name === 'hangman-menu') { renderDiffSelectors(); renderHmMenu(); }
-      if (name === 'auction-menu') { renderDiffSelectors(); renderAucMenu(); }
-      if (name === 'akinator') startAkinator();
-      if (name === 'accounts') renderAccountsScreen();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('[data-go-screen]').forEach(btn => {
-      btn.addEventListener('click', () => goScreen(btn.dataset.goScreen));
-    });
-
-    document.getElementById('btn-home-brand').addEventListener('click', () => goScreen('menu'));
-    document.getElementById('btn-header-menu').addEventListener('click', () => goScreen('menu'));
-    document.getElementById('btn-header-avatar').addEventListener('click', () => {
-      editingAccountId = null;
-      goScreen('avatars');
-    });
-    document.getElementById('btn-header-account').addEventListener('click', () => goScreen('accounts'));
-
-    document.getElementById('btn-toggle-sound').addEventListener('click', () => {
-      soundEnabled = !soundEnabled;
-      const icon = document.getElementById('sound-icon');
-      const btn = document.getElementById('btn-toggle-sound');
-      if (icon) icon.textContent = soundEnabled ? '🔊' : '🔇';
-      if (btn) btn.setAttribute('aria-pressed', String(soundEnabled));
-      showToast(soundEnabled ? 'Sonido activado' : 'Sonido silenciado');
-    });
-
-    // Botones del menú principal
-    document.getElementById('pick-game-hangman').addEventListener('click', () => goScreen('hangman-menu'));
-    document.getElementById('pick-game-auction').addEventListener('click', () => goScreen('auction-menu'));
-    document.getElementById('pick-game-akinator').addEventListener('click', () => goScreen('akinator'));
-    document.getElementById('pick-game-avatars').addEventListener('click', () => {
-      editingAccountId = null;
-      goScreen('avatars');
-    });
-    ['pick-game-quiz', 'pick-game-tod', 'pick-game-impostor', 'pick-game-wyr', 'pick-game-wky'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('click', () => showToast('Disponible en tu archivo principal de Slash Games'));
-    });
-
-    // Panel Avatares y Colores (permite elegir qué cuenta/perfil editar)
-    let editingAccountId = null;
-
-    function renderAvatarScreen() {
-      const accounts = loadAccounts();
-      const select = document.getElementById('avatar-target-select');
-      const countEl = document.getElementById('avatar-profile-count');
-      if (countEl) countEl.textContent = `${accounts.length} / 10`;
-
-      if (select) {
-        select.innerHTML = '';
-        const p1Opt = document.createElement('option');
-        p1Opt.value = '__p1__';
-        p1Opt.textContent = `Perfil principal: ${p1Profile.name}`;
-        select.appendChild(p1Opt);
-        accounts.forEach((acc, i) => {
-          const opt = document.createElement('option');
-          opt.value = acc.id;
-          opt.textContent = `${i + 1}. ${acc.name} (Cuenta guardada)`;
-          select.appendChild(opt);
-        });
-        select.value = editingAccountId && accounts.some(a => a.id === editingAccountId) ? editingAccountId : '__p1__';
-        select.onchange = () => {
-          editingAccountId = select.value === '__p1__' ? null : select.value;
-          renderAvatarScreen();
-        };
-      }
-
-      const targetAcc = editingAccountId ? accounts.find(a => a.id === editingAccountId) : null;
-      const target = targetAcc || p1Profile;
-
-      const nameInput = document.getElementById('p1-name-input');
-      nameInput.value = target.name;
-      const editingLbl = document.getElementById('avatar-editing-label');
-      if (editingLbl) editingLbl.textContent = targetAcc ? `Editando cuenta: ${targetAcc.name}` : 'Vista previa · Perfil principal';
-
-      const preview = document.getElementById('avatar-live-preview');
-      preview.style.backgroundColor = target.color;
-      preview.innerHTML = `<span class="w-full h-full flex items-center justify-center p-2">${buildMonkeySvg(target.monkey, false)}</span>`;
-
-      const mStyle = MONKEY_STYLES.find(m => m.id === target.monkey) || MONKEY_STYLES[0];
-      const cStyle = PLAYER_COLORS.find(c => c.hex === target.color) || PLAYER_COLORS[0];
-      document.getElementById('avatar-selection-label').textContent = `Chango: ${mStyle.name} · Color: ${cStyle.name}`;
-
-      const mGrid = document.getElementById('monkey-grid');
-      mGrid.innerHTML = '';
-      MONKEY_STYLES.forEach(m => {
-        const active = m.id === target.monkey;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `p-2 rounded-2xl border-2 flex flex-col items-center gap-1 btn-pop ${active ? 'border-blue-700 bg-blue-50 shadow' : 'border-slate-200 bg-white hover:bg-amber-50'}`;
-        btn.innerHTML = `<span class="w-12 h-12 flex items-center justify-center">${buildMonkeySvg(m.id, false)}</span><span class="text-[11px] font-extrabold text-slate-800">${m.name}</span>`;
-        btn.addEventListener('click', () => {
-          target.monkey = m.id;
-          if (targetAcc) saveAccounts(accounts);
-          playTone(540, 0.08);
-          renderAvatarScreen();
-        });
-        mGrid.appendChild(btn);
-      });
-
-      const cGrid = document.getElementById('color-grid');
-      cGrid.innerHTML = '';
-      PLAYER_COLORS.forEach(c => {
-        const active = c.hex === target.color;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `p-2.5 rounded-2xl border-2 flex items-center gap-2 btn-pop ${active ? 'border-slate-900 bg-slate-100 shadow' : 'border-slate-200 bg-white hover:bg-slate-50'}`;
-        btn.innerHTML = `<span class="w-6 h-6 rounded-full shrink-0 border border-black/15" style="background:${c.hex}"></span><span class="text-xs font-extrabold text-slate-800 truncate">${c.name}</span>`;
-        btn.addEventListener('click', () => {
-          target.color = c.hex;
-          if (targetAcc) saveAccounts(accounts);
-          playTone(620, 0.08);
-          renderAvatarScreen();
-        });
-        cGrid.appendChild(btn);
-      });
-    }
-
-    document.getElementById('btn-save-avatar').addEventListener('click', () => {
-      const val = document.getElementById('p1-name-input').value.trim();
-      if (editingAccountId) {
-        const accounts = loadAccounts();
-        const acc = accounts.find(a => a.id === editingAccountId);
-        if (acc) {
-          acc.name = val || acc.name;
-          saveAccounts(accounts);
-          if (activeAccountId === acc.id) {
-            p1Profile.name = acc.name;
-            p1Profile.monkey = acc.monkey;
-            p1Profile.color = acc.color;
-            try { localStorage.setItem('slash_games_p1_profile', JSON.stringify(p1Profile)); } catch (_) {}
-          }
-          syncHeaderAndMenuProfile();
-          syncAccountHeader();
-          playTone(760, 0.14, 'triangle');
-          showToast(`Cuenta "${acc.name}" actualizada`);
-          goScreen('accounts');
-          return;
-        }
-      }
-      p1Profile.name = val || 'Jugador 1';
-      if (hmState.players[0] && !hmState.players[0].isBot) hmState.players[0].name = p1Profile.name;
-      if (aucState.players[0] && !aucState.players[0].isBot) aucState.players[0].name = p1Profile.name;
-      try { localStorage.setItem('slash_games_p1_profile', JSON.stringify(p1Profile)); } catch (_) {}
-      syncHeaderAndMenuProfile();
-      playTone(760, 0.14, 'triangle');
-      showToast('Perfil principal guardado');
-      goScreen('menu');
-    });
-
-    const BOT_NAMES = ['ChangoBot', 'MonoLógica', 'SimioSubasta', 'PrimateX', 'KongAI'];
-
-    // =========================================================================
-    // 1. EL AHORCADO (BOTS: Fácil / Normal / Difícil · Mín. 1 humano + bots)
-    // =========================================================================
-    const HM_DICTIONARY = [
-      'MURCIELAGO', 'BANANO', 'SELVA', 'MONKEY', 'CEREBRO', 'PLANETA',
-      'ESMERALDA', 'SUBASTA', 'MISTERIO', 'AVENTURA', 'TECLADO', 'CARAMELO'
-    ];
-    const ES_FREQ = 'EAOSRNIDLCTUMPBGVYQHFZJÑXKW';
-    const ALPHABET = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
-
-    const hmState = {
-      players: [
-        { id: 'hp1', name: p1Profile.name, isBot: false },
-        { id: 'hp2', name: 'ChangoBot', isBot: true }
-      ],
-      hostIndex: 0,
-      turnIndex: 1,
-      word: 'BANANO',
-      guessed: new Set(),
-      mistakes: 0,
-      maxMistakes: 6,
-      over: false
-    };
-
-    function canStartGame(players) {
-      const humans = players.filter(p => !p.isBot).length;
-      const bots = players.filter(p => p.isBot).length;
-      if (bots === 0) return humans >= 2;
-      return humans >= 1 && (humans + bots) >= 2;
-    }
-
-    function renderHmMenu() {
-      hmState.players[0].name = p1Profile.name;
-      document.getElementById('hm-p-count').textContent = hmState.players.length;
-      const list = document.getElementById('hm-p-list');
-      list.innerHTML = '';
-      hmState.players.forEach((p, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200';
-        row.innerHTML = `
-          <span class="font-bold text-sm text-slate-800">${idx + 1}. ${p.name}</span>
-          ${p.isBot
-            ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-black text-[10px]">🤖 BOT · ${DIFF_LABELS[botDifficulty]}</span>`
-            : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">HUMANO</span>'}
-        `;
-        list.appendChild(row);
-      });
-
-      const select = document.getElementById('hm-host-select');
-      select.innerHTML = '';
-      hmState.players.forEach((p, idx) => {
-        const opt = document.createElement('option');
-        opt.value = idx;
-        opt.textContent = `${p.name}${p.isBot ? ' (Bot)' : ''}`;
-        if (idx === hmState.hostIndex) opt.selected = true;
-        select.appendChild(opt);
-      });
-    }
-
-    document.getElementById('hm-add-p').addEventListener('click', () => {
-      if (hmState.players.length >= 10) return showToast('Máximo 10 jugadores');
-      hmState.players.push({ id: `hp_${Date.now()}`, name: `Jugador ${hmState.players.length + 1}`, isBot: false });
-      renderHmMenu();
-    });
-
-    document.getElementById('hm-add-bot').addEventListener('click', () => {
-      if (hmState.players.length >= 10) return showToast('Máximo 10 jugadores');
-      const botName = `${BOT_NAMES[hmState.players.length % BOT_NAMES.length]} ${hmState.players.length + 1}`;
-      hmState.players.push({ id: `hb_${Date.now()}`, name: botName, isBot: true });
-      renderHmMenu();
-    });
-
-    document.getElementById('hm-rm-p').addEventListener('click', () => {
-      if (hmState.players.length <= 2) return showToast('Mínimo 2 jugadores (1 humano + 1 bot)');
-      const humans = hmState.players.filter(p => !p.isBot).length;
-      const bots = hmState.players.filter(p => p.isBot).length;
-      const last = hmState.players[hmState.players.length - 1];
-      if (!last.isBot && humans <= 1 && bots > 0) return showToast('Necesitas al menos 1 humano con bots');
-      hmState.players.pop();
-      hmState.hostIndex = Math.min(hmState.hostIndex, hmState.players.length - 1);
-      renderHmMenu();
-    });
-
-    function startHmRound() {
-      if (!canStartGame(hmState.players)) {
-        return showToast('Agrega al menos 1 bot o 2 jugadores humanos');
-      }
-      clearAllTimers();
-      hmState.hostIndex = Number(document.getElementById('hm-host-select').value) || 0;
-      const rawWord = document.getElementById('hm-word-input').value.toUpperCase().replace(/[^A-ZÑ]/g, '');
-      hmState.word = rawWord.length >= 3 ? rawWord : HM_DICTIONARY[Math.floor(Math.random() * HM_DICTIONARY.length)];
-      hmState.guessed = new Set();
-      hmState.mistakes = 0;
-      hmState.over = false;
-      hmState.turnIndex = (hmState.hostIndex + 1) % hmState.players.length;
-      document.getElementById('hm-status-banner').classList.add('hidden');
-      goScreen('hangman-play');
-      renderHmPlay();
-      maybeRunHmBot();
-    }
-
-    document.getElementById('btn-start-hm').addEventListener('click', startHmRound);
-    document.getElementById('btn-hm-new').addEventListener('click', startHmRound);
-
-    function pickHmBotLetter() {
-      const remaining = ALPHABET.filter(l => !hmState.guessed.has(l));
-      if (!remaining.length) return null;
-
-      if (botDifficulty === 'facil') {
-        return remaining[Math.floor(Math.random() * remaining.length)];
-      }
-
-      if (botDifficulty === 'dificil') {
-        const tried = [...hmState.guessed].join('');
-        const pattern = hmState.word.split('').map(ch => (hmState.guessed.has(ch) ? ch : '_')).join('');
-        const rx = new RegExp('^' + pattern.replace(/_/g, tried ? `[^${tried}]` : '.') + '$');
-        const matches = HM_DICTIONARY.filter(w => w.length === hmState.word.length && rx.test(w));
-
-        if (matches.length) {
-          const freq = {};
-          for (const w of matches) {
-            for (const ch of new Set(w.split(''))) {
-              if (!hmState.guessed.has(ch)) freq[ch] = (freq[ch] || 0) + 1;
-            }
-          }
-          const ranked = Object.entries(freq).sort((a, b) => b[1] - a[1]);
-          if (ranked.length) return ranked[0][0];
-        }
-      }
-
-      // Normal (y respaldo Difícil)
-      for (const ch of ES_FREQ) {
-        if (remaining.includes(ch)) return ch;
-      }
-      return remaining[0];
-    }
-
-    function advanceHmTurn() {
-      if (hmState.players.length <= 1) return;
-      let next = (hmState.turnIndex + 1) % hmState.players.length;
-      if (hmState.players.length > 2 && next === hmState.hostIndex) {
-        next = (next + 1) % hmState.players.length;
-      }
-      hmState.turnIndex = next;
-    }
-
-    function guessHmLetter(letter) {
-      if (hmState.over || hmState.guessed.has(letter)) return;
-      hmState.guessed.add(letter);
-      const actor = hmState.players[hmState.turnIndex];
-      const banner = document.getElementById('hm-status-banner');
-
-      if (!hmState.word.includes(letter)) {
-        hmState.mistakes += 1;
-        playTone(210, 0.16, 'sawtooth');
-        showToast(`${actor.name} falló "${letter}"`);
-      } else {
-        playTone(580, 0.1, 'triangle');
-      }
-
-      const won = hmState.word.split('').every(ch => hmState.guessed.has(ch));
-      if (won) {
-        hmState.over = true;
-        banner.className = 'p-4 rounded-2xl font-extrabold text-sm bg-emerald-100 text-emerald-900 border border-emerald-300';
-        banner.textContent = `¡Ganaron! La palabra secreta era "${hmState.word}".`;
-        banner.classList.remove('hidden');
-      } else if (hmState.mistakes >= hmState.maxMistakes) {
-        hmState.over = true;
-        banner.className = 'p-4 rounded-2xl font-extrabold text-sm bg-rose-100 text-rose-900 border border-rose-300';
-        banner.textContent = `¡Ahorcado! La palabra secreta era "${hmState.word}".`;
-        banner.classList.remove('hidden');
-      } else {
-        advanceHmTurn();
-      }
-
-      renderHmPlay();
-      maybeRunHmBot();
-    }
-
-    function maybeRunHmBot() {
-      const current = hmState.players[hmState.turnIndex];
-      if (hmState.over || !current?.isBot) return;
-      const delay = botDifficulty === 'facil' ? 850 : botDifficulty === 'normal' ? 620 : 420;
-      scheduleTimer(() => {
-        const ch = pickHmBotLetter();
-        if (ch) guessHmLetter(ch);
-      }, delay);
-    }
-
-    function renderHmPlay() {
-      const host = hmState.players[hmState.hostIndex];
-      const current = hmState.players[hmState.turnIndex];
-      document.getElementById('hm-host-label').textContent = host ? host.name : '-';
-      document.getElementById('hm-turn-badge').textContent = hmState.over
-        ? 'Ronda terminada'
-        : `Turno: ${current.name}${current.isBot ? ' 🤖' : ''}`;
-
-      for (let i = 1; i <= 6; i++) {
-        document.getElementById(`hm-part-${i}`).classList.toggle('hidden', i > hmState.mistakes);
-      }
-      document.getElementById('hm-mistakes-label').textContent = `Errores: ${hmState.mistakes} / ${hmState.maxMistakes}`;
-
-      const slots = document.getElementById('hm-word-slots');
-      slots.innerHTML = '';
-      hmState.word.split('').forEach(ch => {
-        const show = hmState.guessed.has(ch) || hmState.over;
-        const box = document.createElement('div');
-        box.className = `w-10 h-12 rounded-xl border-2 flex items-center justify-center font-black text-xl ${
-          show ? 'bg-emerald-50 border-emerald-500 text-emerald-900' : 'bg-slate-100 border-slate-300 text-transparent'
-        }`;
-        box.textContent = ch;
-        slots.appendChild(box);
-      });
-
-      const kb = document.getElementById('hm-keyboard');
-      kb.innerHTML = '';
-      ALPHABET.forEach(letter => {
-        const used = hmState.guessed.has(letter);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = letter;
-        btn.disabled = used || hmState.over || current?.isBot;
-        btn.className = `py-2 rounded-xl font-black text-xs border btn-pop ${
-          used
-            ? (hmState.word.includes(letter) ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-rose-100 text-rose-700 border-rose-200')
-            : 'bg-white hover:bg-blue-50 text-slate-800 border-slate-200 disabled:opacity-50'
-        }`;
-        btn.addEventListener('click', () => guessHmLetter(letter));
-        kb.appendChild(btn);
-      });
-    }
-
-    // =========================================================================
-    // 2. SUBASTA ($20 · $50 · $100) (4 temas · BOTS · Mín. 1 humano + bots)
-    // =========================================================================
-    const AUC_TOPICS = {
-      reliquias: {
-        label: 'Reliquias',
-        lots: [
-          { name: 'Reliquia Dorada', value: 20 },
-          { name: 'Corona Esmeralda', value: 50 },
-          { name: 'Cofre del Chango', value: 100 }
-        ]
-      },
-      arte: {
-        label: 'Arte',
-        lots: [
-          { name: 'Boceto de Selva', value: 20 },
-          { name: 'Lienzo Tropical', value: 50 },
-          { name: 'Escultura Real', value: 100 }
-        ]
-      },
-      tech: {
-        label: 'Tech',
-        lots: [
-          { name: 'Chip Banana', value: 20 },
-          { name: 'Visor Slash', value: 50 },
-          { name: 'Núcleo Cuántico', value: 100 }
-        ]
-      },
-      mistico: {
-        label: 'Místico',
-        lots: [
-          { name: 'Amuleto ?', value: 20 },
-          { name: 'Orbe Lunar', value: 50 },
-          { name: 'Tótem Ancestral', value: 100 }
-        ]
-      }
-    };
-
-    let aucTopicKey = 'reliquias';
-
-    const aucState = {
-      players: [
-        { id: 'ap1', name: p1Profile.name, isBot: false, budget: 100, lots: 0 },
-        { id: 'ab1', name: 'SimioSubasta', isBot: true, budget: 100, lots: 0 }
-      ],
-      round: 0,
-      turnIndex: 0,
-      currentBid: 0,
-      leaderId: null,
-      passedIds: new Set(),
-      botBidsInLot: 0,
-      finished: false,
-      logs: []
-    };
-
-    function renderAucTopics() {
-      const grid = document.getElementById('auc-topic-grid');
-      if (!grid) return;
-      grid.innerHTML = '';
-      Object.entries(AUC_TOPICS).forEach(([key, t]) => {
-        const active = key === aucTopicKey;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = t.label;
-        btn.className = `py-2.5 px-3 rounded-2xl font-extrabold text-sm border-2 btn-pop ${
-          active
-            ? 'bg-emerald-700 text-white border-emerald-800 shadow-md'
-            : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'
-        }`;
-        btn.addEventListener('click', () => {
-          aucTopicKey = key;
-          renderAucTopics();
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function renderAucMenu() {
-      aucState.players[0].name = p1Profile.name;
-      renderAucTopics();
-      document.getElementById('auc-p-count').textContent = aucState.players.length;
-      const list = document.getElementById('auc-p-list');
-      list.innerHTML = '';
-      aucState.players.forEach((p, idx) => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-slate-50 border border-slate-200';
-        row.innerHTML = `
-          <span class="font-bold text-sm text-slate-800">${idx + 1}. ${p.name}</span>
-          ${p.isBot
-            ? `<span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-black text-[10px]">🤖 BOT · ${DIFF_LABELS[botDifficulty]}</span>`
-            : '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px]">HUMANO</span>'}
-        `;
-        list.appendChild(row);
-      });
-    }
-
-    document.getElementById('auc-add-p').addEventListener('click', () => {
-      if (aucState.players.length >= 10) return showToast('Máximo 10 jugadores');
-      aucState.players.push({ id: `ap_${Date.now()}`, name: `Jugador ${aucState.players.length + 1}`, isBot: false, budget: 100, lots: 0 });
-      renderAucMenu();
-    });
-
-    document.getElementById('auc-add-bot').addEventListener('click', () => {
-      if (aucState.players.length >= 10) return showToast('Máximo 10 jugadores');
-      const name = `${BOT_NAMES[aucState.players.length % BOT_NAMES.length]} ${aucState.players.length + 1}`;
-      aucState.players.push({ id: `ab_${Date.now()}`, name, isBot: true, budget: 100, lots: 0 });
-      renderAucMenu();
-    });
-
-    document.getElementById('auc-rm-p').addEventListener('click', () => {
-      if (aucState.players.length <= 2) return showToast('Mínimo 2 jugadores (1 humano + 1 bot)');
-      const humans = aucState.players.filter(p => !p.isBot).length;
-      const bots = aucState.players.filter(p => p.isBot).length;
-      const last = aucState.players[aucState.players.length - 1];
-      if (!last.isBot && humans <= 1 && bots > 0) return showToast('Necesitas al menos 1 humano con bots');
-      aucState.players.pop();
-      renderAucMenu();
-    });
-
-    function addAucLog(text) {
-      aucState.logs.unshift(text);
-      if (aucState.logs.length > 25) aucState.logs.pop();
-    }
-
-    function startAuction() {
-      if (!canStartGame(aucState.players)) {
-        return showToast('Agrega al menos 1 bot o 2 jugadores humanos');
-      }
-      clearAllTimers();
-      aucState.players.forEach(p => { p.budget = 100; p.lots = 0; });
-      aucState.round = 0;
-      aucState.turnIndex = 0;
-      aucState.currentBid = 0;
-      aucState.leaderId = null;
-      aucState.passedIds = new Set();
-      aucState.botBidsInLot = 0;
-      aucState.finished = false;
-      aucState.logs = [`Tema: ${AUC_TOPICS[aucTopicKey].label}. Presupuesto: $100 por jugador.`];
-      goScreen('auction-play');
-      renderAucPlay();
-      maybeRunAucBot();
-    }
-
-    document.getElementById('btn-start-auc').addEventListener('click', startAuction);
-    document.getElementById('btn-auc-restart').addEventListener('click', startAuction);
-
-    function nextActiveAucTurn() {
-      for (let step = 1; step <= aucState.players.length; step++) {
-        const idx = (aucState.turnIndex + step) % aucState.players.length;
-        const p = aucState.players[idx];
-        if (!aucState.passedIds.has(p.id) && p.budget > aucState.currentBid) {
-          aucState.turnIndex = idx;
-          return;
-        }
-      }
-    }
-
-    function checkAucLotEnd() {
-      const lots = AUC_TOPICS[aucTopicKey].lots;
-      const active = aucState.players.filter(p => !aucState.passedIds.has(p.id) && p.budget > aucState.currentBid);
-      const leader = aucState.players.find(p => p.id === aucState.leaderId);
-
-      if ((leader && active.length === 1 && active[0].id === leader.id) || (leader && active.length === 0)) {
-        leader.budget -= aucState.currentBid;
-        leader.lots += 1;
-        addAucLog(`¡${leader.name} ganó ${lots[aucState.round].name} por $${aucState.currentBid}!`);
-        nextAucLot();
-        return true;
-      }
-      if (!leader && active.length === 0) {
-        addAucLog(`Lote ${lots[aucState.round].name} sin ofertas.`);
-        nextAucLot();
-        return true;
-      }
-      return false;
-    }
-
-    function nextAucLot() {
-      const lots = AUC_TOPICS[aucTopicKey].lots;
-      aucState.round += 1;
-      if (aucState.round >= lots.length) {
-        aucState.finished = true;
-        const winner = [...aucState.players].sort((a, b) => (b.lots * 40 + b.budget) - (a.lots * 40 + a.budget))[0];
-        addAucLog(`Fin de la subasta. Ganador: ${winner.name}.`);
-        playTone(720, 0.18, 'triangle');
-        showToast(`Ganador: ${winner.name}`);
-        return;
-      }
-      aucState.currentBid = 0;
-      aucState.leaderId = null;
-      aucState.passedIds = new Set();
-      aucState.botBidsInLot = 0;
-      aucState.turnIndex = 0;
-    }
-
-    function aucBidAction(playerId) {
-      if (aucState.finished) return;
-      const p = aucState.players.find(x => x.id === playerId);
-      const nextBid = aucState.currentBid + 1;
-      if (!p || p.budget < nextBid) return aucPassAction(playerId);
-
-      aucState.currentBid = nextBid;
-      aucState.leaderId = p.id;
-      if (p.isBot) aucState.botBidsInLot += 1;
-      addAucLog(`${p.name} pujó $${nextBid}.`);
-
-      if (!checkAucLotEnd()) nextActiveAucTurn();
-      renderAucPlay();
-      maybeRunAucBot();
-    }
-
-    function aucPassAction(playerId) {
-      if (aucState.finished) return;
-      const p = aucState.players.find(x => x.id === playerId);
-      if (!p) return;
-      aucState.passedIds.add(p.id);
-      addAucLog(`${p.name} pasó.`);
-
-      if (!checkAucLotEnd()) nextActiveAucTurn();
-      renderAucPlay();
-      maybeRunAucBot();
-    }
-
-    function maybeRunAucBot() {
-      if (aucState.finished) return;
-      const bot = aucState.players[aucState.turnIndex];
-      if (!bot?.isBot || aucState.passedIds.has(bot.id)) return;
-
-      const lot = AUC_TOPICS[aucTopicKey].lots[aucState.round];
-      const nextBid = aucState.currentBid + 1;
-      const cfg = {
-        facil:   { maxBotBids: 8, reserveRatio: 0.05, factor: 1.35, chance: 0.6, delay: 750 },
-        normal:  { maxBotBids: 6, reserveRatio: 0.20, factor: 0.95, chance: 0.7, delay: 600 },
-        dificil: { maxBotBids: 5, reserveRatio: 0.35, factor: 0.85, chance: 0.8, delay: 450 }
-      }[botDifficulty];
-
-      scheduleTimer(() => {
-        if (aucState.finished) return;
-        // Protección anti-bucle
-        if (aucState.botBidsInLot >= cfg.maxBotBids || bot.budget < nextBid) {
-          return aucPassAction(bot.id);
-        }
-        const roundsLeft = AUC_TOPICS[aucTopicKey].lots.length - aucState.round;
-        const reserve = roundsLeft > 1 ? Math.floor(bot.budget * cfg.reserveRatio) : 0;
-        const effectiveBudget = Math.max(0, bot.budget - reserve);
-        const maxWilling = Math.floor(lot.value * cfg.factor);
-
-        if (nextBid <= effectiveBudget && nextBid <= Math.max(maxWilling, 5) && Math.random() < cfg.chance) {
-          aucBidAction(bot.id);
-        } else {
-          aucPassAction(bot.id);
-        }
-      }, cfg.delay);
-    }
-
-    function renderAucPlay() {
-      const lots = AUC_TOPICS[aucTopicKey].lots;
-      const lot = lots[Math.min(aucState.round, lots.length - 1)];
-      document.getElementById('auc-round-badge').textContent = aucState.finished
-        ? 'Subasta Terminada'
-        : `${AUC_TOPICS[aucTopicKey].label} · Lote ${aucState.round + 1} / ${lots.length}`;
-      document.getElementById('auc-lot-name').textContent = lot.name;
-      document.getElementById('auc-lot-value').textContent = `$${lot.value}`;
-
-      const leader = aucState.players.find(p => p.id === aucState.leaderId);
-      document.getElementById('auc-current-bid').textContent =
-        `Puja actual: $${aucState.currentBid} · Líder: ${leader ? leader.name : 'Nadie'}`;
-
-      const current = aucState.players[aucState.turnIndex];
-      const canAct = !aucState.finished && current && !current.isBot && !aucState.passedIds.has(current.id) && current.budget > aucState.currentBid;
-      document.getElementById('auc-turn-name').textContent = aucState.finished ? '-' : `${current.name}${current.isBot ? ' 🤖' : ''}`;
-      document.getElementById('auc-turn-budget').textContent = current ? `$${current.budget}` : '$0';
-      document.getElementById('btn-auc-bid').disabled = !canAct;
-      document.getElementById('btn-auc-pass').disabled = !canAct;
-
-      document.getElementById('auc-log').innerHTML = aucState.logs.map(l => `<div>• ${l}</div>`).join('');
-
-      const sb = document.getElementById('auc-scoreboard');
-      sb.innerHTML = '';
-      aucState.players.forEach((p, idx) => {
-        const retired = aucState.passedIds.has(p.id);
-        const isLeader = p.id === aucState.leaderId;
-        const isTurn = !aucState.finished && idx === aucState.turnIndex;
-        const card = document.createElement('div');
-        card.className = `p-3.5 rounded-2xl border-2 ${
-          isLeader ? 'bg-emerald-50 border-emerald-500' : isTurn ? 'bg-blue-50 border-blue-500' : 'bg-white border-slate-200'
-        } ${retired ? 'opacity-65' : ''}`;
-        card.innerHTML = `
-          <div class="font-extrabold text-sm text-slate-900 truncate">${p.isBot ? '🤖 ' : ''}${p.name}</div>
-          <div class="text-lg font-black text-emerald-700">$${p.budget}</div>
-          <div class="text-xs font-bold text-slate-500">Lotes: ${p.lots}${retired ? ' · Pasó' : isLeader ? ' · Líder' : ''}</div>
-        `;
-        sb.appendChild(card);
-      });
-    }
-
-    document.getElementById('btn-auc-bid').addEventListener('click', () => {
-      const current = aucState.players[aucState.turnIndex];
-      if (current && !current.isBot) aucBidAction(current.id);
-    });
-    document.getElementById('btn-auc-pass').addEventListener('click', () => {
-      const current = aucState.players[aucState.turnIndex];
-      if (current && !current.isBot) aucPassAction(current.id);
-    });
-
-    // Inicialización
-    renderDiffSelectors();
-    renderAucTopics();
-
-    // =========================================================================
-    // 3. AKINATOR CHANGO (IA por preguntas, deshacer, confianza y aprendizaje)
-    // =========================================================================
-    const AKI_QUESTIONS = [
-      { key: 'real', text: '¿Tu personaje es una persona real?' },
-      { key: 'male', text: '¿Tu personaje es hombre?' },
-      { key: 'anime', text: '¿Proviene de un anime o manga?' },
-      { key: 'game', text: '¿Proviene de un videojuego?' },
-      { key: 'movie', text: '¿Es principalmente de películas o series?' },
-      { key: 'super', text: '¿Tiene superpoderes o habilidades sobrenaturales?' },
-      { key: 'hero', text: '¿Es considerado un héroe o protagonista?' },
-      { key: 'animal', text: '¿Es un animal o criatura no humana?' },
-      { key: 'sports', text: '¿Está relacionado con el deporte?' },
-      { key: 'music', text: '¿Es cantante o músico famoso?' }
-    ];
-
-    const BASE_AKI_CHARACTERS = [
-      { name: 'Goku', traits: { real: -2, male: 2, anime: 2, game: 1, movie: 1, super: 2, hero: 2, animal: -2, sports: -2, music: -2 } },
-      { name: 'Naruto Uzumaki', traits: { real: -2, male: 2, anime: 2, game: 1, movie: 0, super: 2, hero: 2, animal: -2, sports: -2, music: -2 } },
-      { name: 'Mario Bros', traits: { real: -2, male: 2, anime: -2, game: 2, movie: 1, super: 1, hero: 2, animal: -2, sports: 0, music: -2 } },
-      { name: 'Pikachu', traits: { real: -2, male: 0, anime: 2, game: 2, movie: 1, super: 2, hero: 2, animal: 2, sports: -2, music: -2 } },
-      { name: 'Spider-Man', traits: { real: -2, male: 2, anime: -2, game: 1, movie: 2, super: 2, hero: 2, animal: -2, sports: -2, music: -2 } },
-      { name: 'Lionel Messi', traits: { real: 2, male: 2, anime: -2, game: 1, movie: 0, super: -2, hero: 2, animal: -2, sports: 2, music: -2 } },
-      { name: 'Cristiano Ronaldo', traits: { real: 2, male: 2, anime: -2, game: 1, movie: 0, super: -2, hero: 2, animal: -2, sports: 2, music: -2 } },
-      { name: 'Taylor Swift', traits: { real: 2, male: -2, anime: -2, game: -2, movie: 1, super: -2, hero: 1, animal: -2, sports: -2, music: 2 } },
-      { name: 'Bad Bunny', traits: { real: 2, male: 2, anime: -2, game: -2, movie: 0, super: -2, hero: 1, animal: -2, sports: -1, music: 2 } },
-      { name: 'Bob Esponja', traits: { real: -2, male: 2, anime: -2, game: 1, movie: 2, super: -1, hero: 2, animal: 2, sports: -2, music: -1 } },
-      { name: 'Shrek', traits: { real: -2, male: 2, anime: -2, game: 0, movie: 2, super: 0, hero: 2, animal: 2, sports: -2, music: -2 } },
-      { name: 'Darth Vader', traits: { real: -2, male: 2, anime: -2, game: 1, movie: 2, super: 2, hero: -2, animal: -2, sports: -2, music: -2 } },
-      { name: 'Wonder Woman', traits: { real: -2, male: -2, anime: -2, game: 1, movie: 2, super: 2, hero: 2, animal: -2, sports: -2, music: -2 } },
-      { name: 'Sonic', traits: { real: -2, male: 2, anime: 1, game: 2, movie: 2, super: 2, hero: 2, animal: 2, sports: -1, music: -2 } },
-      { name: 'Albert Einstein', traits: { real: 2, male: 2, anime: -2, game: -2, movie: 0, super: -2, hero: 2, animal: -2, sports: -2, music: -2 } }
-    ];
-
-    function loadCustomAkiCharacters() {
-      try {
-        return JSON.parse(localStorage.getItem('slash_games_aki_custom') || '[]');
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function getAllAkiCharacters() {
-      return [...BASE_AKI_CHARACTERS, ...loadCustomAkiCharacters()];
-    }
-
-    const akiState = { asked: new Set(), scores: {}, rejected: new Set(), history: [], lastAnswers: {}, currentQ: null, guessing: null, count: 0 };
-
-    function updateAkiConfidence(candidates) {
-      const bar = document.getElementById('aki-confidence-bar');
-      const lbl = document.getElementById('aki-confidence-label');
-      const mood = document.getElementById('aki-mood-label');
-      const mascot = document.getElementById('aki-mascot-wrap');
-      const pct = Math.min(98, Math.max(8, Math.round((akiState.asked.size / AKI_QUESTIONS.length) * 65 + (candidates.length <= 2 ? 30 : 10))));
-      if (bar) bar.style.width = `${pct}%`;
-      if (lbl) lbl.textContent = `Confianza: ${pct}%`;
-      if (mood) {
-        mood.textContent = pct >= 80 ? '🤩 ¡Estoy muy cerca!' : pct >= 45 ? '🧐 Mmm... interesante pista' : '🤔 Analizando pistas...';
-      }
-      if (mascot) {
-        mascot.style.transform = pct >= 80 ? 'scale(1.06) rotate(-2deg)' : 'scale(1) rotate(0deg)';
-      }
-    }
-
-    function startAkinator() {
-      akiState.asked = new Set();
-      akiState.rejected = new Set();
-      akiState.history = [];
-      akiState.lastAnswers = {};
-      akiState.scores = {};
-      akiState.count = 0;
-      akiState.guessing = null;
-      getAllAkiCharacters().forEach(c => { akiState.scores[c.name] = 0; });
-      const learnBox = document.getElementById('aki-learn-box');
-      if (learnBox) learnBox.classList.add('hidden');
-      nextAkiStep();
-    }
-
-    function nextAkiStep() {
-      const allChars = getAllAkiCharacters();
-      const candidates = allChars.filter(c => !akiState.rejected.has(c.name))
-        .sort((a, b) => (akiState.scores[b.name] || 0) - (akiState.scores[a.name] || 0));
-
-      updateAkiConfidence(candidates);
-      const undoBtn = document.getElementById('btn-aki-undo');
-      if (undoBtn) undoBtn.disabled = akiState.history.length === 0;
-
-      const shouldGuess = candidates.length > 0 && (
-        akiState.asked.size >= AKI_QUESTIONS.length ||
-        (akiState.count >= 5 && (candidates.length === 1 || ((akiState.scores[candidates[0].name] || 0) - (akiState.scores[candidates[1].name] || 0) >= 6)))
-      );
-
-      const qBoxLabel = document.getElementById('aki-box-label');
-      const qText = document.getElementById('aki-question-text');
-      const ansGrid = document.getElementById('aki-answers-grid');
-      const guessActions = document.getElementById('aki-guess-actions');
-      const learnBox = document.getElementById('aki-learn-box');
-      const badge = document.getElementById('aki-progress-badge');
-
-      if (shouldGuess) {
-        akiState.guessing = candidates[0];
-        qBoxLabel.textContent = '¡Creo que ya lo tengo!';
-        qText.textContent = `¿Estás pensando en ${akiState.guessing.name}?`;
-        badge.textContent = `Intento tras ${akiState.count} preguntas`;
-        ansGrid.classList.add('hidden');
-        guessActions.classList.remove('hidden');
-        if (learnBox) learnBox.classList.add('hidden');
-        return;
-      }
-
-      const remaining = AKI_QUESTIONS.filter(q => !akiState.asked.has(q.key));
-      if (!remaining.length) {
-        qBoxLabel.textContent = '¡Me rendí!';
-        qText.textContent = 'No logré adivinarlo esta vez. ¡Enséñamelo abajo!';
-        badge.textContent = 'Fin';
-        ansGrid.classList.add('hidden');
-        guessActions.classList.add('hidden');
-        if (learnBox) learnBox.classList.remove('hidden');
-        return;
-      }
-
-      akiState.guessing = null;
-      akiState.currentQ = remaining[0];
-      akiState.count = akiState.asked.size + 1;
-      qBoxLabel.textContent = 'El Genio Chango pregunta:';
-      qText.textContent = akiState.currentQ.text;
-      badge.textContent = `Pregunta ${akiState.count} / ${AKI_QUESTIONS.length}`;
-      ansGrid.classList.remove('hidden');
-      guessActions.classList.add('hidden');
-      if (learnBox) learnBox.classList.add('hidden');
-    }
-
-    document.querySelectorAll('[data-aki-val]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (!akiState.currentQ) return;
-        const val = Number(btn.dataset.akiVal);
-        const key = akiState.currentQ.key;
-        akiState.history.push({ key, val, scores: { ...akiState.scores } });
-        akiState.lastAnswers[key] = val;
-        akiState.asked.add(key);
-        getAllAkiCharacters().forEach(c => {
-          const trait = c.traits[key] ?? 0;
-          if (val !== 0) akiState.scores[c.name] = (akiState.scores[c.name] || 0) + (val * trait);
-        });
-        playTone(val > 0 ? 600 : val < 0 ? 320 : 450, 0.08);
-        nextAkiStep();
-      });
-    });
-
-    document.getElementById('btn-aki-undo').addEventListener('click', () => {
-      const prev = akiState.history.pop();
-      if (!prev) return;
-      akiState.asked.delete(prev.key);
-      delete akiState.lastAnswers[prev.key];
-      akiState.scores = prev.scores;
-      playTone(400, 0.07);
-      nextAkiStep();
-    });
-
-    document.getElementById('btn-aki-restart').addEventListener('click', startAkinator);
-    document.getElementById('btn-aki-yes').addEventListener('click', () => {
-      playTone(760, 0.16, 'triangle');
-      showToast(`¡Adiviné a ${akiState.guessing.name} en ${akiState.count} preguntas!`);
-      document.getElementById('aki-box-label').textContent = '¡Victoria del Genio Chango!';
-      document.getElementById('aki-question-text').textContent = `¡Sabía que era ${akiState.guessing.name}!`;
-      document.getElementById('aki-guess-actions').classList.add('hidden');
-      document.getElementById('aki-mood-label').textContent = '🎉 ¡Otra vez acerté!';
-      document.getElementById('aki-confidence-bar').style.width = '100%';
-      document.getElementById('aki-confidence-label').textContent = 'Confianza: 100%';
-    });
-    document.getElementById('btn-aki-no').addEventListener('click', () => {
-      if (akiState.guessing) akiState.rejected.add(akiState.guessing.name);
-      showToast('¡Buen reto! Déjame seguir preguntando...');
-      nextAkiStep();
-    });
-    document.getElementById('btn-aki-learn-save').addEventListener('click', () => {
-      const name = document.getElementById('aki-learn-input').value.trim();
-      if (!name) return showToast('Escribe el nombre del personaje');
-      const custom = loadCustomAkiCharacters();
-      custom.push({ name, traits: { ...akiState.lastAnswers } });
-      try { localStorage.setItem('slash_games_aki_custom', JSON.stringify(custom)); } catch (_) {}
-      document.getElementById('aki-learn-input').value = '';
-      showToast(`¡Aprendí a "${name}"! Intenta de nuevo.`);
-      startAkinator();
-    });
-
-    // =========================================================================
-    // 4. CUENTAS GUARDADAS (Google principal + máx. 10 perfiles en localStorage)
-    // =========================================================================
-    const MAX_ACCOUNTS = 10;
-
-    function getGoogleAccount() {
-      try { return localStorage.getItem('slash_games_google_email') || ''; } catch (_) { return ''; }
-    }
-
-    function loadAccounts() {
-      try {
-        return JSON.parse(localStorage.getItem('slash_games_accounts') || '[]');
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveAccounts(list) {
-      try { localStorage.setItem('slash_games_accounts', JSON.stringify(list)); } catch (_) {}
-    }
-
-    let activeAccountId = (() => {
-      try { return localStorage.getItem('slash_games_active_account') || null; } catch (_) { return null; }
-    })();
-
-    function syncAccountHeader() {
-      const accounts = loadAccounts();
-      const active = accounts.find(a => a.id === activeAccountId);
-      const lbl = document.getElementById('header-account-label');
-      if (lbl) lbl.textContent = active ? active.name : 'Cuenta';
-    }
-
-    function renderAccountsScreen() {
-      const googleEmail = getGoogleAccount();
-      const gStatus = document.getElementById('acc-google-status');
-      const gInput = document.getElementById('acc-google-email');
-      if (gStatus) gStatus.textContent = googleEmail ? `Vinculada: ${googleEmail}` : 'Sin vincular (modo local)';
-      if (gInput && googleEmail && !gInput.value) gInput.value = googleEmail;
-
-      const accounts = loadAccounts();
-      const limitBadge = document.getElementById('acc-limit-badge');
-      if (limitBadge) limitBadge.textContent = `${accounts.length} / ${MAX_ACCOUNTS}`;
-
-      const active = accounts.find(a => a.id === activeAccountId);
-      document.getElementById('acc-active-name').textContent = active ? active.name : 'Invitado';
-      document.getElementById('acc-active-meta').textContent = active
-        ? `Chango: ${active.monkey} · Bots: ${DIFF_LABELS[active.botDifficulty] || 'Normal'}`
-        : 'Crea o selecciona una cuenta para guardar tus ajustes.';
-
-      const listEl = document.getElementById('acc-list');
-      listEl.innerHTML = '';
-      if (!accounts.length) {
-        listEl.innerHTML = '<div class="text-sm font-bold text-slate-500 sm:col-span-2">Aún no tienes perfiles guardados.</div>';
-        return;
-      }
-
-      accounts.forEach(acc => {
-        const isCurrent = acc.id === activeAccountId;
-        const card = document.createElement('div');
-        card.className = `p-4 rounded-2xl border-2 flex items-center justify-between gap-3 ${isCurrent ? 'bg-blue-50 border-blue-600' : 'bg-white border-slate-200'}`;
-        card.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="w-10 h-10 rounded-full flex items-center justify-center border-2 border-white shadow shrink-0" style="background:${acc.color}">
-              <span class="w-full h-full flex items-center justify-center p-0.5">${buildMonkeySvg(acc.monkey, false)}</span>
-            </span>
-            <div class="min-w-0">
-              <div class="font-black text-sm text-slate-900 truncate">${acc.name}</div>
-              <div class="text-xs font-bold text-slate-500">Bots: ${DIFF_LABELS[acc.botDifficulty] || 'Normal'}</div>
+      <section id="screen-impostor-play" class="hidden animate-pop space-y-5">
+        <div class="card-surface rounded-3xl p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span id="imp-round-badge" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-extrabold text-xs uppercase">Mixto</span>
+              <p class="text-sm font-bold text-slate-600 mt-1">Toca tu tarjeta para ver tu rol secreto y vuelve a tocar para ocultarlo.</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-imp-new-round" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs btn-pop">Nueva ronda</button>
+              <button type="button" data-go-screen="impostor-menu" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs btn-pop">Menú</button>
             </div>
           </div>
-          <div class="flex gap-1.5 shrink-0">
-            <button type="button" data-acc-edit="${acc.id}" class="px-2.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs btn-pop">Editar</button>
-            <button type="button" data-acc-use="${acc.id}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs btn-pop">Usar</button>
-            <button type="button" data-acc-del="${acc.id}" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs border border-rose-200 btn-pop">✕</button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
+          <div id="imp-cards-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
 
-      listEl.querySelectorAll('[data-acc-edit]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          editingAccountId = btn.dataset.accEdit;
-          goScreen('avatars');
-        });
-      });
-
-      listEl.querySelectorAll('[data-acc-use]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const acc = loadAccounts().find(a => a.id === btn.dataset.accUse);
-          if (!acc) return;
-          activeAccountId = acc.id;
-          p1Profile.name = acc.name;
-          p1Profile.monkey = acc.monkey;
-          p1Profile.color = acc.color;
-          botDifficulty = acc.botDifficulty || 'normal';
-          try {
-            localStorage.setItem('slash_games_active_account', acc.id);
-            localStorage.setItem('slash_games_p1_profile', JSON.stringify(p1Profile));
-            localStorage.setItem('slash_games_bot_diff', botDifficulty);
-          } catch (_) {}
-          syncHeaderAndMenuProfile();
-          syncAccountHeader();
-          renderDiffSelectors();
-          renderAccountsScreen();
-          showToast(`Cuenta cargada: ${acc.name}`);
-        });
-      });
-
-      listEl.querySelectorAll('[data-acc-del]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const next = loadAccounts().filter(a => a.id !== btn.dataset.accDel);
-          saveAccounts(next);
-          if (activeAccountId === btn.dataset.accDel) {
-            activeAccountId = null;
-            try { localStorage.removeItem('slash_games_active_account'); } catch (_) {}
-          }
-          if (editingAccountId === btn.dataset.accDel) editingAccountId = null;
-          syncAccountHeader();
-          renderAccountsScreen();
-          showToast('Cuenta eliminada');
-        });
-      });
-    }
-
-    document.getElementById('btn-acc-google').addEventListener('click', () => {
-      const email = document.getElementById('acc-google-email').value.trim();
-      if (!email || !email.includes('@')) return showToast('Escribe un correo de Google válido');
-      try { localStorage.setItem('slash_games_google_email', email); } catch (_) {}
-      renderAccountsScreen();
-      showToast(`Cuenta principal vinculada: ${email}`);
-    });
-
-    document.getElementById('btn-acc-save').addEventListener('click', () => {
-      const accounts = loadAccounts();
-      if (accounts.length >= MAX_ACCOUNTS) {
-        return showToast(`Máximo ${MAX_ACCOUNTS} perfiles por cuenta principal`);
-      }
-      const name = document.getElementById('acc-name-input').value.trim();
-      if (!name) return showToast('Escribe un nombre para la cuenta');
-      const newAcc = {
-        id: `acc_${Date.now()}`,
-        name,
-        monkey: p1Profile.monkey,
-        color: p1Profile.color,
-        botDifficulty
-      };
-      accounts.push(newAcc);
-      saveAccounts(accounts);
-      activeAccountId = newAcc.id;
-      p1Profile.name = name;
-      try {
-        localStorage.setItem('slash_games_active_account', newAcc.id);
-        localStorage.setItem('slash_games_p1_profile', JSON.stringify(p1Profile));
-      } catch (_) {}
-      document.getElementById('acc-name-input').value = '';
-      syncHeaderAndMenuProfile();
-      syncAccountHeader();
-      renderAccountsScreen();
-      showToast(`Cuenta "${name}" guardada (${accounts.length}/${MAX_ACCOUNTS})`);
-    });
-
-    syncAccountHeader();
-  </script>
-</body>
-</html>
+      <!-- 7. ¿QUÉ PREFIERES? -->
+      <section id="screen-wyr-menu" class="hidden animate-pop space-y-6">
+        <div class="card-surface roun
