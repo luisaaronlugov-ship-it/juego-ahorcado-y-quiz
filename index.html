@@ -526,6 +526,54 @@
     </div>
   </div>
 
+  <!-- MODAL SALAS (CREAR / UNIRSE CON CÓDIGO DE 6 DÍGITOS) -->
+  <div id="modal-rooms" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900">Salas en Línea</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+            Crea una sala con código de 6 caracteres (letras y números) o únete con un código.
+          </p>
+        </div>
+        <button onclick="closeRoomsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Crear Sala -->
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 mb-4">
+        <div class="text-xs font-black uppercase text-emerald-800 mb-1">Crear nueva sala</div>
+        <p class="text-xs text-emerald-700 font-semibold mb-3">Genera un código único de 6 letras/números para compartir (máx. 10 jugadores).</p>
+        <button onclick="createOnlineRoom(true)" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow transition active:scale-95">
+          + Crear Sala Nueva
+        </button>
+
+        <div id="created-room-code-box" class="hidden mt-3 p-3.5 rounded-2xl bg-white border border-emerald-300">
+          <div class="text-[11px] font-black uppercase text-slate-500 text-center mb-1">Tu código de sala</div>
+          <div id="created-room-code-text" class="text-3xl font-black tracking-[0.3em] text-center text-slate-900 mb-3">------</div>
+          <div class="flex gap-2">
+            <button onclick="copyRoomCode()" class="flex-1 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs">Copiar código</button>
+            <button onclick="closeRoomsModal(); navigateTo('screen-room-lobby')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">Entrar a la sala →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unirse a Sala -->
+      <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
+        <div class="text-xs font-black uppercase text-indigo-800 mb-1">Unirse con código</div>
+        <p class="text-xs text-indigo-700 font-semibold mb-3">Escribe los 6 caracteres de la sala para ver a las personas conectadas.</p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="join-room-code-input" type="text" maxlength="6" placeholder="EJ: A7K9P2"
+            oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)"
+            class="flex-1 px-4 py-2.5 rounded-xl border-2 border-indigo-200 bg-white focus:border-indigo-500 focus:outline-none font-black text-center tracking-[0.25em] uppercase text-base text-slate-900" />
+          <button onclick="joinOnlineRoom(document.getElementById('join-room-code-input').value)"
+            class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shrink-0 transition active:scale-95">
+            Unirse
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
 
@@ -674,8 +722,8 @@
         conocenGoal: 10
       },
       account: null,
-      friends: ['paola', 'alex'],
-      friendRequests: ['chango_pro', 'sofia_gg'],
+      friends: [],
+      friendRequests: [],
       friendsTab: 'list',
       roomCode: null,
       roomPlayers: [],
@@ -694,6 +742,8 @@
         return {
           ...structuredClone(defaultState),
           ...parsed,
+          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+          friendRequests: Array.isArray(parsed.friendRequests) ? parsed.friendRequests : [],
           subaccounts: Array.isArray(parsed.subaccounts) && parsed.subaccounts.length === 10
             ? parsed.subaccounts
             : structuredClone(defaultState.subaccounts),
@@ -1307,8 +1357,14 @@
       saveState();
       updateHeaderUI();
       if (showBox) {
-        document.getElementById('created-room-code-box').classList.remove('hidden');
-        document.getElementById('created-room-code-text').textContent = code;
+        const box = document.getElementById('created-room-code-box');
+        const txt = document.getElementById('created-room-code-text');
+        if (box && txt) {
+          box.classList.remove('hidden');
+          txt.textContent = code;
+        }
+        showToast(`Sala creada: ${code}`);
+        return;
       }
       showToast(`Sala creada: ${code}`);
       closeRoomsModal();
@@ -1316,18 +1372,27 @@
     }
 
     function joinOnlineRoom(rawCode) {
-      const code = String(rawCode || '').trim().toUpperCase();
-      if (code.length < 4) return showToast('Ingresa un código válido');
-      state.roomCode = code.slice(0, 6);
+      const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (code.length !== 6) return showToast('El código debe tener 6 letras o números');
+      state.roomCode = code;
       const sub = state.subaccounts[state.activeSubaccountIndex];
-      state.roomPlayers = [{
+      const me = {
         name: state.account ? `@${state.account.username}` : sub.name,
         monkeyId: sub.monkeyId,
         colorId: sub.colorId,
-        host: true
-      }];
-      state.setup.playersCount = 1;
-      state.setup.playerNames = [state.roomPlayers[0].name];
+        host: false
+      };
+      // Si ya hay jugadores guardados para este código, mantenemos la lista y agregamos al usuario si no está
+      if (!state.roomPlayers || !state.roomPlayers.length) {
+        state.roomPlayers = [
+          { name: '@anfitrion', monkeyId: 3, colorId: 2, host: true },
+          me
+        ];
+      } else if (!state.roomPlayers.some(p => p.name === me.name) && state.roomPlayers.length < 10) {
+        state.roomPlayers.push(me);
+      }
+      state.setup.playersCount = Math.min(10, state.roomPlayers.length);
+      state.setup.playerNames = state.roomPlayers.map(p => p.name);
       saveState();
       updateHeaderUI();
       closeRoomsModal();
