@@ -109,6 +109,10 @@
           👥 Amigos <span id="nav-friends-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px]">0</span>
         </button>
 
+        <button onclick="openRoomsModal()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
+          🚪 Salas
+        </button>
+
         <button id="btn-account-auth" onclick="openAccountModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
           Cuenta / En línea
         </button>
@@ -462,7 +466,9 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2 mb-4">
-        <input id="friend-search-input" type="text" maxlength="40" placeholder="Usuario o correo (ej. @paola o paola@mail.com)"
+        <input id="friend-search-input" type="text" maxlength="40" placeholder="Nombre de usuario (ej. paola)"
+          class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+        <input id="friend-password-input" type="password" maxlength="40" placeholder="Contraseña del amigo"
           class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
         <button onclick="addFriendByQuery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shrink-0">
           + Agregar amigo
@@ -473,6 +479,48 @@
 
       <div class="text-xs font-black uppercase text-slate-400 mb-2">Tu lista de amigos</div>
       <div id="friends-list-grid" class="space-y-2"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: MENÚ DE SALAS (6 DÍGITOS) ================= -->
+  <div id="modal-rooms" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900">Menú de Salas</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+            Crea una sala con código de 6 caracteres o entra colocando un código existente.
+          </p>
+        </div>
+        <button onclick="closeRoomsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 mb-4">
+        <div class="text-xs font-black uppercase text-emerald-800 mb-2">Crear sala nueva</div>
+        <button onclick="createOnlineRoom(true)" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow transition active:scale-95">
+          + Crear sala y generar código (6 dígitos)
+        </button>
+        <div id="created-room-code-box" class="hidden mt-3 p-3 rounded-xl bg-white border border-emerald-300 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-bold text-slate-500">Código de tu sala</div>
+            <div id="created-room-code-text" class="text-2xl font-black tracking-[0.25em] text-emerald-700">------</div>
+          </div>
+          <button onclick="copyRoomCode()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
+            Copiar
+          </button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+        <div class="text-xs font-black uppercase text-slate-700 mb-2">Unirse con código</div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="rooms-join-code-input" type="text" maxlength="6" placeholder="Ej. A1B2C3"
+            class="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-black tracking-[0.2em] uppercase text-center text-base" />
+          <button onclick="joinOnlineRoom(document.getElementById('rooms-join-code-input').value)" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shrink-0">
+            Entrar a sala
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -670,15 +718,21 @@
     async function addFriendByQuery() {
       if (!onlineState.account) return;
       const q = document.getElementById('friend-search-input').value.trim().toLowerCase().replace(/^@/, '');
-      if (!q) { showToast('Escribe un usuario o correo.'); return; }
+      const friendPass = document.getElementById('friend-password-input').value;
+      if (!q) { showToast('Escribe el nombre de usuario de tu amigo.'); return; }
+      if (!friendPass || friendPass.length < 4) { showToast('Escribe la contraseña de tu amigo.'); return; }
       if (q === onlineState.account.username || q === onlineState.account.email) {
         showToast('No puedes agregarte a ti mismo.');
         return;
       }
 
+      const cleanUser = q.includes('@') ? q.split('@')[0] : q;
+      const friendPassHash = simpleHash(`${cleanUser}::${friendPass}`);
+
       const friendObj = {
-        username: q.includes('@') ? q.split('@')[0] : q,
-        email: q.includes('@') ? q : `${q}@slash.online`,
+        username: cleanUser,
+        email: q.includes('@') ? q : `${cleanUser}@slash.online`,
+        passwordHash: friendPassHash,
         monkeyId: MONKEYS[onlineState.friends.length % MONKEYS.length].id,
         colorId: COLORS[onlineState.friends.length % COLORS.length].id,
         addedAt: Date.now()
@@ -692,6 +746,7 @@
           onlineState.friends.push(friendObj);
         }
         document.getElementById('friend-search-input').value = '';
+        document.getElementById('friend-password-input').value = '';
         updateFriendsBadge();
         renderFriendsModal();
         SFX.correct();
@@ -744,11 +799,11 @@
 
       const listEl = document.getElementById('friends-list-grid');
       if (!onlineState.friends.length) {
-        listEl.innerHTML = `<div class="text-sm text-slate-500 font-semibold py-4 text-center">Aún no tienes amigos agregados.</div>`;
+        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-500 text-center">Aún no tienes amigos agregados.</div>`;
         return;
       }
       listEl.innerHTML = onlineState.friends.map(f => `
-        <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-3">
+        <div class="p-3 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <div style="background-color:${getColorHex(f.colorId)}" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
               ${getMonkeySVG(f.monkeyId, 'w-8 h-8')}
@@ -758,7 +813,7 @@
               <div class="text-[11px] text-slate-500 font-semibold truncate">${f.email}</div>
             </div>
           </div>
-          <button onclick="inviteFriendToRoom('${f.username}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shrink-0">
+          <button onclick="inviteFriendToRoom('${f.username}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shrink-0">
             Invitar a sala
           </button>
         </div>
@@ -767,12 +822,39 @@
 
     function generateRoomCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let out = '';
-      for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-      return out;
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
     }
 
-    async function createOnlineRoom() {
+    function openRoomsModal() {
+      SFX.click();
+      if (!onlineState.account) {
+        showToast('Inicia sesión para usar el menú de salas.');
+        openAccountModal();
+        return;
+      }
+      const box = document.getElementById('created-room-code-box');
+      if (onlineState.roomCode) {
+        document.getElementById('created-room-code-text').textContent = onlineState.roomCode;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+      const m = document.getElementById('modal-rooms');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeRoomsModal() {
+      const m = document.getElementById('modal-rooms');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function createOnlineRoom(fromRoomsMenu = false) {
       if (!onlineState.account) {
         showToast('Inicia sesión para crear una sala en línea.');
         openAccountModal();
@@ -780,6 +862,10 @@
       }
       const code = generateRoomCode();
       await subscribeToRoom(code, true);
+      if (fromRoomsMenu) {
+        document.getElementById('created-room-code-text').textContent = code;
+        document.getElementById('created-room-code-box').classList.remove('hidden');
+      }
     }
 
     async function joinOnlineRoom(forcedCode) {
@@ -788,9 +874,11 @@
         openAccountModal();
         return;
       }
-      const code = (forcedCode || document.getElementById('join-room-input').value || '').trim().toUpperCase();
-      if (!code) { showToast('Escribe el código de la sala.'); return; }
+      const raw = typeof forcedCode === 'string' ? forcedCode : document.getElementById('join-room-input').value;
+      const code = (raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      if (code.length < 6) { showToast('Coloca un código de sala de 6 caracteres.'); return; }
       await subscribeToRoom(code, false);
+      closeRoomsModal();
       closeFriendsModal();
       closeAccountModal();
     }
@@ -879,12 +967,32 @@
     window.logoutOnlineAccount = logoutOnlineAccount;
     window.openFriendsModal = openFriendsModal;
     window.closeFriendsModal = closeFriendsModal;
+    window.openRoomsModal = openRoomsModal;
+    window.closeRoomsModal = closeRoomsModal;
     window.addFriendByQuery = addFriendByQuery;
     window.inviteFriendToRoom = inviteFriendToRoom;
     window.createOnlineRoom = createOnlineRoom;
     window.joinOnlineRoom = joinOnlineRoom;
     window.copyRoomCode = copyRoomCode;
     window.leaveOnlineRoom = leaveOnlineRoom;
+
+    // Registro inmediato de funciones globales para evitar ReferenceError en onclick
+    const earlyGlobals = {
+      navigateTo: (screenId) => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId)?.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+      selectGame: (g) => {
+        if (typeof window.__selectGameImpl === 'function') {
+          return window.__selectGameImpl(g);
+        }
+        window.__pendingGameSelection = g;
+        earlyGlobals.navigateTo('screen-setup');
+      }
+    };
+    window.navigateTo = window.navigateTo || earlyGlobals.navigateTo;
+    window.selectGame = window.selectGame || earlyGlobals.selectGame;
 
     /* ============================================================
        CORE GAME ENGINE, AVATARS, AUDIO & GLOBAL BINDINGS
@@ -1234,7 +1342,7 @@
       renderSetupPlayers();
       navigateTo('screen-setup');
     }
-
+    window.__selectGameImpl = selectGame;
     function renderSetupOptions() {
       const g = state.currentGame;
       const wrap = document.getElementById('setup-options');
@@ -1378,6 +1486,12 @@
     window.addPlayer = addPlayer;
     window.removePlayer = removePlayer;
     window.startGame = startGame;
+
+    if (window.__pendingGameSelection) {
+      const pending = window.__pendingGameSelection;
+      window.__pendingGameSelection = null;
+      selectGame(pending);
+    }
 
     initMonkeyBackground();
     document.getElementById('nav-brand-logo').innerHTML = getMonkeySVG('clasico', 'w-8 h-8');
