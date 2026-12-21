@@ -318,3 +318,188 @@
         renderAhorcado();
       }
 <!-- ... existing code ... -->
+                <!-- ... existing code ... -->
+      verdad: {
+        Normal: [
+          "¿Cuál es el último mensaje que enviaste y te dio pena?",
+          "¿Qué hábito malo has intentado dejar sin éxito?",
+          "¿Cuál es la película que todo mundo ama pero a ti te aburre?"
+        ],
+        Picante: [
+          "¿Quién de este grupo te parece más atractivo/a y por qué?",
+          "¿Cuál ha sido tu cita más arriesgada o inesperada?",
+          "¿Has fingido que te gusta un regalo o un beso?"
+        ],
+        Fiesta: [
+          "Haz una imitación de 20 segundos de alguien del grupo.",
+          "Cambia tu asiento con la persona que tengas enfrente por 2 rondas.",
+          "Cuenta una anécdota vergonzosa con acento dramático."
+        ],
+        Insano: [
+          "Confiesa tu fantasía sexual más secreta o explícita sin omitir detalles.",
+          "Muestra la última foto subida de tono que enviaste o recibiste en tu celular.",
+          "Dile al oído a la persona de tu derecha qué es lo que más te atraería hacer con ella a solas.",
+          "Confiesa con cuántas personas has estado íntimamente y cuál fue tu peor experiencia en la cama.",
+          "Reto: Dale un beso apasionado de 5 segundos a quien tú elijas del grupo o bebe doble."
+        ]
+      },
+<!-- ... existing code ... -->
+      impostor: [
+        { word: "Playa", hint: "Arena y olas" },
+        { word: "Hospital", hint: "Batas blancas" },
+        { word: "Cine", hint: "Palomitas y oscuridad" },
+        { word: "Aeropuerto", hint: "Maletas y vuelos" },
+        { word: "Estadio", hint: "Cánticos y tribuna" },
+        { word: "Biblioteca", hint: "Silencio y libros" }
+      ],
+      subasta: {
+        Interior: [
+          "Una sala de cine en casa con pantalla gigante y sonido envolvente",
+          "Un sillón reclinable de lujo con masajeador integrado",
+          "Una cafetera profesional de espresso para tu cocina",
+          "Un escritorio gamer ergonómico con doble monitor",
+          "Una renovación completa de tu recámara con luces inteligentes"
+        ],
+        Exterior: [
+          "Un set completo de asador de carbón con mesa para terraza",
+          "Una alberca inflable gigante con luces LED para fiestas",
+          "Una fogata portátil de jardín con sillas acolchadas",
+          "Una bicicleta eléctrica todoterreno de última generación",
+          "Una hamaca doble con soporte de madera para patio"
+        ],
+        Parques: [
+          "Un picnic gourmet completo para 6 personas en el parque",
+          "Un dron con cámara 4K para grabar vuelos al aire libre",
+          "Un kit profesional de camping con casa de campaña para 4",
+          "Una bocina portátil resistente al agua con batería de 24 horas",
+          "Un set de juegos de parque (frisbee, bádminton y balón pro)"
+        ],
+        "Tienda/Restaurante": [
+          "Una tarjeta de $100 para gastar en tu restaurante favorito",
+          "Un año entero de tacos y pizza gratis en la tienda local",
+          "Un buffet ilimitado de cortes finos para ti y 3 amigos",
+          "Un cupón VIP para compras sin límite durante 2 minutos en supermercado",
+          "Una cena privada de 3 tiempos preparada por un chef profesional"
+        ]
+      }
+    };
+<!-- ... existing code ... -->
+      } else if (game === 'prefieres') {
+        const themeObj = BASE_DATA.prefieres[key] || BASE_DATA.prefieres.Mixto;
+        const base = themeObj[subMode] || themeObj.Normal;
+        for (let i = 0; i < count; i++) {
+          const [a, b] = base[i % base.length];
+          pool.push(i < base.length ? [a, b] : [`${a} (Edición ${i + 1})`, `${b} (Edición ${i + 1})`]);
+        }
+      } else if (game === 'subasta') {
+        const base = BASE_DATA.subasta[key] || BASE_DATA.subasta.Interior;
+        const extras = ['Edición Especial', 'Pack Deluxe', 'Versión Pro', 'Combo VIP', 'Lote Exclusivo', 'Oferta Limitada'];
+        for (let i = 0; i < count; i++) {
+          const tpl = base[i % base.length];
+          const text = i < base.length ? tpl : `${tpl} (${extras[i % extras.length]} #${i + 1})`;
+          pool.push({ item: text, theme: key });
+        }
+      }
+      return pool;
+    }
+
+    const DATA = {
+      conocen: Object.fromEntries(
+        Object.keys(BASE_DATA.conocen).map(k => [k, build150Pool('conocen', k, 150)])
+      ),
+      verdad: Object.fromEntries(
+        Object.keys(BASE_DATA.verdad).map(k => [k, build150Pool('verdad', k, 150)])
+      ),
+      prefieres: Object.fromEntries(
+        Object.keys(BASE_DATA.prefieres).map(k => [k, {
+          Normal: build150Pool('prefieres', k, 150, 'Normal'),
+          Insano: build150Pool('prefieres', k, 150, 'Insano')
+        }])
+      ),
+      quiz: QUIZ_THEMES,
+      ahorcado: BASE_DATA.ahorcado,
+      impostor: BASE_DATA.impostor,
+      subasta: Object.fromEntries(
+        Object.keys(BASE_DATA.subasta).map(k => [k, build150Pool('subasta', k, 150)])
+      )
+    };
+<!-- ... existing code ... -->
+      setupConfig: {
+        mode: 'Mixto',
+        goal: 10,
+        theme: 'Mixto',
+        prefieresIntensity: 'Normal',
+        verdadMode: 'Normal',
+        subastaCategory: 'Interior',
+        quizTheme: 'Mixto',
+        hangmanMode: 'grupo'
+      },
+<!-- ... existing code ... -->
+      if (g === 'verdad') {
+        const modes = ['Normal', 'Picante', 'Fiesta', 'Insano'];
+        const isInsane = state.setupConfig.verdadMode === 'Insano';
+        wrap.innerHTML = `
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Modo de juego</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${modes.map(m => `
+                <button onclick="setVerdadMode('${m}')" class="py-3 px-4 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${state.setupConfig.verdadMode === m ? (m === 'Insano' ? 'border-fuchsia-700 bg-fuchsia-950 text-fuchsia-100 shadow-sm' : 'border-rose-600 bg-rose-50 text-rose-700 shadow-sm') : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${m === 'Normal' ? '🎲 ' : m === 'Picante' ? '🔥 ' : m === 'Fiesta' ? '🎉 ' : '🔞 '}${m}${m === 'Insano' ? ' (+18)' : ''}
+                </button>
+              `).join('')}
+            </div>
+            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Preguntas y retos explícitos sin censura para mayores de edad (150 por modo).</div>` : ''}
+          </div>
+        `;
+      } else if (g === 'subasta') {
+        const cats = ['Interior', 'Exterior', 'Parques', 'Tienda/Restaurante'];
+        if (!cats.includes(state.setupConfig.subastaCategory)) state.setupConfig.subastaCategory = 'Interior';
+        wrap.innerHTML = `
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Categoría de la Subasta (150 opciones aleatorias)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${cats.map(c => `
+                <button onclick="setSubastaCategory('${c}')" class="py-3 px-3 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${state.setupConfig.subastaCategory === c ? 'border-emerald-600 bg-emerald-50 text-emerald-700 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${c === 'Interior' ? '🏠 ' : c === 'Exterior' ? '🏡 ' : c === 'Parques' ? '🌳 ' : '🍽️ '}${c}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (g === 'prefieres') {
+<!-- ... existing code ... -->
+    function setSetupTheme(t) { SFX.click(); state.setupConfig.theme = t; renderSetupOptions(); }
+    function setPrefieresIntensity(i) { SFX.click(); state.setupConfig.prefieresIntensity = i; renderSetupOptions(); }
+    function setVerdadMode(m) { SFX.click(); state.setupConfig.verdadMode = m; renderSetupOptions(); }
+    function setSubastaCategory(c) { SFX.click(); state.setupConfig.subastaCategory = c; renderSetupOptions(); }
+    function setConocenMode(m) { SFX.click(); state.setupConfig.mode = m; renderSetupOptions(); }
+<!-- ... existing code ... -->
+    /* ---------- 6. Subasta $20·$50·$100 ---------- */
+    function renderSubasta() {
+      const cat = state.setupConfig.subastaCategory || 'Interior';
+      const pool = DATA.subasta[cat] || DATA.subasta.Interior;
+      if (state.runtime.subastaItemIdx === undefined || state.runtime.subastaLastQ !== state.runtime.qIndex) {
+        state.runtime.subastaItemIdx = Math.floor(Math.random() * pool.length);
+        state.runtime.subastaLastQ = state.runtime.qIndex;
+      }
+      const item = pool[state.runtime.subastaItemIdx];
+      const bidder = state.players[state.runtime.bidder % state.players.length];
+
+      document.getElementById('gp-body').innerHTML = `
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="text-xs font-black uppercase text-emerald-700 mb-2">Lote #${state.runtime.qIndex + 1} · ${item.theme} (Aleatorio)</div>
+          <div class="rounded-3xl p-8 bg-amber-50 border-2 border-amber-200 mb-5">
+            <div class="text-2xl font-black text-slate-900 mb-3">${item.item}</div>
+            <div class="text-4xl font-black text-emerald-700">$${state.runtime.bid}</div>
+            <div class="text-xs font-bold text-slate-500 mt-1">Puja actual de: ${bidder.name}</div>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button onclick="raiseBid(1)" class="px-5 py-3 rounded-2xl bg-amber-500 text-white font-black">Puja +$1</button>
+            <button onclick="raiseBid(20)" class="px-5 py-3 rounded-2xl bg-amber-600 text-white font-black">+$20</button>
+            <button onclick="awardAuction()" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black">¡Vendido!</button>
+          </div>
+        </div>
+      `;
+      renderSubastaBoard();
+    }
+<!-- ... existing code ... -->
