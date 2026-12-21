@@ -123,7 +123,7 @@
             🎮 7 Juegos en Grupo
           </span>
           <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black uppercase tracking-wide">
-            👥 2 a 10 Jugadores
+            👥 1 a 10 Jugadores
           </span>
         </div>
 
@@ -177,7 +177,7 @@
               <button onclick="selectGame('prefieres')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-purple-600 to-violet-700 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">⚖️</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">¿Qué Prefieres?</div>
                 <div class="text-xs text-purple-100 font-semibold mt-1">4 temas · Normal e Insano</div>
@@ -571,28 +571,62 @@
         ]
       },
       verdad: {
-        Normal: [
-          "¿Cuál es el último mensaje que enviaste y te dio pena?",
-          "¿Qué hábito malo has intentado dejar sin éxito?",
-          "¿Cuál es la película que todo mundo ama pero a ti te aburre?"
-        ],
-        Picante: [
-          "¿Quién de este grupo te parece más atractivo/a y por qué?",
-          "¿Cuál ha sido tu cita más arriesgada o inesperada?",
-          "¿Has fingido que te gusta un regalo o un beso?"
-        ],
-        Fiesta: [
-          "Haz una imitación de 20 segundos de alguien del grupo.",
-          "Cambia tu asiento con la persona que tengas enfrente por 2 rondas.",
-          "Cuenta una anécdota vergonzosa con acento dramático."
-        ],
-        Insano: [
-          "Confiesa tu fantasía sexual más secreta o explícita sin omitir detalles.",
-          "Muestra la última foto subida de tono que enviaste o recibiste en tu celular.",
-          "Dile al oído a la persona de tu derecha qué es lo que más te atraería hacer con ella a solas.",
-          "Confiesa con cuántas personas has estado íntimamente y cuál fue tu peor experiencia en la cama.",
-          "Reto: Dale un beso apasionado de 5 segundos a quien tú elijas del grupo o bebe doble."
-        ]
+        Normal: {
+          verdades: [
+            "¿Cuál es el último mensaje que enviaste y te dio pena?",
+            "¿Qué hábito malo has intentado dejar sin éxito?",
+            "¿Cuál es la película que todo mundo ama pero a ti te aburre?",
+            "¿Cuál fue tu mentira más grande cuando eras niño/a?"
+          ],
+          retos: [
+            "Habla sin decir la letra 'A' durante los próximos 30 segundos.",
+            "Haz 10 sentadillas ahora mismo mientras todos cuentan.",
+            "Deja que la persona de tu izquierda elija tu próxima foto de perfil por 10 minutos.",
+            "Canta el coro de tu canción favorita en voz alta."
+          ]
+        },
+        Picante: {
+          verdades: [
+            "¿Quién de este grupo te parece más atractivo/a y por qué?",
+            "¿Cuál ha sido tu cita más arriesgada o inesperada?",
+            "¿Has fingido que te gusta un regalo o un beso?",
+            "¿A qué edad diste tu primer beso y cómo fue?"
+          ],
+          retos: [
+            "Envíale un emoji de fuego 🔥 a la tercera persona en tus chats recientes.",
+            "Mira fijamente a los ojos a la persona de tu derecha durante 20 segundos sin reírte.",
+            "Dile un cumplido súper coqueto a alguien del grupo.",
+            "Lee en voz alta el último mensaje de coqueteo que recibiste o enviaste."
+          ]
+        },
+        Fiesta: {
+          verdades: [
+            "¿Cuál es la peor excusa que has inventado para no ir a una fiesta?",
+            "¿Qué es lo más loco que has hecho en una noche de fiesta?",
+            "¿Cuál fue tu oso o momento más vergonzoso frente a mucha gente?",
+            "¿De qué fiesta te saliste sin avisar a nadie?"
+          ],
+          retos: [
+            "Haz una imitación de 20 segundos de alguien del grupo.",
+            "Cambia tu asiento con la persona que tengas enfrente por 2 rondas.",
+            "Cuenta una anécdota vergonzosa con acento dramático.",
+            "Baila sin música durante 15 segundos en el centro."
+          ]
+        },
+        Insano: {
+          verdades: [
+            "Confiesa tu fantasía sexual más secreta o explícita sin omitir detalles.",
+            "¿Con cuántas personas has estado íntimamente y cuál fue tu peor experiencia en la cama?",
+            "¿Cuál ha sido el lugar más arriesgado o prohibido donde lo has hecho?",
+            "¿Alguna vez has tenido un sueño subido de tono con alguien de este grupo?"
+          ],
+          retos: [
+            "Muestra la última foto subida de tono que enviaste o recibiste en tu celular.",
+            "Dile al oído a la persona de tu derecha qué es lo que más te atraería hacer con ella a solas.",
+            "Dale un beso apasionado de 5 segundos a quien tú elijas del grupo o bebe doble.",
+            "Deja que el grupo revise tu lista de emojis recientes y explique por qué los usaste."
+          ]
+        }
       },
       prefieres: {
         Mixto: {
@@ -728,8 +762,14 @@
 
     function build150Pool(game, key, count = 150, subMode = 'Normal') {
       const pool = [];
-      if (game === 'conocen' || game === 'verdad') {
+      if (game === 'conocen') {
         const base = BASE_DATA[game][key] || [];
+        for (let i = 0; i < count; i++) {
+          const t = base[i % base.length];
+          pool.push(i < base.length ? t : `${t} (Ronda ${i + 1})`);
+        }
+      } else if (game === 'verdad') {
+        const base = (BASE_DATA.verdad[key] && BASE_DATA.verdad[key][subMode]) || [];
         for (let i = 0; i < count; i++) {
           const t = base[i % base.length];
           pool.push(i < base.length ? t : `${t} (Ronda ${i + 1})`);
@@ -755,7 +795,10 @@
 
     const DATA = {
       conocen: Object.fromEntries(Object.keys(BASE_DATA.conocen).map(k => [k, build150Pool('conocen', k, 150)])),
-      verdad: Object.fromEntries(Object.keys(BASE_DATA.verdad).map(k => [k, build150Pool('verdad', k, 150)])),
+      verdad: Object.fromEntries(Object.keys(BASE_DATA.verdad).map(k => [k, {
+        verdades: build150Pool('verdad', k, 150, 'verdades'),
+        retos: build150Pool('verdad', k, 150, 'retos')
+      }])),
       prefieres: Object.fromEntries(Object.keys(BASE_DATA.prefieres).map(k => [k, {
         Normal: build150Pool('prefieres', k, 150, 'Normal'),
         Insano: build150Pool('prefieres', k, 150, 'Insano')
@@ -807,7 +850,7 @@
       verdad: { title: 'Verdad o Reto', icon: '🎲', badge: 'Mín. 3 Jugadores', sub: 'Normal · Picante · Fiesta · Insano', min: 3, btnColor: 'bg-rose-600 hover:bg-rose-700' },
       ahorcado: { title: 'El Ahorcado', icon: '🪢', badge: '2-10 Jugadores', sub: 'Grupo o Tú eliges la palabra · Cuerda café', min: 2, btnColor: 'bg-emerald-600 hover:bg-emerald-700' },
       impostor: { title: 'El Impostor', icon: '🕵️', badge: 'Mín. 3 Jugadores', sub: 'Sin tiempo · Infinito · Con pistas', min: 3, btnColor: 'bg-indigo-700 hover:bg-indigo-800' },
-      prefieres: { title: '¿Qué Prefieres?', icon: '⚖️', badge: 'Mín. 3 Jugadores', sub: 'Mixto · Relaciones · Juegos · Normal (e Insano +18)', min: 3, btnColor: 'bg-purple-600 hover:bg-purple-700' },
+      prefieres: { title: '¿Qué Prefieres?', icon: '⚖️', badge: '1-10 Jugadores', sub: 'Mixto · Relaciones · Juegos · Normal (e Insano +18)', min: 1, btnColor: 'bg-purple-600 hover:bg-purple-700' },
       subasta: { title: 'Subasta $20·$50·$100', icon: '🏷️', badge: 'Mín. 2 Jugadores', sub: 'Interior · Exterior · Parques · Tienda/Restaurante', min: 2, btnColor: 'bg-amber-600 hover:bg-amber-700' },
       conocen: { title: '¿Qué tan bien se conocen?', icon: '💜', badge: '2-10 Jugadores', sub: 'Normal · Pareja · Insano (+18) · +1 / -1', min: 2, btnColor: 'bg-sky-600 hover:bg-sky-700' }
     };
@@ -996,7 +1039,7 @@
         state.setupConfig.goal = 15;
         if (!['Famosos', 'Fútbol', 'Historia', 'Mixto'].includes(state.setupConfig.quizTheme)) state.setupConfig.quizTheme = 'Mixto';
       }
-      state.players = createDefaultPlayers(Math.max(meta.min, 3));
+      state.players = createDefaultPlayers(g === 'prefieres' ? 1 : Math.max(meta.min, 3));
 
       document.getElementById('setup-icon').textContent = meta.icon;
       document.getElementById('setup-title').textContent = meta.title;
@@ -1028,7 +1071,7 @@
                 </button>
               `).join('')}
             </div>
-            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Verdades y retos explícitos sin censura (150 por modo).</div>` : ''}
+            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Verdades y retos explícitos sin censura (150 verdades y 150 retos por modo).</div>` : ''}
           </div>
         `;
       } else if (g === 'conocen') {
@@ -1144,7 +1187,7 @@
     }
     function removePlayer() {
       const min = GAME_META[state.currentGame].min;
-      if (state.players.length <= min) { showToast(`Mínimo ${min} jugadores.`); return; }
+      if (state.players.length <= min) { showToast(`Mínimo ${min} ${min === 1 ? 'jugador' : 'jugadores'}.`); return; }
       SFX.click();
       state.players.pop();
       renderSetupPlayers();
@@ -1162,6 +1205,8 @@
         turn: 0,
         qIndex: 0,
         reveal: false,
+        verdadChoice: null,
+        verdadIdx: 0,
         usedLetters: [],
         wrongCount: 0,
         customWord: null,
@@ -1253,22 +1298,123 @@
     /* 2. Verdad o Reto */
     function renderVerdad() {
       const mode = state.setupConfig.verdadMode || 'Normal';
-      const pool = DATA.verdad[mode] || DATA.verdad.Normal;
-      const text = pool[state.runtime.qIndex % pool.length];
+      const modeData = DATA.verdad[mode] || DATA.verdad.Normal;
       const p = state.players[state.runtime.turn % state.players.length];
       const isInsane = mode === 'Insano';
+      const modeLabel = isInsane ? 'Insano (+18)' : mode;
+      const choice = state.runtime.verdadChoice;
+
+      if (!choice) {
+        document.getElementById('gp-body').innerHTML = `
+          <div class="text-center max-w-2xl mx-auto">
+            <div class="flex flex-col items-center justify-center mb-5">
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border-2 shadow-sm ${
+                isInsane
+                  ? 'bg-fuchsia-950 text-fuchsia-100 border-fuchsia-700'
+                  : 'bg-rose-50 text-rose-800 border-rose-200'
+              }">
+                <div style="background-color:${getColorHex(p.colorId)}" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0">
+                  ${getMonkeySVG(p.monkeyId, 'w-7 h-7')}
+                </div>
+                <div class="text-left leading-tight">
+                  <div class="text-[10px] font-black uppercase tracking-wider opacity-75">Turno de · ${modeLabel}</div>
+                  <div class="text-base sm:text-lg font-black">${p.name}</div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base font-bold text-slate-600 mb-5">Elige una opción para revelar tu pregunta o reto:</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button onclick="pickVerdadChoice('verdad')"
+                class="rounded-3xl p-8 border-2 font-black text-2xl transition active:scale-95 shadow-md flex flex-col items-center gap-2 ${
+                  isInsane
+                    ? 'bg-indigo-950 hover:bg-indigo-900 border-indigo-600 text-indigo-100'
+                    : 'bg-blue-50 hover:bg-blue-100 border-blue-300 text-blue-800'
+                }">
+                <span class="text-4xl">🤔</span>
+                <span>Verdad</span>
+                <span class="text-xs font-semibold opacity-75">Responde con honestidad</span>
+              </button>
+
+              <button onclick="pickVerdadChoice('reto')"
+                class="rounded-3xl p-8 border-2 font-black text-2xl transition active:scale-95 shadow-md flex flex-col items-center gap-2 ${
+                  isInsane
+                    ? 'bg-fuchsia-950 hover:bg-fuchsia-900 border-fuchsia-600 text-fuchsia-100'
+                    : 'bg-rose-50 hover:bg-rose-100 border-rose-300 text-rose-700'
+                }">
+                <span class="text-4xl">🔥</span>
+                <span>Reto</span>
+                <span class="text-xs font-semibold opacity-75">¡Atrévete a cumplirlo!</span>
+              </button>
+            </div>
+          </div>
+        `;
+        renderScoreboard(false);
+        return;
+      }
+
+      const isVerdad = choice === 'verdad';
+      const pool = isVerdad ? modeData.verdades : modeData.retos;
+      const text = pool[state.runtime.verdadIdx % pool.length];
+
       document.getElementById('gp-body').innerHTML = `
         <div class="text-center max-w-2xl mx-auto">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase mb-4 ${isInsane ? 'bg-fuchsia-950 text-fuchsia-100' : 'bg-rose-100 text-rose-700'}">
-            Turno de ${p.name} · ${mode}
+          <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wide ${
+              isVerdad ? 'bg-blue-600 text-white' : 'bg-rose-600 text-white'
+            }">
+              ${isVerdad ? '🤔 VERDAD' : '🔥 RETO'}
+            </span>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-black uppercase ${
+              isInsane ? 'bg-fuchsia-950 text-fuchsia-100' : 'bg-slate-100 text-slate-700'
+            }">
+              ${p.name} · ${modeLabel}
+            </span>
           </div>
-          <div class="rounded-3xl p-8 border-2 mb-5 ${isInsane ? 'bg-fuchsia-950 border-fuchsia-700 text-fuchsia-50' : 'bg-rose-50 border-rose-200 text-slate-900'}">
-            <p class="text-xl sm:text-2xl font-black">${text}</p>
+
+          <div class="rounded-3xl p-8 border-2 mb-5 shadow-sm ${
+            isInsane
+              ? 'bg-fuchsia-950 border-fuchsia-700 text-fuchsia-50'
+              : isVerdad
+                ? 'bg-blue-50 border-blue-200 text-slate-900'
+                : 'bg-rose-50 border-rose-200 text-slate-900'
+          }">
+            <p class="text-xl sm:text-2xl font-black leading-snug">${text}</p>
           </div>
-          <button onclick="state.runtime.qIndex++;state.runtime.turn++;SFX.turn();renderVerdad()" class="px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black shadow-lg">Siguiente reto ➜</button>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="resetVerdadChoice()" class="px-6 py-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black transition active:scale-95">
+              Otro (Verdad/Reto)
+            </button>
+            <button onclick="nextVerdadTurn()" class="px-8 py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black shadow-lg transition active:scale-95">
+              Siguiente turno ➜
+            </button>
+          </div>
         </div>
       `;
       renderScoreboard(false);
+    }
+
+    function pickVerdadChoice(type) {
+      SFX.click();
+      state.runtime.verdadChoice = type;
+      state.runtime.verdadIdx = (state.runtime.verdadIdx || 0) + 1;
+      renderVerdad();
+    }
+
+    function resetVerdadChoice() {
+      SFX.click();
+      state.runtime.verdadChoice = null;
+      renderVerdad();
+    }
+
+    function nextVerdadTurn() {
+      SFX.turn();
+      state.runtime.verdadChoice = null;
+      state.runtime.verdadIdx = (state.runtime.verdadIdx || 0) + 1;
+      state.runtime.turn++;
+      renderVerdad();
     }
 
     /* 3. El Ahorcado */
