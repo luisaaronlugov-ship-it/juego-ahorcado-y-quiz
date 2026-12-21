@@ -583,29 +583,22 @@
        ============================================================ */
     const BASE_DATA = {
       conocen: {
-        Mixto: [
+        Normal: [
           "¿Cuál es su comida favorita cuando tiene un mal día?",
           "¿Qué canción pondría siempre en un viaje largo en carro?",
           "¿Prefiere playa, montaña o ciudad para vacacionar?",
           "¿Qué cosa pequeña lo/la pone de mal humor al instante?"
-        ],
-        Amistad: [
-          "¿Quién del grupo es más probable que llegue tarde a una cita?",
-          "¿Cuál es el mejor recuerdo que tienen juntos?",
-          "¿Qué cualidad admiras más de tu amigo/a?"
         ],
         Pareja: [
           "¿Dónde fue su cita ideal o la más divertida?",
           "¿Qué gesto pequeño derrite a tu pareja?",
           "¿Quién pide perdón primero después de una discusión?"
         ],
-        Familia: [
-          "¿Qué comida familiar nadie prepara mejor que en casa?",
-          "¿Qué frase típica repite siempre en reuniones?"
-        ],
-        Fiesta: [
-          "¿Quién es el alma de la fiesta y quién se duerme primero?",
-          "¿Cuál es la anécdota más épica de una salida nocturna?"
+        Insano: [
+          "¿Cuál es su fantasía sexual más explícita y sin censura?",
+          "¿Qué posición o lugar prohibido es su favorito en la cama?",
+          "¿Qué fetiche o secreto íntimo no se atreve a confesar en público?",
+          "¿Cuál ha sido su noche más salvaje o explícita antes de conocerte?"
         ]
       },
       verdad: {
@@ -828,6 +821,7 @@
         theme: 'Mixto',
         prefieresIntensity: 'Normal',
         verdadMode: 'Normal',
+        conocenMode: 'Normal',
         subastaCategory: 'Interior',
         quizTheme: 'Mixto',
         hangmanMode: 'grupo'
@@ -842,7 +836,7 @@
       impostor: { title: 'El Impostor', icon: '🕵️', badge: 'Mín. 3 Jugadores', sub: 'Sin tiempo · Infinito · Con pistas', min: 3, btnColor: 'bg-indigo-700 hover:bg-indigo-800' },
       prefieres: { title: '¿Qué Prefieres?', icon: '⚖️', badge: 'Mín. 3 Jugadores', sub: 'Mixto · Relaciones · Juegos · Normal (e Insano +18)', min: 3, btnColor: 'bg-purple-600 hover:bg-purple-700' },
       subasta: { title: 'Subasta $20·$50·$100', icon: '🏷️', badge: 'Mín. 2 Jugadores', sub: 'Interior · Exterior · Parques · Tienda/Restaurante', min: 2, btnColor: 'bg-amber-600 hover:bg-amber-700' },
-      conocen: { title: '¿Qué tan bien se conocen?', icon: '💜', badge: '2-10 Jugadores', sub: 'En persona · +1 / -1 · Meta 5, 10 o 15 pts · 5 modos', min: 2, btnColor: 'bg-sky-600 hover:bg-sky-700' }
+      conocen: { title: '¿Qué tan bien se conocen?', icon: '💜', badge: '2-10 Jugadores', sub: 'Normal · Pareja · Insano (+18) · +1 / -1', min: 2, btnColor: 'bg-sky-600 hover:bg-sky-700' }
     };
 
     function showToast(msg) {
@@ -1057,11 +1051,27 @@
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               ${modes.map(m => `
                 <button onclick="setVerdadMode('${m}')" class="py-3 px-4 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${state.setupConfig.verdadMode === m ? (m === 'Insano' ? 'border-fuchsia-700 bg-fuchsia-950 text-fuchsia-100 shadow-sm' : 'border-rose-600 bg-rose-50 text-rose-700 shadow-sm') : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
-                  ${m === 'Normal' ? '🎲 ' : m === 'Picante' ? '🔥 ' : m === 'Fiesta' ? '🎉 ' : '🔞 '}${m}${m === 'Insano' ? ' (+18)' : ''}
+                  ${m === 'Normal' ? '😄 ' : m === 'Picante' ? '🌶️ ' : m === 'Fiesta' ? '🎉 ' : '🔞 '}${m}${m === 'Insano' ? ' (+18)' : ''}
                 </button>
               `).join('')}
             </div>
-            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Preguntas y retos explícitos sin censura para mayores de edad (150 por modo).</div>` : ''}
+            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Verdades y retos explícitos sin censura (150 por modo).</div>` : ''}
+          </div>
+        `;
+      } else if (g === 'conocen') {
+        const modes = ['Normal', 'Pareja', 'Insano'];
+        const isInsane = state.setupConfig.conocenMode === 'Insano';
+        wrap.innerHTML = `
+          <div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Modo de juego</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              ${modes.map(m => `
+                <button onclick="setConocenMode('${m}')" class="py-3 px-4 rounded-xl border-2 font-extrabold text-sm transition active:scale-95 ${state.setupConfig.conocenMode === m ? (m === 'Insano' ? 'border-fuchsia-700 bg-fuchsia-950 text-fuchsia-100 shadow-sm' : 'border-sky-600 bg-sky-50 text-sky-700 shadow-sm') : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'}">
+                  ${m === 'Normal' ? '😄 ' : m === 'Pareja' ? '💑 ' : '🔞 '}${m}${m === 'Insano' ? ' (+18)' : ''}
+                </button>
+              `).join('')}
+            </div>
+            ${isInsane ? `<div class="mt-2.5 px-4 py-2.5 rounded-2xl bg-fuchsia-950 text-fuchsia-100 text-xs font-bold border border-fuchsia-700">🔞 Modo Insano (+18): Preguntas explícitas y sin censura para mayores de edad (150 por modo).</div>` : ''}
           </div>
         `;
       } else if (g === 'subasta') {
@@ -1134,6 +1144,7 @@
     function setSetupTheme(t) { SFX.click(); state.setupConfig.theme = t; renderSetupOptions(); }
     function setPrefieresIntensity(i) { SFX.click(); state.setupConfig.prefieresIntensity = i; renderSetupOptions(); }
     function setVerdadMode(m) { SFX.click(); state.setupConfig.verdadMode = m; renderSetupOptions(); }
+    function setConocenMode(m) { SFX.click(); state.setupConfig.conocenMode = m; renderSetupOptions(); }
     function setSubastaCategory(c) { SFX.click(); state.setupConfig.subastaCategory = c; renderSetupOptions(); }
 
     function renderSetupPlayers() {
@@ -1196,6 +1207,7 @@
       document.getElementById('gp-meta').textContent =
         g === 'quiz' ? `Tema: ${state.setupConfig.quizTheme} · +1 / -1` :
         g === 'verdad' ? `Modo: ${state.setupConfig.verdadMode}` :
+        g === 'conocen' ? `Modo: ${state.setupConfig.conocenMode} · +1 / -1` :
         g === 'prefieres' ? `Tema: ${state.setupConfig.theme} · ${state.setupConfig.prefieresIntensity}` :
         g === 'subasta' ? `Categoría: ${state.setupConfig.subastaCategory}` : meta.sub;
 
@@ -1430,15 +1442,17 @@
 
     /* 7. ¿Qué tan bien se conocen? */
     function renderConocen() {
-      const pool = DATA.conocen.Mixto;
+      const mode = state.setupConfig.conocenMode || 'Normal';
+      const pool = DATA.conocen[mode] || DATA.conocen.Normal;
       const q = pool[state.runtime.qIndex % pool.length];
       const pIdx = state.runtime.turn % state.players.length;
       const p = state.players[pIdx];
+      const isInsane = mode === 'Insano';
       document.getElementById('gp-body').innerHTML = `
         <div class="max-w-2xl mx-auto text-center">
-          <div class="inline-flex px-4 py-1.5 rounded-full bg-sky-100 text-sky-800 text-xs font-black uppercase mb-4">Turno de ${p.name}</div>
-          <div class="rounded-3xl p-8 bg-sky-50 border-2 border-sky-200 mb-5">
-            <p class="text-xl sm:text-2xl font-black text-slate-900">${q}</p>
+          <div class="inline-flex px-4 py-1.5 rounded-full text-xs font-black uppercase mb-4 ${isInsane ? 'bg-fuchsia-950 text-fuchsia-100' : 'bg-sky-100 text-sky-800'}">Turno de ${p.name} · ${mode}</div>
+          <div class="rounded-3xl p-8 border-2 mb-5 ${isInsane ? 'bg-fuchsia-950 border-fuchsia-700 text-fuchsia-50' : 'bg-sky-50 border-sky-200 text-slate-900'}">
+            <p class="text-xl sm:text-2xl font-black">${q}</p>
           </div>
           <div class="flex justify-center gap-3">
             <button onclick="state.players[${pIdx}].score++;state.runtime.qIndex++;state.runtime.turn++;SFX.correct();renderConocen()" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black">✓ Acertó (+1)</button>
