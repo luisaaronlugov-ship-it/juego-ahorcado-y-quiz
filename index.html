@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
+    /* Tipografía base y fondo cálido crema */
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: #fbf5d9;
@@ -16,15 +17,15 @@
       overflow-x: hidden;
     }
 
-    /* Fondo denso de muchas caritas de chango + signos ? / ¿ */
+    /* Fondo repetitivo con patrón sutil de changos y signos de interrogación */
     .monkey-pattern-bg {
       background-color: #fbf4d6;
       background-image:
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(245, 217, 130, 0.25) 0%, transparent 45%);
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(245, 217, 130, 0.28) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' opacity='0.14'%3E%3Ccircle cx='34' cy='36' r='16' fill='%238b5e34'/%3E%3Cellipse cx='34' cy='40' rx='11' ry='9' fill='%23f3d2a2'/%3E%3Ccircle cx='29' cy='35' r='2' fill='%230f172a'/%3E%3Ccircle cx='39' cy='35' r='2' fill='%230f172a'/%3E%3Ctext x='92' y='46' font-family='Inter,sans-serif' font-size='28' font-weight='900' fill='%23b45309'%3E%3F%3C/text%3E%3Ctext x='24' y='114' font-family='Inter,sans-serif' font-size='26' font-weight='900' fill='%23059669'%3E%C2%BF%3C/text%3E%3Ccircle cx='102' cy='102' r='15' fill='%235c3a21'/%3E%3Cellipse cx='102' cy='105' rx='10' ry='8' fill='%23e6ccb2'/%3E%3C/g%3E%3C/svg%3E");
       background-repeat: repeat;
-      background-size: 160px 160px;
-      position: relative;
+      background-size: 140px 140px;
     }
 
     .screen {
@@ -70,11 +71,8 @@
   <!-- Barra de navegación superior -->
   <header class="glass-nav sticky top-0 z-40 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Marca -->
       <button onclick="navigateTo('screen-home')" class="flex items-center gap-2.5 text-left group shrink-0">
-        <div id="nav-brand-logo" class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
-          <!-- SVG chango logo -->
-        </div>
+        <div id="nav-brand-logo" class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition"></div>
         <div class="leading-tight">
           <div class="text-base sm:text-lg font-black tracking-tight text-slate-900">
             Slash <span class="text-blue-600">Games</span>
@@ -85,7 +83,6 @@
         </div>
       </button>
 
-      <!-- Botones derechos -->
       <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
         <button onclick="openSubaccountModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
           <span id="nav-active-avatar" class="w-5 h-5 flex items-center justify-center"></span>
@@ -125,11 +122,12 @@
     <div class="rounded-2xl bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md border border-slate-700">
       <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Sala en línea: <span id="room-code-label" class="text-amber-300 font-black">---</span></span>
+        <span>Sala en línea: <span id="room-code-label" class="text-amber-300 font-black">------</span></span>
         <span class="text-slate-400">·</span>
-        <span id="room-players-label" class="text-slate-200">0 conectados</span>
+        <span id="room-players-label" class="text-slate-200">0 / 10 conectados</span>
       </div>
       <div class="flex items-center gap-2">
+        <button onclick="navigateTo('screen-room-lobby')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold">Ver sala</button>
         <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Copiar código</button>
         <button onclick="leaveOnlineRoom()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold">Salir</button>
       </div>
@@ -139,7 +137,7 @@
   <!-- Contenido principal -->
   <main class="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-    <!-- ================= SCREEN 1: INICIO / MENÚ ================= -->
+    <!-- PANTALLA 1: INICIO -->
     <section id="screen-home" class="screen active">
       <div class="main-sheet p-5 sm:p-8 lg:p-10">
         <div class="flex flex-wrap items-center gap-2 mb-4">
@@ -165,7 +163,7 @@
               <button onclick="selectGame('quiz')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-blue-600 to-blue-700 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🧠</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">2-10 J</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">Quiz Cultura General</div>
                 <div class="text-xs text-blue-100 font-semibold mt-1">+1 / -1 · 10s · Meta 15 pts</div>
@@ -174,7 +172,7 @@
               <button onclick="selectGame('verdad')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-rose-500 to-red-600 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🎲</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 2</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">Verdad o Reto</div>
                 <div class="text-xs text-rose-100 font-semibold mt-1">Normal · Picante · Fiesta · Insano</div>
@@ -183,7 +181,7 @@
               <button onclick="selectGame('ahorcado')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-emerald-600 to-teal-700 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🪢</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">2-10 J</span>
+                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">El Ahorcado</div>
                 <div class="text-xs text-emerald-100 font-semibold mt-1">Sin tiempo · Cuerda café</div>
@@ -213,7 +211,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 2</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">Subasta $20·$50·$100</div>
-                <div class="text-xs text-amber-50 font-semibold mt-1">4 categorías · 150 aleatorias</div>
+                <div class="text-xs text-amber-50 font-semibold mt-1">4 categorías · Aleatorias</div>
               </button>
 
               <button onclick="selectGame('conocen')" class="game-card sm:col-span-2 text-left rounded-2xl p-4 text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 shadow-md relative overflow-hidden">
@@ -236,7 +234,8 @@
               class="w-full mb-3.5 py-3.5 px-5 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-black text-base sm:text-lg shadow-lg border-2 border-red-800/40 transition cursor-pointer">
               callate el osico paola
             </button>
-            <div class="rounded-3xl bg-[#fff8dd] border-2 border-[#f3e3aa] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] sm:min-h-[370px] shadow-inner">
+            <div class="rounded-3xl bg-[#fff8dd] border-2 border-[#f3e3aa] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] sm:min-h-[370px] shadow-inner relative">
+              <div class="absolute top-5 right-6 w-9 h-9 rounded-full bg-amber-300/90 border-2 border-amber-500/40 text-amber-950 font-black text-xl flex items-center justify-center shadow-sm">?</div>
               <div id="hero-mascot-wrap" class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center"></div>
               <div class="mt-4 px-5 py-2 rounded-full bg-white border border-amber-200 shadow-sm text-xs sm:text-sm font-extrabold text-amber-900">
                 ¿Te sabes la respuesta?
@@ -247,7 +246,43 @@
       </div>
     </section>
 
-    <!-- ================= SCREEN 2: CONFIGURACIÓN DEL JUEGO ================= -->
+    <!-- PANTALLA 1B: LOBBY / MENÚ DE SALA (TODOS LOS JUEGOS) -->
+    <section id="screen-room-lobby" class="screen">
+      <div class="main-sheet p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black uppercase">Sala Activa</span>
+              <span id="lobby-room-code" class="px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-black tracking-[0.2em]">FBANEW</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Menú de Sala · Todos los Juegos</h2>
+            <p class="text-sm text-slate-500 font-semibold">Revisa los jugadores conectados y elige cualquier juego para iniciar.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyRoomCode()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm">Copiar código</button>
+            <button onclick="navigateTo('screen-home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">← Inicio</button>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="text-xs font-black uppercase text-slate-400">
+              Jugadores en la sala <span id="lobby-players-count" class="ml-1 px-2 py-0.5 rounded-full bg-slate-900 text-white">0 / 10</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openFriendsModal()" class="px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-extrabold">+ Invitar amigo</button>
+              <button onclick="addSimulatedRoomPlayer()" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-extrabold">+ Simular jugador</button>
+            </div>
+          </div>
+          <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5"></div>
+        </div>
+
+        <div class="text-xs font-black uppercase text-slate-400 mb-3">Elige un juego para lanzar en la sala</div>
+        <div id="lobby-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CONFIGURACIÓN -->
     <section id="screen-setup" class="screen">
       <div class="main-sheet p-5 sm:p-8 max-w-4xl mx-auto">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
@@ -255,7 +290,7 @@
             <div class="flex items-center gap-2 mb-1">
               <span id="setup-icon" class="text-2xl">🎲</span>
               <h2 id="setup-title" class="text-2xl sm:text-3xl font-black text-slate-900">Verdad o Reto</h2>
-              <span id="setup-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">Mín. 3 Jugadores</span>
+              <span id="setup-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">Mín. 2 Jugadores</span>
             </div>
             <p id="setup-sub" class="text-sm text-slate-500 font-semibold">Normal · Picante · Fiesta · Insano</p>
           </div>
@@ -289,7 +324,7 @@
       </div>
     </section>
 
-    <!-- ================= SCREEN 3: AVATARES Y COLORES (10 SUBCUENTAS) ================= -->
+    <!-- PANTALLA 3: AVATARES Y COLORES -->
     <section id="screen-avatars" class="screen">
       <div class="main-sheet p-5 sm:p-8 max-w-4xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -303,7 +338,7 @@
         </div>
 
         <div class="mb-5">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Subcuenta que estás editando (no afecta tu cuenta principal)</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Subcuenta que estás editando</div>
           <div id="avatar-subaccount-pills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
@@ -332,7 +367,7 @@
       </div>
     </section>
 
-    <!-- ================= SCREEN 4: GAMEPLAY ================= -->
+    <!-- PANTALLA 4: GAMEPLAY -->
     <section id="screen-gameplay" class="screen">
       <div class="main-sheet p-5 sm:p-8 max-w-4xl mx-auto">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
@@ -343,55 +378,41 @@
               <div id="gp-meta" class="text-xs font-bold text-slate-500">Tema: Mixto</div>
             </div>
           </div>
-          <button onclick="navigateTo('screen-setup')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition active:scale-95">
+          <button onclick="stopGameAndSetup()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition active:scale-95">
             ← Configurar
           </button>
         </div>
 
         <div id="gp-body" class="min-h-[260px]"></div>
-
         <div id="gp-scoreboard" class="mt-6 pt-5 border-t border-slate-100"></div>
       </div>
     </section>
   </main>
 
-  <!-- ================= MODAL: SELECCIONAR SUBCUENTA (10 SLOTS) ================= -->
+  <!-- MODAL SUBCUENTAS -->
   <div id="modal-subaccounts" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
           <h3 class="text-xl sm:text-2xl font-black text-slate-900">Seleccionar Subcuenta</h3>
           <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
-            Elige cuál de tus 10 personajes usar. <strong>No afecta tu cuenta principal de Google.</strong>
+            Elige cuál de tus 10 personajes usar. <strong>No afecta tu cuenta principal.</strong>
           </p>
         </div>
         <button onclick="closeSubaccountModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
       </div>
-
-      <div id="google-account-banner" class="mb-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-        <div class="text-xs text-slate-600 font-semibold">
-          Inicia sesión con Google para guardar tus 10 subcuentas en la nube.
-        </div>
-        <button onclick="handleGoogleAuthClick()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs shrink-0">
-          Conectar Google
-        </button>
-      </div>
-
       <div id="subaccounts-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
-
-  <!-- ================= MODAL: CUENTA EN LÍNEA (CORREO, USUARIO, CONTRASEÑA) ================= -->
+  <!-- MODAL CUENTA -->
   <div id="modal-account" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
           <h3 class="text-xl sm:text-2xl font-black text-slate-900">Cuenta Slash Games</h3>
           <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
-            Inicia sesión o regístrate con correo, usuario y contraseña para jugar en línea.
+            Inicia sesión o regístrate para guardar tus amigos y salas en este dispositivo.
           </p>
         </div>
         <button onclick="closeAccountModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
@@ -435,31 +456,17 @@
           Entrar en línea
         </button>
       </form>
-
-      <div class="mt-5 pt-4 border-t border-slate-100">
-        <div class="text-xs font-black uppercase text-slate-500 mb-2">Salas en línea</div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <button onclick="createOnlineRoom()" class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm">
-            + Crear sala
-          </button>
-          <input id="join-room-input" type="text" maxlength="8" placeholder="CÓDIGO"
-            class="w-full sm:w-32 px-3 py-2 rounded-xl border-2 border-slate-200 font-black text-center uppercase text-sm" />
-          <button onclick="joinOnlineRoom()" class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm">
-            Unirse
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 
-  <!-- ================= MODAL: MENÚ DE AMIGOS ================= -->
+  <!-- MODAL AMIGOS -->
   <div id="modal-friends" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
           <h3 class="text-xl sm:text-2xl font-black text-slate-900">Menú de Amigos</h3>
           <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
-            Agrega amigos por nombre de usuario o correo e invítalos a tu sala.
+            Agrega amigos e invítalos a tu sala activa.
           </p>
         </div>
         <button onclick="closeFriendsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
@@ -468,1035 +475,1292 @@
       <div class="flex flex-col sm:flex-row gap-2 mb-4">
         <input id="friend-search-input" type="text" maxlength="40" placeholder="Nombre de usuario (ej. paola)"
           class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
-        <input id="friend-password-input" type="password" maxlength="40" placeholder="Contraseña del amigo"
-          class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
         <button onclick="addFriendByQuery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shrink-0">
           + Agregar amigo
         </button>
       </div>
 
-      <div id="friend-invites-box" class="mb-4 space-y-2"></div>
-
       <div class="text-xs font-black uppercase text-slate-400 mb-2">Tu lista de amigos</div>
       <div id="friends-list-grid" class="space-y-2"></div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: MENÚ DE SALAS (6 DÍGITOS) ================= -->
-  <div id="modal-rooms" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+  <!-- MODAL AMIGOS Y SOLICITUDES -->
+  <div id="modal-friends" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-900">Menú de Salas</h3>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900">Amigos y Solicitudes</h3>
           <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
-            Crea una sala con código de 6 caracteres o entra colocando un código existente.
+            Agrega amigos, acepta o rechaza solicitudes e invítalos a tu sala (máx. 10).
           </p>
         </div>
-        <button onclick="closeRoomsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
+        <button onclick="closeFriendsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
       </div>
 
-      <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 mb-4">
-        <div class="text-xs font-black uppercase text-emerald-800 mb-2">Crear sala nueva</div>
-        <button onclick="createOnlineRoom(true)" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow transition active:scale-95">
-          + Crear sala y generar código (6 dígitos)
+      <!-- Pestañas: Mis Amigos / Solicitudes -->
+      <div class="flex gap-2 mb-4">
+        <button id="friends-tab-list" onclick="switchFriendsTab('list')" class="flex-1 py-2 rounded-xl font-black text-xs sm:text-sm bg-indigo-600 text-white transition">
+          Mis Amigos (<span id="friends-tab-count">0</span>)
         </button>
-        <div id="created-room-code-box" class="hidden mt-3 p-3 rounded-xl bg-white border border-emerald-300 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-[11px] font-bold text-slate-500">Código de tu sala</div>
-            <div id="created-room-code-text" class="text-2xl font-black tracking-[0.25em] text-emerald-700">------</div>
-          </div>
-          <button onclick="copyRoomCode()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-xs">
-            Copiar
-          </button>
-        </div>
+        <button id="friends-tab-requests" onclick="switchFriendsTab('requests')" class="flex-1 py-2 rounded-xl font-black text-xs sm:text-sm bg-slate-100 text-slate-700 transition">
+          Solicitudes (<span id="friends-req-count">0</span>)
+        </button>
       </div>
 
-      <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
-        <div class="text-xs font-black uppercase text-slate-700 mb-2">Unirse con código</div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input id="rooms-join-code-input" type="text" maxlength="6" placeholder="Ej. A1B2C3"
-            class="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-black tracking-[0.2em] uppercase text-center text-base" />
-          <button onclick="joinOnlineRoom(document.getElementById('rooms-join-code-input').value)" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shrink-0">
-            Entrar a sala
+      <!-- Panel: Lista de Amigos -->
+      <div id="friends-panel-list">
+        <div class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="friend-search-input" type="text" maxlength="40" placeholder="Nombre de usuario (ej. paola)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
+          <button onclick="addFriendByQuery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shrink-0">
+            + Enviar solicitud
           </button>
         </div>
+        <div class="text-xs font-black uppercase text-slate-400 mb-2">Tu lista de amigos</div>
+        <div id="friends-list-grid" class="space-y-2"></div>
+      </div>
+
+      <!-- Panel: Solicitudes pendientes -->
+      <div id="friends-panel-requests" class="hidden">
+        <div class="text-xs font-black uppercase text-slate-400 mb-2">Solicitudes recibidas</div>
+        <div id="friends-requests-grid" class="space-y-2"></div>
       </div>
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'slash-games-online';
-    let db = null;
-    let auth = null;
-    let authUser = null;
-    let authMode = 'login';
-    let roomUnsub = null;
-    let invitesUnsub = null;
-
-    const onlineState = {
-      account: null, // { uid, username, email, passwordHash }
-      friends: [],
-      invites: [],
-      roomCode: null,
-      roomPlayers: []
-    };
-
-    function simpleHash(str) {
-      let h = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619);
-      }
-      return (h >>> 0).toString(16);
-    }
-
-    async function initCloudAuth() {
-      try {
-        if (typeof __firebase_config === 'undefined') return;
-        const cfg = JSON.parse(__firebase_config);
-        const app = initializeApp(cfg);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        authUser = auth.currentUser;
-      } catch (e) {
-        db = null;
-      }
-    }
-
-    function openAccountModal() {
-      SFX.click();
-      renderAccountModal();
-      const m = document.getElementById('modal-account');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeAccountModal() {
-      const m = document.getElementById('modal-account');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    function switchAuthTab(mode) {
-      authMode = mode;
-      const isReg = mode === 'register';
-      document.getElementById('tab-login').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm ${!isReg ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
-      document.getElementById('tab-register').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm ${isReg ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
-      document.getElementById('auth-username-wrap').classList.toggle('hidden', !isReg);
-      document.getElementById('auth-submit-btn').textContent = isReg ? 'Crear cuenta en línea' : 'Entrar en línea';
-    }
-
-    function renderAccountModal() {
-      const panel = document.getElementById('account-logged-panel');
-      if (onlineState.account) {
-        panel.classList.remove('hidden');
-        document.getElementById('acc-display-username').textContent = `@${onlineState.account.username}`;
-        document.getElementById('acc-display-email').textContent = onlineState.account.email;
-        document.getElementById('btn-account-auth').textContent = `@${onlineState.account.username}`;
-      } else {
-        panel.classList.add('hidden');
-        document.getElementById('btn-account-auth').textContent = 'Cuenta / En línea';
-      }
-    }
-
-    async function submitAccountAuth(e) {
-      e.preventDefault();
-      const email = document.getElementById('auth-email').value.trim().toLowerCase();
-      const password = document.getElementById('auth-password').value;
-      const rawUser = (document.getElementById('auth-username').value || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
-      const passHash = simpleHash(`${email}::${password}`);
-      const accountKey = encodeURIComponent(email);
-
-      try {
-        if (db && authUser) {
-          const accRef = doc(db, 'artifacts', appId, 'public', 'data', 'accounts', accountKey);
-          const snap = await getDoc(accRef);
-          if (authMode === 'register') {
-            if (!rawUser || rawUser.length < 3) {
-              showToast('El usuario debe tener al menos 3 caracteres.');
-              return;
-            }
-            if (snap.exists()) {
-              showToast('Ese correo ya está registrado.');
-              return;
-            }
-            const accountDoc = {
-              uid: authUser.uid,
-              username: rawUser,
-              email,
-              passwordHash: passHash,
-              monkeyId: state.profile.monkeyId,
-              colorId: state.profile.colorId,
-              updatedAt: Date.now()
-            };
-            await setDoc(accRef, accountDoc);
-            onlineState.account = accountDoc;
-          } else {
-            if (!snap.exists() || snap.data().passwordHash !== passHash) {
-              showToast('Correo o contraseña incorrectos.');
-              return;
-            }
-            onlineState.account = snap.data();
-          }
-          await loadFriendsAndInvites();
-        } else {
-          const username = rawUser || email.split('@')[0].replace(/[^a-z0-9_]/g, '') || 'jugador';
-          onlineState.account = {
-            uid: authUser?.uid || `local_${simpleHash(email)}`,
-            username,
-            email,
-            passwordHash: passHash
-          };
-        }
-
-        state.subaccounts[state.activeSubIndex].name = onlineState.account.username;
-        syncHeaderProfile();
-        renderAccountModal();
-        SFX.correct();
-        showToast(`Conectado como @${onlineState.account.username}`);
-      } catch (err) {
-        showToast('No se pudo validar la cuenta en línea.');
-      }
-    }
-
-    function logoutOnlineAccount() {
-      onlineState.account = null;
-      onlineState.friends = [];
-      onlineState.invites = [];
-      if (invitesUnsub) { invitesUnsub(); invitesUnsub = null; }
-      renderAccountModal();
-      renderFriendsModal();
-      showToast('Sesión en línea cerrada.');
-    }
-
-    function openFriendsModal() {
-      SFX.click();
-      if (!onlineState.account) {
-        showToast('Primero inicia sesión con correo, usuario y contraseña.');
-        openAccountModal();
-        return;
-      }
-      renderFriendsModal();
-      const m = document.getElementById('modal-friends');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeFriendsModal() {
-      const m = document.getElementById('modal-friends');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    async function loadFriendsAndInvites() {
-      if (!db || !authUser || !onlineState.account) return;
-      const friendsCol = collection(db, 'artifacts', appId, 'users', authUser.uid, 'friends');
-      const snap = await getDocs(friendsCol);
-      onlineState.friends = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      updateFriendsBadge();
-
-      const invitesRef = doc(db, 'artifacts', appId, 'public', 'data', 'invites', onlineState.account.username);
-      if (invitesUnsub) invitesUnsub();
-      invitesUnsub = onSnapshot(invitesRef, (docSnap) => {
-        const list = docSnap.exists() ? (docSnap.data().list || []) : [];
-        onlineState.invites = list;
-        renderFriendsModal();
-      }, () => {});
-    }
-
-    function updateFriendsBadge() {
-      document.getElementById('nav-friends-badge').textContent = String(onlineState.friends.length);
-    }
-
-    async function addFriendByQuery() {
-      if (!onlineState.account) return;
-      const q = document.getElementById('friend-search-input').value.trim().toLowerCase().replace(/^@/, '');
-      const friendPass = document.getElementById('friend-password-input').value;
-      if (!q) { showToast('Escribe el nombre de usuario de tu amigo.'); return; }
-      if (!friendPass || friendPass.length < 4) { showToast('Escribe la contraseña de tu amigo.'); return; }
-      if (q === onlineState.account.username || q === onlineState.account.email) {
-        showToast('No puedes agregarte a ti mismo.');
-        return;
-      }
-
-      const cleanUser = q.includes('@') ? q.split('@')[0] : q;
-      const friendPassHash = simpleHash(`${cleanUser}::${friendPass}`);
-
-      const friendObj = {
-        username: cleanUser,
-        email: q.includes('@') ? q : `${cleanUser}@slash.online`,
-        passwordHash: friendPassHash,
-        monkeyId: MONKEYS[onlineState.friends.length % MONKEYS.length].id,
-        colorId: COLORS[onlineState.friends.length % COLORS.length].id,
-        addedAt: Date.now()
-      };
-
-      try {
-        if (db && authUser) {
-          await setDoc(doc(db, 'artifacts', appId, 'users', authUser.uid, 'friends', friendObj.username), friendObj);
-        }
-        if (!onlineState.friends.some(f => f.username === friendObj.username)) {
-          onlineState.friends.push(friendObj);
-        }
-        document.getElementById('friend-search-input').value = '';
-        document.getElementById('friend-password-input').value = '';
-        updateFriendsBadge();
-        renderFriendsModal();
-        SFX.correct();
-        showToast(`Amigo agregado: @${friendObj.username}`);
-      } catch (e) {
-        showToast('Error al guardar amigo.');
-      }
-    }
-
-    async function inviteFriendToRoom(friendUsername) {
-      if (!onlineState.roomCode) {
-        await createOnlineRoom();
-      }
-      if (!onlineState.roomCode) return;
-      try {
-        if (db && onlineState.account) {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'invites', friendUsername);
-          const snap = await getDoc(ref);
-          const list = snap.exists() ? (snap.data().list || []) : [];
-          list.push({
-            from: onlineState.account.username,
-            roomCode: onlineState.roomCode,
-            createdAt: Date.now()
-          });
-          await setDoc(ref, { list });
-        }
-        SFX.turn();
-        showToast(`Invitación enviada a @${friendUsername} (Sala ${onlineState.roomCode})`);
-      } catch (e) {
-        showToast('No se pudo enviar la invitación.');
-      }
-    }
-
-    function renderFriendsModal() {
-      const invBox = document.getElementById('friend-invites-box');
-      if (onlineState.invites.length) {
-        invBox.innerHTML = onlineState.invites.map(inv => `
-          <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
-            <div class="text-xs font-extrabold text-amber-950">
-              @${inv.from} te invitó a la sala <span class="underline">${inv.roomCode}</span>
-            </div>
-            <button onclick="joinOnlineRoom('${inv.roomCode}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-black text-xs">
-              Entrar
-            </button>
-          </div>
-        `).join('');
-      } else {
-        invBox.innerHTML = '';
-      }
-
-      const listEl = document.getElementById('friends-list-grid');
-      if (!onlineState.friends.length) {
-        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-500 text-center">Aún no tienes amigos agregados.</div>`;
-        return;
-      }
-      listEl.innerHTML = onlineState.friends.map(f => `
-        <div class="p-3 rounded-2xl border border-slate-200 bg-white flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div style="background-color:${getColorHex(f.colorId)}" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
-              ${getMonkeySVG(f.monkeyId, 'w-8 h-8')}
-            </div>
-            <div class="min-w-0">
-              <div class="font-black text-sm text-slate-900 truncate">@${f.username}</div>
-              <div class="text-[11px] text-slate-500 font-semibold truncate">${f.email}</div>
-            </div>
-          </div>
-          <button onclick="inviteFriendToRoom('${f.username}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shrink-0">
-            Invitar a sala
-          </button>
-        </div>
-      `).join('');
-    }
-
-    function generateRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      for (let i = 0; i < 6; i++) {
-        code += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return code;
-    }
-
-    function openRoomsModal() {
-      SFX.click();
-      if (!onlineState.account) {
-        showToast('Inicia sesión para usar el menú de salas.');
-        openAccountModal();
-        return;
-      }
-      const box = document.getElementById('created-room-code-box');
-      if (onlineState.roomCode) {
-        document.getElementById('created-room-code-text').textContent = onlineState.roomCode;
-        box.classList.remove('hidden');
-      } else {
-        box.classList.add('hidden');
-      }
-      const m = document.getElementById('modal-rooms');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-
-    function closeRoomsModal() {
-      const m = document.getElementById('modal-rooms');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-
-    async function createOnlineRoom(fromRoomsMenu = false) {
-      if (!onlineState.account) {
-        showToast('Inicia sesión para crear una sala en línea.');
-        openAccountModal();
-        return;
-      }
-      const code = generateRoomCode();
-      await subscribeToRoom(code, true);
-      if (fromRoomsMenu) {
-        document.getElementById('created-room-code-text').textContent = code;
-        document.getElementById('created-room-code-box').classList.remove('hidden');
-      }
-    }
-
-    async function joinOnlineRoom(forcedCode) {
-      if (!onlineState.account) {
-        showToast('Inicia sesión para unirte a una sala.');
-        openAccountModal();
-        return;
-      }
-      const raw = typeof forcedCode === 'string' ? forcedCode : document.getElementById('join-room-input').value;
-      const code = (raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
-      if (code.length < 6) { showToast('Coloca un código de sala de 6 caracteres.'); return; }
-      await subscribeToRoom(code, false);
-      closeRoomsModal();
-      closeFriendsModal();
-      closeAccountModal();
-    }
-
-    async function subscribeToRoom(code, isHost) {
-      if (roomUnsub) { roomUnsub(); roomUnsub = null; }
-      onlineState.roomCode = code;
-      const me = {
-        uid: onlineState.account.uid,
-        username: onlineState.account.username,
-        monkeyId: state.profile.monkeyId,
-        colorId: state.profile.colorId
-      };
-
-      if (db && authUser) {
-        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
-        const snap = await getDoc(roomRef);
-        const existingPlayers = snap.exists() ? (snap.data().players || []) : [];
-        const merged = existingPlayers.filter(p => p.username !== me.username);
-        merged.push(me);
-        await setDoc(roomRef, {
-          code,
-          host: isHost ? me.username : (snap.exists() ? snap.data().host : me.username),
-          game: state.currentGame,
-          players: merged,
-          updatedAt: Date.now()
-        }, { merge: true });
-
-        roomUnsub = onSnapshot(roomRef, (d) => {
-          if (!d.exists()) return;
-          onlineState.roomPlayers = d.data().players || [];
-          renderRoomBar();
-        }, () => {});
-      } else {
-        onlineState.roomPlayers = [me];
-        renderRoomBar();
-      }
-      SFX.correct();
-      showToast(`En sala en línea: ${code}`);
-    }
-
-    function renderRoomBar() {
-      const bar = document.getElementById('online-room-bar');
-      if (!onlineState.roomCode) {
-        bar.classList.add('hidden');
-        return;
-      }
-      bar.classList.remove('hidden');
-      document.getElementById('room-code-label').textContent = onlineState.roomCode;
-      document.getElementById('room-players-label').textContent = `${onlineState.roomPlayers.length} conectados`;
-    }
-
-    function copyRoomCode() {
-      if (!onlineState.roomCode) return;
-      const tmp = document.createElement('textarea');
-      tmp.value = onlineState.roomCode;
-      document.body.appendChild(tmp);
-      tmp.select();
-      document.execCommand('copy');
-      document.body.removeChild(tmp);
-      showToast(`Código ${onlineState.roomCode} copiado`);
-    }
-
-    async function leaveOnlineRoom() {
-      if (roomUnsub) { roomUnsub(); roomUnsub = null; }
-      if (db && onlineState.roomCode && onlineState.account) {
-        try {
-          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', onlineState.roomCode);
-          const snap = await getDoc(roomRef);
-          if (snap.exists()) {
-            const filtered = (snap.data().players || []).filter(p => p.username !== onlineState.account.username);
-            await updateDoc(roomRef, { players: filtered, updatedAt: Date.now() });
-          }
-        } catch (e) {}
-      }
-      onlineState.roomCode = null;
-      onlineState.roomPlayers = [];
-      renderRoomBar();
-      showToast('Saliste de la sala en línea.');
-    }
-
-    window.openAccountModal = openAccountModal;
-    window.closeAccountModal = closeAccountModal;
-    window.switchAuthTab = switchAuthTab;
-    window.submitAccountAuth = submitAccountAuth;
-    window.logoutOnlineAccount = logoutOnlineAccount;
-    window.openFriendsModal = openFriendsModal;
-    window.closeFriendsModal = closeFriendsModal;
-    window.openRoomsModal = openRoomsModal;
-    window.closeRoomsModal = closeRoomsModal;
-    window.addFriendByQuery = addFriendByQuery;
-    window.inviteFriendToRoom = inviteFriendToRoom;
-    window.createOnlineRoom = createOnlineRoom;
-    window.joinOnlineRoom = joinOnlineRoom;
-    window.copyRoomCode = copyRoomCode;
-    window.leaveOnlineRoom = leaveOnlineRoom;
-
-    // Registro inmediato de funciones globales para evitar ReferenceError en onclick
-    const earlyGlobals = {
-      navigateTo: (screenId) => {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        document.getElementById(screenId)?.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      },
-      selectGame: (g) => {
-        if (typeof window.__selectGameImpl === 'function') {
-          return window.__selectGameImpl(g);
-        }
-        window.__pendingGameSelection = g;
-        earlyGlobals.navigateTo('screen-setup');
-      }
-    };
-    window.navigateTo = window.navigateTo || earlyGlobals.navigateTo;
-    window.selectGame = window.selectGame || earlyGlobals.selectGame;
-
-    /* ============================================================
-       CORE GAME ENGINE, AVATARS, AUDIO & GLOBAL BINDINGS
-       ============================================================ */
+  <script>
+    /* =========================================================================
+       CATÁLOGOS DE AVATARES, COLORES Y CONTENIDO DE LOS 7 JUEGOS
+       ========================================================================= */
     const MONKEYS = [
-      { id: 'clasico', name: 'Clásico', body: '#8d5524', face: '#f1c27d', acc: '' },
-      { id: 'timido', name: 'Tímido', body: '#7c4a21', face: '#f5cfa0', acc: 'blush' },
-      { id: 'sordo', name: 'Sordo', body: '#8b5e34', face: '#edc9a1', acc: 'headphones' },
-      { id: 'callado', name: 'Callado', body: '#6f4518', face: '#e6be8a', acc: 'shh' },
-      { id: 'smart', name: 'Smart', body: '#5c3d2e', face: '#f0c99d', acc: 'glasses' },
-      { id: 'gorila', name: 'Gorila', body: '#374151', face: '#9ca3af', acc: '' },
-      { id: 'orangutan', name: 'Orangután', body: '#c2410c', face: '#fdba74', acc: '' },
-      { id: 'vaquero', name: 'Vaquero', body: '#854d0e', face: '#fde68a', acc: 'hat' },
-      { id: 'cool', name: 'Cool', body: '#78350f', face: '#f3c68f', acc: 'shades' },
-      { id: 'fiestero', name: 'Fiestero', body: '#92400e', face: '#f5d0a9', acc: 'party' },
-      { id: 'genio', name: 'Genio', body: '#6d4c41', face: '#f2c9a0', acc: 'crown' },
-      { id: 'travieso', name: 'Travieso', body: '#4b5563', face: '#d1d5db', acc: 'wink' },
-      { id: 'rey', name: 'Rey', body: '#9a3412', face: '#fed7aa', acc: 'crown' },
-      { id: 'explosivo', name: 'Explosivo', body: '#b45309', face: '#fef08a', acc: 'party' },
-      { id: 'frio', name: 'Frío', body: '#1e3a8a', face: '#bfdbfe', acc: 'shades' }
+      { id: 0, name: 'Chango Clásico', ear: '#8b5e34', face: '#f3d2a2', accent: '#ef4444' },
+      { id: 1, name: 'Chango Gamer', ear: '#475569', face: '#cbd5e1', accent: '#3b82f6' },
+      { id: 2, name: 'Chango Ninja', ear: '#1e293b', face: '#94a3b8', accent: '#f43f5e' },
+      { id: 3, name: 'Chango Rey', ear: '#b45309', face: '#fde68a', accent: '#f59e0b' },
+      { id: 4, name: 'Chango Selva', ear: '#15803d', face: '#bbf7d0', accent: '#22c55e' },
+      { id: 5, name: 'Chango Astro', ear: '#4338ca', face: '#e0e7ff', accent: '#818cf8' },
+      { id: 6, name: 'Chango Fresa', ear: '#be185d', face: '#fbcfe8', accent: '#ec4899' },
+      { id: 7, name: 'Chango Oro', ear: '#a16207', face: '#fef08a', accent: '#eab308' },
+      { id: 8, name: 'Chango Hielo', ear: '#0369a1', face: '#e0f2fe', accent: '#06b6d4' },
+      { id: 9, name: 'Chango Fuego', ear: '#b91c1c', face: '#fed7aa', accent: '#f97316' },
+      { id: 10, name: 'Chango Uva', ear: '#6d28d9', face: '#ede9fe', accent: '#8b5cf6' },
+      { id: 11, name: 'Chango Menta', ear: '#0f766e', face: '#ccfbf1', accent: '#14b8a6' },
+      { id: 12, name: 'Chango Café', ear: '#5c3a21', face: '#e6ccb2', accent: '#d97706' },
+      { id: 13, name: 'Chango Lima', ear: '#4d7c0f', face: '#ecfccb', accent: '#84cc16' },
+      { id: 14, name: 'Chango Sombra', ear: '#27272a', face: '#d4d4d8', accent: '#a1a1aa' }
     ];
 
     const COLORS = [
-      { id: 'azul-rey', name: 'Azul Rey', hex: '#2563eb' },
-      { id: 'naranja', name: 'Naranja', hex: '#f97316' },
-      { id: 'esmeralda', name: 'Esmeralda', hex: '#10b981' },
-      { id: 'rojo-carmesi', name: 'Rojo Carmesí', hex: '#e11d48' },
-      { id: 'morado', name: 'Morado', hex: '#7c3aed' },
-      { id: 'turquesa', name: 'Turquesa', hex: '#0d9488' },
-      { id: 'amarillo', name: 'Ámbar', hex: '#d97706' },
-      { id: 'rosa', name: 'Rosa', hex: '#db2777' },
-      { id: 'indigo', name: 'Índigo', hex: '#4f46e5' },
-      { id: 'verde-lima', name: 'Lima', hex: '#65a30d' },
-      { id: 'cielo', name: 'Cielo', hex: '#0284c7' },
-      { id: 'chocolate', name: 'Café', hex: '#78350f' },
-      { id: 'grafito', name: 'Grafito', hex: '#334155' },
-      { id: 'fucsia', name: 'Fucsia', hex: '#c026d3' },
-      { id: 'coral', name: 'Coral', hex: '#ea580c' }
+      { id: 0, name: 'Azul Rey', hex: '#2563eb' },
+      { id: 1, name: 'Rojo Fuego', hex: '#dc2626' },
+      { id: 2, name: 'Esmeralda', hex: '#059669' },
+      { id: 3, name: 'Ámbar', hex: '#d97706' },
+      { id: 4, name: 'Morado', hex: '#7c3aed' },
+      { id: 5, name: 'Rosa', hex: '#db2777' },
+      { id: 6, name: 'Cian', hex: '#0891b2' },
+      { id: 7, name: 'Naranja', hex: '#ea580c' },
+      { id: 8, name: 'Lima', hex: '#65a30d' },
+      { id: 9, name: 'Índigo', hex: '#4f46e5' },
+      { id: 10, name: 'Coral', hex: '#f43f5e' },
+      { id: 11, name: 'Turquesa', hex: '#0d9488' },
+      { id: 12, name: 'Dorado', hex: '#ca8a04' },
+      { id: 13, name: 'Pizarra', hex: '#475569' },
+      { id: 14, name: 'Carbón', hex: '#1e293b' }
     ];
 
-    function getColorHex(id) { return (COLORS.find(c => c.id === id) || COLORS[0]).hex; }
-    function getColorName(id) { return (COLORS.find(c => c.id === id) || COLORS[0]).name; }
-    function getMonkeyName(id) { return (MONKEYS.find(m => m.id === id) || MONKEYS[0]).name; }
+    const GAMES_META = {
+      quiz: { icon: '🧠', title: 'Quiz Cultura General', badge: '1-10 J', sub: '+1 / -1 · 10s · Meta 15 pts', minPlayers: 1 },
+      verdad: { icon: '🎲', title: 'Verdad o Reto', badge: 'Mín. 2', sub: 'Normal · Picante · Fiesta · Insano', minPlayers: 2 },
+      ahorcado: { icon: '🪢', title: 'El Ahorcado', badge: '1-10 J', sub: 'Sin tiempo · Cuerda café', minPlayers: 1 },
+      impostor: { icon: '🕵️', title: 'El Impostor', badge: 'Mín. 3', sub: 'Sin tiempo · Infinito · Pistas', minPlayers: 3 },
+      prefieres: { icon: '⚖️', title: '¿Qué Prefieres?', badge: '1-10 J', sub: '4 temas · Normal e Insano', minPlayers: 1 },
+      subasta: { icon: '🏷️', title: 'Subasta $20·$50·$100', badge: 'Mín. 2', sub: '4 categorías · Aleatorias', minPlayers: 2 },
+      conocen: { icon: '💜', title: '¿Qué tan bien se conocen?', badge: 'Nuevo', sub: 'En persona · +1 / -1 · Meta 5, 10 o 15 pts', minPlayers: 2 }
+    };
 
-    function getMonkeySVG(monkeyId, sizeClass = 'w-10 h-10') {
-      const m = MONKEYS.find(x => x.id === monkeyId) || MONKEYS[0];
-      let extra = '';
-      if (m.acc === 'glasses') extra = `<rect x="28" y="42" width="16" height="12" rx="4" fill="none" stroke="#1e293b" stroke-width="3"/><rect x="56" y="42" width="16" height="12" rx="4" fill="none" stroke="#1e293b" stroke-width="3"/><line x1="44" y1="48" x2="56" y2="48" stroke="#1e293b" stroke-width="3"/>`;
-      else if (m.acc === 'shades') extra = `<rect x="27" y="42" width="19" height="12" rx="3" fill="#0f172a"/><rect x="54" y="42" width="19" height="12" rx="3" fill="#0f172a"/><line x1="46" y1="46" x2="54" y2="46" stroke="#0f172a" stroke-width="3"/>`;
-      else if (m.acc === 'crown') extra = `<path d="M30 28 L35 12 L50 22 L65 12 L70 28 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>`;
-      else if (m.acc === 'hat') extra = `<ellipse cx="50" cy="24" rx="28" ry="6" fill="#92400e"/><path d="M34 24 Q50 4 66 24 Z" fill="#b45309"/>`;
-      else if (m.acc === 'party') extra = `<path d="M38 24 L50 4 L62 24 Z" fill="#ec4899"/><circle cx="50" cy="4" r="4" fill="#facc15"/>`;
-      else if (m.acc === 'headphones') extra = `<path d="M22 48 A28 28 0 0 1 78 48" fill="none" stroke="#0f172a" stroke-width="5"/><rect x="14" y="42" width="10" height="20" rx="5" fill="#3b82f6"/><rect x="76" y="42" width="10" height="20" rx="5" fill="#3b82f6"/>`;
-      else if (m.acc === 'blush') extra = `<circle cx="32" cy="58" r="5" fill="#fb7185" opacity="0.55"/><circle cx="68" cy="58" r="5" fill="#fb7185" opacity="0.55"/>`;
-      return `<svg viewBox="0 0 100 100" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="48" r="14" fill="${m.body}"/><circle cx="18" cy="48" r="8" fill="${m.face}"/><circle cx="82" cy="48" r="14" fill="${m.body}"/><circle cx="82" cy="48" r="8" fill="${m.face}"/><circle cx="50" cy="50" r="32" fill="${m.body}"/><ellipse cx="50" cy="58" rx="22" ry="18" fill="${m.face}"/><ellipse cx="39" cy="46" rx="10" ry="11" fill="${m.face}"/><ellipse cx="61" cy="46" rx="10" ry="11" fill="${m.face}"/><circle cx="39" cy="46" r="4.5" fill="#0f172a"/><circle cx="61" cy="46" r="4.5" fill="#0f172a"/><circle cx="40.5" cy="44.5" r="1.5" fill="#ffffff"/><circle cx="62.5" cy="44.5" r="1.5" fill="#ffffff"/><circle cx="46" cy="57" r="2" fill="#5c3d2e"/><circle cx="54" cy="57" r="2" fill="#5c3d2e"/><path d="M40 65 Q50 73 60 65" fill="none" stroke="#5c3d2e" stroke-width="3" stroke-linecap="round"/>${extra}</svg>`;
+    const QUIZ_BANK = [
+      { q: '¿Cuál es el planeta más grande del Sistema Solar?', opts: ['Marte', 'Júpiter', 'Saturno', 'Neptuno'], ans: 1 },
+      { q: '¿En qué continente está Egipto?', opts: ['Asia', 'Europa', 'África', 'Oceanía'], ans: 2 },
+      { q: '¿Cuántos lados tiene un hexágono?', opts: ['5', '6', '7', '8'], ans: 1 },
+      { q: '¿Cuál es el océano más grande del mundo?', opts: ['Atlántico', 'Índico', 'Ártico', 'Pacífico'], ans: 3 },
+      { q: '¿Quién pintó La noche estrellada?', opts: ['Picasso', 'Van Gogh', 'Dalí', 'Monet'], ans: 1 },
+      { q: '¿Cuál es la capital de Japón?', opts: ['Kioto', 'Osaka', 'Tokio', 'Seúl'], ans: 2 },
+      { q: '¿Qué elemento químico tiene el símbolo Au?', opts: ['Plata', 'Oro', 'Argón', 'Aluminio'], ans: 1 }
+    ];
+
+    const VERDAD_BANK = {
+      Normal: [
+        '¿Cuál es tu mayor miedo absurdo?',
+        '¿Qué mentira piadosa dijiste esta semana?',
+        '¿Cuál es tu peor hábito al despertar?'
+      ],
+      Picante: [
+        '¿Quién de aquí te parece más atractivo?',
+        '¿Cuál es tu crush secreto actual?',
+        '¿Alguna vez leíste un chat que no era tuyo?'
+      ],
+      Fiesta: [
+        'Imita a alguien del grupo durante 15 segundos.',
+        'Canta el coro de tu canción favorita con dramatismo.',
+        'Haz tu mejor pose de portada de revista.'
+      ],
+      Insano: [
+        'Deja que el grupo elija tu foto de perfil por 1 hora.',
+        'Cuenta una anécdota vergonzosa sin reírte.',
+        'Habla con acento extranjero las próximas 2 rondas.'
+      ]
+    };
+
+    const AHORCADO_WORDS = [
+      { word: 'MURCIELAGO', hint: 'Animal' },
+      { word: 'ASTRONAUTA', hint: 'Espacio' },
+      { word: 'PROGRAMAR', hint: 'Tecnología' },
+      { word: 'PIRAMIDE', hint: 'Historia' },
+      { word: 'CHOCOLATE', hint: 'Comida' },
+      { word: 'VOLCAN', hint: 'Geografía' }
+    ];
+
+    const IMPOSTOR_BANK = [
+      { word: 'Pizza', hint: 'Comida rápida' },
+      { word: 'Playa', hint: 'Vacaciones' },
+      { word: 'Estadio', hint: 'Deportes' },
+      { word: 'Cine', hint: 'Entretenimiento' },
+      { word: 'Aeropuerto', hint: 'Viajes' }
+    ];
+
+    const PREFIERES_BANK = [
+      { a: 'Viajar al pasado', b: 'Viajar al futuro', tag: 'Tiempo · Normal' },
+      { a: 'No volver a comer pizza', b: 'No volver a comer tacos', tag: 'Comida · Insano' },
+      { a: 'Tener supervelocidad', b: 'Poder volar', tag: 'Poderes · Normal' },
+      { a: 'Vivir sin internet', b: 'Vivir sin aire acondicionado', tag: 'Vida diaria · Insano' }
+    ];
+
+    const SUBASTA_ITEMS = [
+      { title: 'Un boleto VIP a la final', cat: 'Eventos' },
+      { title: 'Una cena infinita de tacos', cat: 'Gastronomía' },
+      { title: 'Un viaje sorpresa a Japón', cat: 'Viajes' },
+      { title: 'Una consola retro de colección', cat: 'Gaming' },
+      { title: 'Un pase de por vida al cine', cat: 'Cultura' }
+    ];
+
+    const CONOCEN_BANK = [
+      '¿Cuál es la comida favorita de esa persona?',
+      '¿A qué hora suele dormirse en fin de semana?',
+      '¿Qué película ha visto más veces?',
+      '¿Cuál es su emoji más usado?',
+      '¿Qué la hace enojar más rápido?'
+    ];
+
+    /* =========================================================================
+       ESTADO Y PERSISTENCIA (localStorage)
+       ========================================================================= */
+    const STORAGE_KEY = 'slash_games_state_v1';
+
+    const defaultState = {
+      soundEnabled: true,
+      activeSubaccountIndex: 0,
+      editingSubaccountIndex: 0,
+      subaccounts: Array.from({ length: 10 }, (_, i) => ({
+        name: `Jugador ${i + 1}`,
+        monkeyId: i % MONKEYS.length,
+        colorId: i % COLORS.length
+      })),
+      currentGame: 'quiz',
+      setup: {
+        playersCount: 3,
+        playerNames: ['Jugador 1', 'Jugador 2', 'Jugador 3'],
+        verdadMode: 'Normal',
+        conocenGoal: 10
+      },
+      account: null,
+      friends: ['paola', 'alex'],
+      friendRequests: ['chango_pro', 'sofia_gg'],
+      friendsTab: 'list',
+      roomCode: null,
+      roomPlayers: [],
+      authTab: 'login'
+    };
+
+    let state = loadState();
+    let audioCtx = null;
+    let gameRuntime = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          subaccounts: Array.isArray(parsed.subaccounts) && parsed.subaccounts.length === 10
+            ? parsed.subaccounts
+            : structuredClone(defaultState.subaccounts),
+          setup: { ...structuredClone(defaultState.setup), ...(parsed.setup || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
     }
 
-    function getThinkingMonkeySVG() {
-      return `<svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg"><text x="158" y="48" font-size="38" font-weight="900" fill="#eab308" stroke="#92400e" stroke-width="2" transform="rotate(12 158 48)">?</text><path d="M135 162 Q178 158 175 128 Q172 108 158 118" fill="none" stroke="#7c4a21" stroke-width="12" stroke-linecap="round"/><ellipse cx="105" cy="158" rx="34" ry="30" fill="#7c4a21"/><ellipse cx="105" cy="160" rx="20" ry="18" fill="#f1c27d"/><circle cx="52" cy="96" r="22" fill="#7c4a21"/><circle cx="52" cy="96" r="12" fill="#f1c27d"/><circle cx="158" cy="96" r="22" fill="#7c4a21"/><circle cx="158" cy="96" r="12" fill="#f1c27d"/><circle cx="105" cy="95" r="48" fill="#7c4a21"/><ellipse cx="105" cy="108" rx="34" ry="26" fill="#f1c27d"/><circle cx="88" cy="84" r="9" fill="#ffffff"/><circle cx="122" cy="84" r="9" fill="#ffffff"/><circle cx="90" cy="81" r="5" fill="#0f172a"/><circle cx="124" cy="81" r="5" fill="#0f172a"/><path d="M94 118 Q105 113 116 119" fill="none" stroke="#5c3d2e" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
     }
 
-    function getHangmanMonkeySVG(wrongCount) {
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* =========================================================================
+       SVG DE CHANGOS Y NAVEGACIÓN
+       ========================================================================= */
+    function renderMonkeySVG(monkeyId, colorId, size = 48) {
+      const m = MONKEYS[monkeyId % MONKEYS.length];
+      const c = COLORS[colorId % COLORS.length];
       return `
-        <svg viewBox="0 0 240 220" class="w-full h-full max-w-[260px] mx-auto" xmlns="http://www.w3.org/2000/svg">
-          <rect x="20" y="198" width="140" height="12" rx="6" fill="#78350f"/>
-          <rect x="52" y="18" width="14" height="184" rx="5" fill="#78350f"/>
-          <rect x="52" y="18" width="112" height="12" rx="5" fill="#78350f"/>
-          <line x1="150" y1="30" x2="150" y2="56" stroke="#8b5a2b" stroke-width="6" stroke-linecap="round"/>
-          ${wrongCount >= 1 ? `<circle cx="150" cy="74" r="18" fill="#7c4a21"/><circle cx="150" cy="78" r="11" fill="#f1c27d"/><circle cx="144" cy="71" r="2.5" fill="#0f172a"/><circle cx="156" cy="71" r="2.5" fill="#0f172a"/>` : ''}
-          ${wrongCount >= 2 ? `<ellipse cx="150" cy="116" rx="16" ry="22" fill="#7c4a21"/><ellipse cx="150" cy="118" rx="10" ry="14" fill="#f1c27d"/>` : ''}
-          ${wrongCount >= 3 ? `<line x1="136" y1="104" x2="116" y2="124" stroke="#7c4a21" stroke-width="7" stroke-linecap="round"/>` : ''}
-          ${wrongCount >= 4 ? `<line x1="164" y1="104" x2="184" y2="124" stroke="#7c4a21" stroke-width="7" stroke-linecap="round"/>` : ''}
-          ${wrongCount >= 5 ? `<line x1="142" y1="136" x2="126" y2="168" stroke="#7c4a21" stroke-width="7" stroke-linecap="round"/>` : ''}
-          ${wrongCount >= 6 ? `<line x1="158" y1="136" x2="174" y2="168" stroke="#7c4a21" stroke-width="7" stroke-linecap="round"/><path d="M132 126 Q150 144 168 126" fill="none" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/>` : ''}
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Fondo circular con el color de la subcuenta -->
+          <circle cx="60" cy="60" r="56" fill="${c.hex}" fill-opacity="0.14" stroke="${c.hex}" stroke-width="3.5"/>
+          <!-- Cola curva -->
+          <path d="M84 88 C102 88 106 66 94 58 C88 54 83 60 88 64" stroke="${m.ear}" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M84 88 C102 88 106 66 94 58 C88 54 83 60 88 64" stroke="#3f2614" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+          <!-- Orejas -->
+          <circle cx="23" cy="56" r="14" fill="${m.ear}" stroke="#3f2614" stroke-width="2.8"/>
+          <circle cx="97" cy="56" r="14" fill="${m.ear}" stroke="#3f2614" stroke-width="2.8"/>
+          <circle cx="23" cy="56" r="7.5" fill="${m.face}"/>
+          <circle cx="97" cy="56" r="7.5" fill="${m.face}"/>
+          <!-- Cuerpo pequeño -->
+          <ellipse cx="60" cy="96" rx="22" ry="15" fill="${m.ear}" stroke="#3f2614" stroke-width="2.5"/>
+          <ellipse cx="60" cy="97" rx="13" ry="10" fill="${m.face}" opacity="0.85"/>
+          <!-- Cabeza -->
+          <circle cx="60" cy="56" r="32" fill="${m.ear}" stroke="#3f2614" stroke-width="2.8"/>
+          <!-- Mechón de pelo -->
+          <path d="M52 25 C56 16 64 16 68 25" stroke="${m.ear}" stroke-width="5" stroke-linecap="round" fill="${m.ear}"/>
+          <path d="M58 24 C60 18 65 18 67 24" stroke="#3f2614" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- Rostro interno -->
+          <path d="M35 60 C35 44 48 40 60 45 C72 40 85 44 85 60 C85 77 73 84 60 84 C47 84 35 77 35 60 Z" fill="${m.face}"/>
+          <!-- Cejas expresivas -->
+          <path d="M42 46 Q48 42 54 46" stroke="#3f2614" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M66 44 Q72 41 78 46" stroke="#3f2614" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <!-- Ojos -->
+          <circle cx="48" cy="55" r="6.2" fill="#ffffff" stroke="#3f2614" stroke-width="1.2"/>
+          <circle cx="72" cy="55" r="6.2" fill="#ffffff" stroke="#3f2614" stroke-width="1.2"/>
+          <circle cx="49" cy="55.5" r="3.4" fill="#0f172a"/>
+          <circle cx="73" cy="55.5" r="3.4" fill="#0f172a"/>
+          <circle cx="50.5" cy="54" r="1.3" fill="#ffffff"/>
+          <circle cx="74.5" cy="54" r="1.3" fill="#ffffff"/>
+          <!-- Nariz y sonrisa -->
+          <ellipse cx="56.5" cy="66" rx="2" ry="1.4" fill="#3f2614"/>
+          <ellipse cx="63.5" cy="66" rx="2" ry="1.4" fill="#3f2614"/>
+          <path d="M49 74 Q60 80 71 73" stroke="#3f2614" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Mejillas -->
+          <ellipse cx="40" cy="66" rx="4.5" ry="2.6" fill="${m.accent}" opacity="0.28"/>
+          <ellipse cx="80" cy="66" rx="4.5" ry="2.6" fill="${m.accent}" opacity="0.28"/>
         </svg>
       `;
     }
 
-    function initMonkeyBackground() {
-      const tile = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><g opacity="0.14"><circle cx="42" cy="40" r="16" fill="#b48a4e"/><text x="108" y="42" font-size="22" font-weight="900" fill="#c9a85c">?</text><circle cx="118" cy="116" r="16" fill="#b48a4e"/><text x="26" y="132" font-size="22" font-weight="900" fill="#c9a85c">¿</text></g></svg>`);
-      document.body.style.backgroundImage = `url("data:image/svg+xml,${tile}")`;
-      document.body.style.backgroundSize = '160px 160px';
+    function navigateTo(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      if (screenId === 'screen-avatars') renderAvatarsScreen();
+      if (screenId === 'screen-setup') renderSetupScreen();
+      if (screenId === 'screen-room-lobby') renderRoomLobby();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    let soundEnabled = true;
-    let audioCtx = null;
-    function ensureAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+    /* =========================================================================
+       SONIDO (WEB AUDIO API)
+       ========================================================================= */
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateHeaderUI();
+      showToast(state.soundEnabled ? 'Sonido activado' : 'Sonido silenciado');
     }
-    function playTone(freq, dur = 0.08, type = 'sine', vol = 0.08) {
-      if (!soundEnabled) return;
+
+    function playTone(freq = 440, duration = 0.14, type = 'sine') {
+      if (!state.soundEnabled) return;
       try {
-        ensureAudio();
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.value = vol;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
-        osc.stop(audioCtx.currentTime + dur);
-      } catch (e) {}
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
     }
-    const SFX = {
-      click: () => playTone(520, 0.06, 'triangle', 0.06),
-      correct: () => { playTone(523, 0.09); setTimeout(() => playTone(784, 0.14), 80); },
-      wrong: () => playTone(190, 0.18, 'sawtooth', 0.06),
-      turn: () => playTone(440, 0.08, 'sine', 0.06)
-    };
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Sonido' : '🔇 Silencio';
-      if (soundEnabled) SFX.click();
-    }
+
     function playPaolaFartSound() {
+      if (!state.soundEnabled) {
+        showToast('Activa el sonido para escuchar');
+        return;
+      }
       try {
-        ensureAudio();
-        const now = audioCtx.currentTime;
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(145, now);
-        osc.frequency.exponentialRampToValueAtTime(52, now + 0.34);
-        gain.gain.setValueAtTime(0.22, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+        osc.frequency.setValueAtTime(145, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(52, audioCtx.currentTime + 0.36);
+        gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.4);
-      } catch (e) {}
-      showToast('💨 ¡Pfffrrt!');
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.39);
+      } catch {}
+      showToast('¡Cállate el hocico, Paola! 🐒');
     }
 
-    const DATA = {
-      verdad: {
-        Normal: {
-          verdades: ["¿Cuál es el último mensaje que enviaste y te dio pena?", "¿Qué hábito malo has intentado dejar?", "¿Qué película te aburre aunque a todos les guste?"],
-          retos: ["Haz una imitación de 20 segundos de alguien del grupo.", "Habla con acento extranjero durante 2 turnos.", "Cuenta una anécdota vergonzosa."]
-        },
-        Picante: {
-          verdades: ["¿Quién de este grupo te parece más atractivo/a?", "¿Cuál ha sido tu cita más arriesgada?", "¿Has fingido que te gusta un regalo?"],
-          retos: ["Dale un cumplido muy intenso a la persona de tu derecha.", "Lee tu último mensaje enviado en voz alta.", "Baila 15 segundos sin música."]
-        },
-        Fiesta: {
-          verdades: ["¿Cuál es tu peor resaca o anécdota de fiesta?", "¿A quién llamarías a las 3 AM?", "¿Qué canción bailas a escondidas?"],
-          retos: ["Cambia de lugar con alguien por 2 rondas.", "Haz un brindis épico de 10 segundos.", "Imita a un DJ."]
-        },
-        Insano: {
-          verdades: ["Confiesa tu fantasía más atrevida sin censura.", "¿Cuál ha sido tu peor cita?", "Muestra tu última foto graciosa de galería."],
-          retos: ["Haz 10 sentadillas mientras dices el abecedario.", "Dile un piropo exagerado a quien elijas.", "Pide un reto libre al grupo."]
-        }
-      },
-      prefieres: {
-        Mixto: {
-          Normal: [["No usar redes sociales", "No ver películas ni series"], ["Volar lento", "Ser invisible 5 min al día"], ["Solo pizza 1 mes", "Solo tacos 1 mes"]],
-          Insano: [["Ver tu historial completo", "Leer tus chats de madrugada"], ["Solo 2 min de diversión", "Sin preliminares nunca más"], ["Trío en fiesta", "Ex tóxico de vuelta"]]
-        },
-        Relaciones: {
-          Normal: [["Pareja celosa", "Pareja indiferente"], ["Olvidar aniversario", "Olvidar cumpleaños de tu mejor amigo"]],
-          Insano: [["Descubrir un secreto", "Que descubran el tuyo"], ["Cita a ciegas extrema", "Confesión sin filtro"]]
-        },
-        Juegos: {
-          Normal: [["Ganar siempre solo", "Perder siempre con amigos"], ["Solo retro", "Solo mesa"]],
-          Insano: [["Reto extremo", "Prenda en juego"], ["Audio vergonzoso", "Galería abierta 1 min"]]
-        },
-        Normal: {
-          Normal: [["Vivir en la playa", "Cabaña en la montaña"], ["Dinero ilimitado", "Salud 100 años"]],
-          Insano: [["Vida salvaje sin límites", "Vida tranquila sin sorpresas"], ["Verdad absoluta", "Mentira perfecta"]]
-        }
-      },
-      quiz: {
-        Famosos: [{ q: "¿Quién pintó 'La noche estrellada'?", opts: ["Picasso", "Van Gogh", "Monet", "Dalí"], a: 1 }],
-        Fútbol: [{ q: "¿Quién ganó el Mundial 2022?", opts: ["Francia", "Brasil", "Argentina", "Croacia"], a: 2 }],
-        Historia: [{ q: "¿En qué año cayó el Muro de Berlín?", opts: ["1985", "1989", "1991", "1993"], a: 1 }]
-      },
-      ahorcado: [
-        { w: "MARIPOSA", h: "Insecto con alas" },
-        { w: "CHOCOLATE", h: "Dulce de cacao" },
-        { w: "ASTRONAUTA", h: "Viaja al espacio" }
-      ],
-      impostor: [
-        { word: "Playa", hint: "Arena y olas" },
-        { word: "Cine", hint: "Palomitas" }
-      ],
-      subasta: {
-        Interior: ["Sala de cine en casa", "Sillón reclinable", "Cafetera pro"],
-        Exterior: ["Asador de carbón", "Alberca inflable", "Bicicleta eléctrica"],
-        Parques: ["Picnic gourmet", "Dron 4K", "Kit camping"],
-        "Tienda/Restaurante": ["Tarjeta $100", "Buffet ilimitado", "Cena de chef"]
-      },
-      conocen: {
-        Normal: ["¿Cuál es su comida favorita?", "¿Playa o montaña?"],
-        Pareja: ["¿Dónde fue su mejor cita?", "¿Quién pide perdón primero?"],
-        Insano: ["¿Cuál es su fantasía más atrevida?", "¿Qué secreto no ha contado?"]
+    function updateHeaderUI() {
+      const sub = state.subaccounts[state.activeSubaccountIndex];
+      document.getElementById('nav-brand-logo').innerHTML = renderMonkeySVG(3, 3, 32);
+      document.getElementById('hero-mascot-wrap').innerHTML = renderMonkeySVG(sub.monkeyId, sub.colorId, 180);
+      document.getElementById('nav-active-avatar').innerHTML = renderMonkeySVG(sub.monkeyId, sub.colorId, 20);
+      document.getElementById('nav-active-name').textContent = sub.name;
+      document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊 Sonido' : '🔇 Silencio';
+      document.getElementById('nav-friends-badge').textContent = state.friends.length + (state.friendRequests ? state.friendRequests.length : 0);
+
+      const accBtn = document.getElementById('btn-account-auth');
+      accBtn.textContent = state.account ? `@${state.account.username}` : 'Cuenta / En línea';
+
+      const roomBar = document.getElementById('online-room-bar');
+      if (state.roomCode) {
+        roomBar.classList.remove('hidden');
+        document.getElementById('room-code-label').textContent = state.roomCode;
+        const pCount = (state.roomPlayers && state.roomPlayers.length) ? state.roomPlayers.length : state.setup.playersCount;
+        document.getElementById('room-players-label').textContent = `${pCount} / 10 conectados`;
+      } else {
+        roomBar.classList.add('hidden');
       }
-    };
-    DATA.quiz.Mixto = [...DATA.quiz.Famosos, ...DATA.quiz.Fútbol, ...DATA.quiz.Historia];
-
-    function createDefaultSubaccounts() {
-      return Array.from({ length: 10 }, (_, i) => ({
-        slot: i,
-        name: `Jugador ${i + 1}`,
-        monkeyId: MONKEYS[i % MONKEYS.length].id,
-        colorId: COLORS[i % COLORS.length].id
-      }));
     }
 
-    const state = {
-      subaccounts: createDefaultSubaccounts(),
-      activeSubIndex: 0,
-      editingSubIndex: 0,
-      get profile() { return this.subaccounts[this.activeSubIndex]; },
-      currentGame: 'quiz',
-      players: [],
-      setupConfig: {
-        quizTheme: 'Mixto',
-        verdadMode: 'Normal',
-        conocenMode: 'Normal',
-        theme: 'Mixto',
-        prefieresIntensity: 'Normal',
-        subastaCategory: 'Interior',
-        subastaBankroll: 100,
-        hangmanMode: 'grupo'
-      },
-      runtime: {}
-    };
-
-    const GAME_META = {
-      quiz: { title: 'Quiz Cultura General', icon: '🧠', badge: '2-10 Jugadores', sub: 'Famosos · Fútbol · Historia · Mixto', min: 2, btnColor: 'bg-blue-600 hover:bg-blue-700' },
-      verdad: { title: 'Verdad o Reto', icon: '🎲', badge: 'Mín. 3 Jugadores', sub: 'Normal · Picante · Fiesta · Insano', min: 3, btnColor: 'bg-rose-600 hover:bg-rose-700' },
-      ahorcado: { title: 'El Ahorcado', icon: '🪢', badge: '2-10 Jugadores', sub: 'Grupo o Tú eliges la palabra · Cuerda café', min: 2, btnColor: 'bg-emerald-600 hover:bg-emerald-700' },
-      impostor: { title: 'El Impostor', icon: '🕵️', badge: 'Mín. 3 Jugadores', sub: 'Sin tiempo · Infinito · Con pistas', min: 3, btnColor: 'bg-indigo-700 hover:bg-indigo-800' },
-      prefieres: { title: '¿Qué Prefieres?', icon: '⚖️', badge: '1-10 Jugadores', sub: 'Mixto · Relaciones · Juegos · Normal (e Insano +18)', min: 1, btnColor: 'bg-purple-600 hover:bg-purple-700' },
-      subasta: { title: 'Subasta $20·$50·$100', icon: '🏷️', badge: 'Mín. 2 Jugadores', sub: 'Interior · Exterior · Parques · Tienda/Restaurante', min: 2, btnColor: 'bg-amber-600 hover:bg-amber-700' },
-      conocen: { title: '¿Qué tan bien se conocen?', icon: '💜', badge: '2-10 Jugadores', sub: 'Normal · Pareja · Insano (+18) · +1 / -1', min: 2, btnColor: 'bg-sky-600 hover:bg-sky-700' }
-    };
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0', 'pointer-events-none');
-      t.classList.add('opacity-100');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        t.classList.add('opacity-0', 'pointer-events-none');
-        t.classList.remove('opacity-100');
-      }, 2400);
-    }
-
-    function syncHeaderProfile() {
-      const p = state.profile;
-      document.getElementById('nav-active-avatar').innerHTML = getMonkeySVG(p.monkeyId, 'w-5 h-5');
-      document.getElementById('nav-active-name').textContent = p.name;
-    }
-
-    function navigateTo(screenId) {
-      SFX.click();
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(screenId)?.classList.add('active');
-      if (screenId === 'screen-avatars') {
-        state.editingSubIndex = state.activeSubIndex;
-        renderAvatarEditor();
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
+    /* =========================================================================
+       SUBCUENTAS, AVATARES Y COLORES
+       ========================================================================= */
     function openSubaccountModal() {
-      SFX.click();
       const grid = document.getElementById('subaccounts-modal-grid');
-      grid.innerHTML = state.subaccounts.map((sub, idx) => {
-        const active = idx === state.activeSubIndex;
-        return `<button onclick="selectSubaccount(${idx})" class="flex items-center gap-3 p-3 rounded-2xl border-2 text-left ${active ? 'border-blue-600 bg-blue-50' : 'border-slate-200 hover:bg-slate-50'}">
-          <div style="background-color:${getColorHex(sub.colorId)}" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0">${getMonkeySVG(sub.monkeyId, 'w-9 h-9')}</div>
-          <div class="flex-1 min-w-0"><div class="font-black text-sm text-slate-900 truncate">${sub.name}</div><div class="text-[11px] text-slate-500 font-semibold">${getMonkeyName(sub.monkeyId)} · ${getColorName(sub.colorId)}</div></div>
-        </button>`;
+      grid.innerHTML = state.subaccounts.map((sub, i) => {
+        const active = i === state.activeSubaccountIndex;
+        return `
+          <button onclick="selectSubaccount(${i})" class="flex items-center gap-3 p-3 rounded-2xl border text-left transition ${active ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-200' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+            <div class="shrink-0">${renderMonkeySVG(sub.monkeyId, sub.colorId, 44)}</div>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(sub.name)}</div>
+              <div class="text-[11px] font-semibold text-slate-500">Subcuenta ${i + 1} · ${MONKEYS[sub.monkeyId].name}</div>
+            </div>
+            ${active ? '<span class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black">Activa</span>' : ''}
+          </button>
+        `;
       }).join('');
-      const m = document.getElementById('modal-subaccounts');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closeSubaccountModal() {
-      const m = document.getElementById('modal-subaccounts');
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-    function selectSubaccount(idx) {
-      state.activeSubIndex = idx;
-      syncHeaderProfile();
-      closeSubaccountModal();
-      showToast(`Subcuenta activa: ${state.profile.name}`);
+      const modal = document.getElementById('modal-subaccounts');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
 
-    function renderAvatarEditor() {
-      const sub = state.subaccounts[state.editingSubIndex];
-      document.getElementById('avatar-subaccount-pills').innerHTML = state.subaccounts.map((s, idx) => `
-        <button onclick="state.editingSubIndex=${idx};renderAvatarEditor()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 ${idx === state.editingSubIndex ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-600'}">#${idx + 1} ${s.name}</button>
-      `).join('');
-      document.getElementById('preview-slot-label').textContent = `VISTA PREVIA · SUBCUENTA ${state.editingSubIndex + 1}`;
-      const pBox = document.getElementById('preview-avatar-box');
-      pBox.style.backgroundColor = getColorHex(sub.colorId);
-      pBox.innerHTML = getMonkeySVG(sub.monkeyId, 'w-16 h-16');
-      document.getElementById('avatar-name-input').value = sub.name;
-      document.getElementById('preview-meta').textContent = `Chango ${getMonkeyName(sub.monkeyId)} · ${getColorName(sub.colorId)}`;
-      document.getElementById('monkeys-grid').innerHTML = MONKEYS.map(m => `
-        <button onclick="state.subaccounts[${state.editingSubIndex}].monkeyId='${m.id}';renderAvatarEditor();syncHeaderProfile()" class="p-3 rounded-2xl border-2 flex flex-col items-center gap-1 ${sub.monkeyId === m.id ? 'border-blue-600 bg-blue-50' : 'border-slate-200 bg-white'}">
-          ${getMonkeySVG(m.id, 'w-12 h-12')}<span class="text-xs font-extrabold text-slate-700">${m.name}</span>
+    function closeSubaccountModal() {
+      const modal = document.getElementById('modal-subaccounts');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectSubaccount(i) {
+      state.activeSubaccountIndex = i;
+      state.editingSubaccountIndex = i;
+      saveState();
+      updateHeaderUI();
+      closeSubaccountModal();
+      showToast(`Usando ${state.subaccounts[i].name}`);
+    }
+
+    function renderAvatarsScreen() {
+      const idx = state.editingSubaccountIndex;
+      const sub = state.subaccounts[idx];
+
+      document.getElementById('avatar-subaccount-pills').innerHTML = state.subaccounts.map((s, i) => `
+        <button onclick="setEditingSubaccount(${i})" class="px-3 py-1.5 rounded-xl text-xs font-black border transition ${i === idx ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
+          #${i + 1} ${escapeHtml(s.name)}
         </button>
       `).join('');
+
+      document.getElementById('preview-slot-label').textContent = `VISTA PREVIA · SUBCUENTA ${idx + 1}`;
+      document.getElementById('avatar-name-input').value = sub.name;
+      const col = COLORS[sub.colorId];
+      const mon = MONKEYS[sub.monkeyId];
+      document.getElementById('preview-avatar-box').style.backgroundColor = `${col.hex}26`;
+      document.getElementById('preview-avatar-box').innerHTML = renderMonkeySVG(sub.monkeyId, sub.colorId, 64);
+      document.getElementById('preview-meta').textContent = `${mon.name} · ${col.name}`;
+
+      document.getElementById('monkeys-grid').innerHTML = MONKEYS.map(m => `
+        <button onclick="setMonkey(${m.id})" class="p-2.5 rounded-2xl border flex flex-col items-center gap-1.5 transition ${m.id === sub.monkeyId ? 'bg-amber-50 border-amber-400 ring-2 ring-amber-200' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+          ${renderMonkeySVG(m.id, sub.colorId, 48)}
+          <span class="text-[11px] font-extrabold text-slate-700 text-center leading-tight">${m.name}</span>
+        </button>
+      `).join('');
+
       document.getElementById('colors-grid').innerHTML = COLORS.map(c => `
-        <button onclick="state.subaccounts[${state.editingSubIndex}].colorId='${c.id}';renderAvatarEditor();syncHeaderProfile()" style="background-color:${c.hex}" class="py-2.5 px-3 rounded-xl text-white font-extrabold text-xs">${c.name}</button>
+        <button onclick="setColor(${c.id})" class="p-2.5 rounded-2xl border flex items-center gap-2 transition ${c.id === sub.colorId ? 'bg-slate-900 text-white border-slate-900' : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'}">
+          <span class="w-5 h-5 rounded-full shrink-0 border border-black/15" style="background:${c.hex}"></span>
+          <span class="text-xs font-extrabold truncate">${c.name}</span>
+        </button>
       `).join('');
     }
+
+    function setEditingSubaccount(i) {
+      state.editingSubaccountIndex = i;
+      saveState();
+      renderAvatarsScreen();
+    }
+
     function onAvatarNameChange(val) {
-      state.subaccounts[state.editingSubIndex].name = val.trim() || `Jugador ${state.editingSubIndex + 1}`;
-      syncHeaderProfile();
+      state.subaccounts[state.editingSubaccountIndex].name = val.slice(0, 20);
+      saveState();
+      updateHeaderUI();
     }
+
+    function setMonkey(id) {
+      state.subaccounts[state.editingSubaccountIndex].monkeyId = id;
+      saveState();
+      renderAvatarsScreen();
+      updateHeaderUI();
+    }
+
+    function setColor(id) {
+      state.subaccounts[state.editingSubaccountIndex].colorId = id;
+      saveState();
+      renderAvatarsScreen();
+      updateHeaderUI();
+    }
+
     function saveActiveSubaccountChanges() {
-      state.activeSubIndex = state.editingSubIndex;
-      syncHeaderProfile();
-      showToast('Guardado');
+      const sub = state.subaccounts[state.editingSubaccountIndex];
+      if (!sub.name.trim()) sub.name = `Jugador ${state.editingSubaccountIndex + 1}`;
+      state.activeSubaccountIndex = state.editingSubaccountIndex;
+      saveState();
+      updateHeaderUI();
+      showToast('Subcuenta guardada');
     }
 
-    function createDefaultPlayers(count) {
-      const bankroll = state.setupConfig.subastaBankroll || 100;
-      return Array.from({ length: count }, (_, i) => {
-        const s = i === 0 ? state.profile : state.subaccounts[i % state.subaccounts.length];
-        return { name: s.name, monkeyId: s.monkeyId, colorId: s.colorId, score: 0, money: bankroll };
+    /* =========================================================================
+       MODALES: CUENTA, AMIGOS Y SALAS (6 DÍGITOS)
+       ========================================================================= */
+    function openAccountModal() {
+      syncAccountModalUI();
+      const modal = document.getElementById('modal-account');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAccountModal() {
+      const modal = document.getElementById('modal-account');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchAuthTab(mode) {
+      state.authTab = mode;
+      syncAccountModalUI();
+    }
+
+    function syncAccountModalUI() {
+      const panel = document.getElementById('account-logged-panel');
+      if (state.account) {
+        panel.classList.remove('hidden');
+        document.getElementById('acc-display-username').textContent = `@${state.account.username}`;
+        document.getElementById('acc-display-email').textContent = state.account.email;
+      } else {
+        panel.classList.add('hidden');
+      }
+
+      const isReg = state.authTab === 'register';
+      document.getElementById('tab-login').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm ${!isReg ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
+      document.getElementById('tab-register').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm ${isReg ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
+      document.getElementById('auth-username-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Crear cuenta' : 'Entrar en línea';
+    }
+
+    function submitAccountAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const rawUser = document.getElementById('auth-username').value.trim();
+      const username = (rawUser || email.split('@')[0] || 'jugador').replace(/[^a-zA-Z0-9_]/g, '').toLowerCase() || 'jugador';
+      state.account = { username, email };
+      saveState();
+      updateHeaderUI();
+      syncAccountModalUI();
+      showToast(`Sesión iniciada como @${username}`);
+    }
+
+    function logoutOnlineAccount() {
+      state.account = null;
+      saveState();
+      updateHeaderUI();
+      syncAccountModalUI();
+      showToast('Sesión cerrada');
+    }
+
+    function openFriendsModal() {
+      switchFriendsTab(state.friendsTab || 'list');
+      const modal = document.getElementById('modal-friends');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFriendsModal() {
+      const modal = document.getElementById('modal-friends');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchFriendsTab(tab) {
+      state.friendsTab = tab;
+      const isList = tab === 'list';
+      document.getElementById('friends-tab-list').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm transition ${isList ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+      document.getElementById('friends-tab-requests').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm transition ${!isList ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'}`;
+      document.getElementById('friends-panel-list').classList.toggle('hidden', !isList);
+      document.getElementById('friends-panel-requests').classList.toggle('hidden', isList);
+      document.getElementById('friends-tab-count').textContent = state.friends.length;
+      document.getElementById('friends-req-count').textContent = (state.friendRequests || []).length;
+      renderFriendsList();
+      renderFriendRequests();
+    }
+
+    function addFriendByQuery() {
+      const input = document.getElementById('friend-search-input');
+      const name = input.value.trim().toLowerCase().replace(/^@/, '');
+      if (!name) return showToast('Escribe un usuario');
+      if (state.friends.includes(name)) return showToast('Ya está en tu lista');
+      state.friends.push(name);
+      saveState();
+      updateHeaderUI();
+      input.value = '';
+      switchFriendsTab('list');
+      showToast(`Agregaste a @${name}`);
+    }
+
+    function acceptFriendRequest(name) {
+      state.friendRequests = (state.friendRequests || []).filter(r => r !== name);
+      if (!state.friends.includes(name)) state.friends.push(name);
+      saveState();
+      updateHeaderUI();
+      switchFriendsTab('requests');
+      showToast(`Ahora @${name} es tu amigo`);
+    }
+
+    function rejectFriendRequest(name) {
+      state.friendRequests = (state.friendRequests || []).filter(r => r !== name);
+      saveState();
+      updateHeaderUI();
+      switchFriendsTab('requests');
+      showToast(`Solicitud de @${name} rechazada`);
+    }
+
+    function renderFriendRequests() {
+      const grid = document.getElementById('friends-requests-grid');
+      const reqs = state.friendRequests || [];
+      if (!reqs.length) {
+        grid.innerHTML = '<div class="text-sm text-slate-500 font-semibold py-4 text-center">No tienes solicitudes pendientes.</div>';
+        return;
+      }
+      grid.innerHTML = reqs.map((r, i) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="flex items-center gap-2.5">
+            ${renderMonkeySVG((i + 4) % MONKEYS.length, (i * 3 + 1) % COLORS.length, 36)}
+            <div>
+              <div class="text-sm font-black text-slate-900">@${escapeHtml(r)}</div>
+              <div class="text-[11px] font-semibold text-amber-700">Quiere ser tu amigo</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="acceptFriendRequest('${escapeHtml(r)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Aceptar</button>
+            <button onclick="rejectFriendRequest('${escapeHtml(r)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeFriend(name) {
+      state.friends = state.friends.filter(f => f !== name);
+      saveState();
+      updateHeaderUI();
+      renderFriendsList();
+    }
+
+    function inviteFriendToRoom(name) {
+      if (!state.roomCode) createOnlineRoom(false);
+      if (state.roomPlayers.length >= 10) return showToast('La sala ya está llena (máx. 10)');
+      if (!state.roomPlayers.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+        state.roomPlayers.push({
+          name: `@${name}`,
+          monkeyId: Math.floor(Math.random() * MONKEYS.length),
+          colorId: Math.floor(Math.random() * COLORS.length),
+          host: false
+        });
+        state.setup.playersCount = Math.min(10, state.roomPlayers.length);
+        state.setup.playerNames = state.roomPlayers.map(p => p.name);
+        saveState();
+        updateHeaderUI();
+        if (document.getElementById('screen-room-lobby').classList.contains('active')) renderRoomLobby();
+      }
+      showToast(`@${name} se unió a la sala ${state.roomCode} (${state.roomPlayers.length}/10)`);
+    }
+
+    function closeFriendsModal() {
+      const modal = document.getElementById('modal-friends');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addFriendByQuery() {
+      const input = document.getElementById('friend-search-input');
+      const name = input.value.trim().toLowerCase().replace(/^@/, '');
+      if (!name) return showToast('Escribe un usuario');
+      if (state.friends.includes(name)) return showToast('Ya está en tu lista');
+      state.friends.push(name);
+      saveState();
+      updateHeaderUI();
+      input.value = '';
+      renderFriendsList();
+      showToast(`Agregaste a @${name}`);
+    }
+
+    function removeFriend(name) {
+      state.friends = state.friends.filter(f => f !== name);
+      saveState();
+      updateHeaderUI();
+      renderFriendsList();
+    }
+
+    function inviteFriendToRoom(name) {
+      if (!state.roomCode) createOnlineRoom(false);
+      showToast(`Invitación enviada a @${name} (Sala ${state.roomCode})`);
+    }
+
+    function renderFriendsList() {
+      const grid = document.getElementById('friends-list-grid');
+      if (!state.friends.length) {
+        grid.innerHTML = '<div class="text-sm text-slate-500 font-semibold py-4 text-center">Aún no tienes amigos agregados.</div>';
+        return;
+      }
+      grid.innerHTML = state.friends.map((f, i) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            ${renderMonkeySVG(i % MONKEYS.length, (i * 2) % COLORS.length, 36)}
+            <div>
+              <div class="text-sm font-black text-slate-900">@${escapeHtml(f)}</div>
+              <div class="text-[11px] font-semibold text-emerald-600">En línea</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="inviteFriendToRoom('${escapeHtml(f)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Invitar</button>
+            <button onclick="removeFriend('${escapeHtml(f)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRoomsModal() {
+      const box = document.getElementById('created-room-code-box');
+      if (state.roomCode) {
+        box.classList.remove('hidden');
+        document.getElementById('created-room-code-text').textContent = state.roomCode;
+      } else {
+        box.classList.add('hidden');
+      }
+      const modal = document.getElementById('modal-rooms');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRoomsModal() {
+      const modal = document.getElementById('modal-rooms');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderRoomLobby() {
+      const code = state.roomCode || 'FBANEW';
+      document.getElementById('lobby-room-code').textContent = code;
+
+      if (!state.roomPlayers || !state.roomPlayers.length) {
+        const sub = state.subaccounts[state.activeSubaccountIndex];
+        state.roomPlayers = [{
+          name: state.account ? `@${state.account.username}` : sub.name,
+          monkeyId: sub.monkeyId,
+          colorId: sub.colorId,
+          host: true
+        }];
+      }
+
+      const players = state.roomPlayers.slice(0, 10);
+      document.getElementById('lobby-players-count').textContent = `${players.length} / 10`;
+
+      const slots = Array.from({ length: 10 }, (_, i) => {
+        const p = players[i];
+        if (p) {
+          return `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+              ${renderMonkeySVG(p.monkeyId, p.colorId, 38)}
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[10px] font-bold text-emerald-600">${p.host ? 'Anfitrión' : 'En sala'}</div>
+              </div>
+              ${!p.host ? `<button onclick="kickRoomPlayer(${i})" class="text-[10px] font-black text-rose-500 hover:text-rose-700" title="Quitar">✕</button>` : ''}
+            </div>
+          `;
+        }
+        return `
+          <div class="p-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/40 flex items-center justify-center text-[11px] font-bold text-slate-400 min-h-[64px]">
+            Espacio ${i + 1} libre
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('lobby-players-grid').innerHTML = slots;
+
+      const gameStyles = {
+        quiz: 'from-blue-600 to-blue-700',
+        verdad: 'from-rose-500 to-red-600',
+        ahorcado: 'from-emerald-600 to-teal-700',
+        impostor: 'from-slate-700 to-indigo-900',
+        prefieres: 'from-purple-600 to-violet-700',
+        subasta: 'from-amber-500 to-emerald-600',
+        conocen: 'from-sky-500 via-blue-600 to-indigo-600'
+      };
+
+      document.getElementById('lobby-games-grid').innerHTML = Object.entries(GAMES_META).map(([key, meta]) => `
+        <button onclick="selectGame('${key}')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br ${gameStyles[key] || 'from-slate-700 to-slate-900'} shadow-md">
+          <div class="flex items-start justify-between mb-2">
+            <span class="text-2xl">${meta.icon}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">${meta.badge}</span>
+          </div>
+          <div class="font-black text-base leading-tight">${meta.title}</div>
+          <div class="text-xs text-white/85 font-semibold mt-1">${meta.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    function addSimulatedRoomPlayer() {
+      if (!state.roomPlayers) state.roomPlayers = [];
+      if (state.roomPlayers.length >= 10) return showToast('Máximo 10 jugadores por sala');
+      const idx = state.roomPlayers.length;
+      const sub = state.subaccounts[idx % 10];
+      state.roomPlayers.push({
+        name: `Invitado ${idx + 1}`,
+        monkeyId: sub.monkeyId,
+        colorId: sub.colorId,
+        host: false
       });
+      state.setup.playersCount = state.roomPlayers.length;
+      state.setup.playerNames = state.roomPlayers.map(p => p.name);
+      saveState();
+      updateHeaderUI();
+      renderRoomLobby();
     }
 
-    function selectGame(g) {
-      SFX.click();
-      state.currentGame = g;
-      const meta = GAME_META[g];
-      state.players = createDefaultPlayers(Math.max(meta.min, g === 'prefieres' ? 1 : 3));
+    function kickRoomPlayer(i) {
+      if (!state.roomPlayers || i <= 0) return;
+      state.roomPlayers.splice(i, 1);
+      state.setup.playersCount = Math.max(1, state.roomPlayers.length);
+      state.setup.playerNames = state.roomPlayers.map(p => p.name);
+      saveState();
+      updateHeaderUI();
+      renderRoomLobby();
+    }
+
+    function createOnlineRoom(showBox = true) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+      state.roomCode = code;
+      const sub = state.subaccounts[state.activeSubaccountIndex];
+      state.roomPlayers = [{
+        name: state.account ? `@${state.account.username}` : sub.name,
+        monkeyId: sub.monkeyId,
+        colorId: sub.colorId,
+        host: true
+      }];
+      state.setup.playersCount = 1;
+      state.setup.playerNames = [state.roomPlayers[0].name];
+      saveState();
+      updateHeaderUI();
+      if (showBox) {
+        document.getElementById('created-room-code-box').classList.remove('hidden');
+        document.getElementById('created-room-code-text').textContent = code;
+      }
+      showToast(`Sala creada: ${code}`);
+      closeRoomsModal();
+      navigateTo('screen-room-lobby');
+    }
+
+    function joinOnlineRoom(rawCode) {
+      const code = String(rawCode || '').trim().toUpperCase();
+      if (code.length < 4) return showToast('Ingresa un código válido');
+      state.roomCode = code.slice(0, 6);
+      const sub = state.subaccounts[state.activeSubaccountIndex];
+      state.roomPlayers = [{
+        name: state.account ? `@${state.account.username}` : sub.name,
+        monkeyId: sub.monkeyId,
+        colorId: sub.colorId,
+        host: true
+      }];
+      state.setup.playersCount = 1;
+      state.setup.playerNames = [state.roomPlayers[0].name];
+      saveState();
+      updateHeaderUI();
+      closeRoomsModal();
+      showToast(`Te uniste a la sala ${state.roomCode}`);
+      navigateTo('screen-room-lobby');
+    }
+
+    function leaveOnlineRoom() {
+      state.roomCode = null;
+      saveState();
+      updateHeaderUI();
+      showToast('Saliste de la sala');
+    }
+
+    function copyRoomCode() {
+      if (!state.roomCode) return;
+      try {
+        navigator.clipboard?.writeText(state.roomCode);
+      } catch {}
+      showToast(`Código ${state.roomCode} copiado`);
+    }
+
+    /* =========================================================================
+       CONFIGURACIÓN Y MOTOR DE LOS 7 JUEGOS
+       ========================================================================= */
+    function selectGame(gameKey) {
+      state.currentGame = gameKey;
+      const minP = GAMES_META[gameKey].minPlayers;
+      if (state.setup.playersCount < minP) {
+        state.setup.playersCount = minP;
+      }
+      saveState();
+      navigateTo('screen-setup');
+    }
+
+    function renderSetupScreen() {
+      const meta = GAMES_META[state.currentGame];
       document.getElementById('setup-icon').textContent = meta.icon;
       document.getElementById('setup-title').textContent = meta.title;
       document.getElementById('setup-badge').textContent = meta.badge;
       document.getElementById('setup-sub').textContent = meta.sub;
-      const btn = document.getElementById('btn-start-game');
-      btn.className = `w-full sm:w-auto px-8 py-3.5 rounded-2xl text-white font-black text-base shadow-lg transition active:scale-95 ${meta.btnColor}`;
-      btn.textContent = `¡Jugar ${meta.title}!`;
-      renderSetupOptions();
-      renderSetupPlayers();
-      navigateTo('screen-setup');
-    }
-    window.__selectGameImpl = selectGame;
-    function renderSetupOptions() {
-      const g = state.currentGame;
-      const wrap = document.getElementById('setup-options');
-      if (g === 'verdad') {
-        wrap.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">${['Normal', 'Picante', 'Fiesta', 'Insano'].map(m => `<button onclick="state.setupConfig.verdadMode='${m}';renderSetupOptions()" class="py-3 px-4 rounded-xl border-2 font-extrabold text-sm ${state.setupConfig.verdadMode === m ? 'border-rose-600 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50'}">${m}</button>`).join('')}</div>`;
-      } else if (g === 'prefieres') {
-        wrap.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${['Mixto', 'Relaciones', 'Juegos', 'Normal'].map(t => `<button onclick="state.setupConfig.theme='${t}';renderSetupOptions()" class="py-2.5 px-3 rounded-xl border-2 font-extrabold text-sm ${state.setupConfig.theme === t ? 'border-purple-600 bg-purple-50 text-purple-700' : 'border-slate-200 bg-slate-50'}">${t}</button>`).join('')}</div>`;
-      } else if (g === 'subasta') {
-        wrap.innerHTML = `<div class="flex flex-wrap gap-2">${[20, 50, 100].map(amt => `<button onclick="state.setupConfig.subastaBankroll=${amt};renderSetupOptions()" class="px-5 py-2.5 rounded-xl border-2 font-black text-sm ${state.setupConfig.subastaBankroll === amt ? 'border-emerald-600 bg-emerald-50 text-emerald-700' : 'border-slate-200 bg-slate-50'}">Dinero: $${amt}</button>`).join('')}</div>`;
+
+      const opts = document.getElementById('setup-options');
+      if (state.currentGame === 'verdad') {
+        const modes = ['Normal', 'Picante', 'Fiesta', 'Insano'];
+        opts.innerHTML = `
+          <div class="text-xs font-black uppercase text-slate-500 mb-2">Nivel de retos</div>
+          <div class="flex flex-wrap gap-2">
+            ${modes.map(m => `
+              <button onclick="setVerdadMode('${m}')" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border ${state.setup.verdadMode === m ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">${m}</button>
+            `).join('')}
+          </div>
+        `;
+      } else if (state.currentGame === 'conocen') {
+        opts.innerHTML = `
+          <div class="text-xs font-black uppercase text-slate-500 mb-2">Meta de puntos</div>
+          <div class="flex gap-2">
+            ${[5, 10, 15].map(g => `
+              <button onclick="setConocenGoal(${g})" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border ${state.setup.conocenGoal === g ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">${g} pts</button>
+            `).join('')}
+          </div>
+        `;
       } else {
-        wrap.innerHTML = '';
+        opts.innerHTML = '';
       }
+
+      renderSetupPlayers();
+    }
+
+    function setVerdadMode(m) {
+      state.setup.verdadMode = m;
+      saveState();
+      renderSetupScreen();
+    }
+
+    function setConocenGoal(g) {
+      state.setup.conocenGoal = g;
+      saveState();
+      renderSetupScreen();
     }
 
     function renderSetupPlayers() {
-      document.getElementById('setup-players-count').textContent = `Jugadores (${state.players.length}/10)`;
-      document.getElementById('setup-players-list').innerHTML = state.players.map((p, i) => `
-        <div class="flex items-center gap-3 p-2.5 rounded-2xl border border-slate-200 bg-slate-50">
-          <div style="background-color:${getColorHex(p.colorId)}" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">${getMonkeySVG(p.monkeyId, 'w-8 h-8')}</div>
-          <input type="text" value="${p.name}" oninput="state.players[${i}].name=this.value" class="flex-1 bg-transparent font-extrabold text-sm text-slate-800 focus:outline-none min-w-0" />
-        </div>
-      `).join('');
+      const count = state.setup.playersCount;
+      document.getElementById('setup-players-count').textContent = `Jugadores (${count}/10)`;
+      const list = document.getElementById('setup-players-list');
+      list.innerHTML = Array.from({ length: count }, (_, i) => {
+        const sub = state.subaccounts[i % state.subaccounts.length];
+        const name = state.setup.playerNames[i] || sub.name;
+        return `
+          <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="shrink-0">${renderMonkeySVG(sub.monkeyId, sub.colorId, 36)}</div>
+            <input type="text" maxlength="18" value="${escapeHtml(name)}" onchange="updatePlayerName(${i}, this.value)"
+              class="flex-1 bg-white px-3 py-1.5 rounded-xl border border-slate-200 text-sm font-bold text-slate-800 focus:outline-none focus:border-blue-500" />
+          </div>
+        `;
+      }).join('');
     }
+
+    function updatePlayerName(i, val) {
+      state.setup.playerNames[i] = val.trim() || `Jugador ${i + 1}`;
+      saveState();
+    }
+
     function addPlayer() {
-      if (state.players.length >= 10) return;
-      const s = state.subaccounts[state.players.length % state.subaccounts.length];
-      state.players.push({ name: s.name, monkeyId: s.monkeyId, colorId: s.colorId, score: 0, money: state.setupConfig.subastaBankroll || 100 });
-      renderSetupPlayers();
-    }
-    function removePlayer() {
-      const min = GAME_META[state.currentGame].min;
-      if (state.players.length <= min) { showToast(`Mínimo ${min} jugador(es).`); return; }
-      state.players.pop();
+      if (state.setup.playersCount >= 10) return showToast('Máximo 10 jugadores');
+      const idx = state.setup.playersCount;
+      state.setup.playerNames[idx] = state.subaccounts[idx % 10].name;
+      state.setup.playersCount++;
+      saveState();
       renderSetupPlayers();
     }
 
+    function removePlayer() {
+      const min = GAMES_META[state.currentGame].minPlayers;
+      if (state.setup.playersCount <= min) return showToast(`Mínimo ${min} jugadores`);
+      state.setup.playersCount--;
+      saveState();
+      renderSetupPlayers();
+    }
+
+    function stopGameAndSetup() {
+      clearInterval(gameRuntime.timer);
+      navigateTo('screen-setup');
+    }
+
     function startGame() {
-      SFX.turn();
-      const bankroll = state.setupConfig.subastaBankroll || 100;
-      state.players.forEach(p => { p.score = 0; p.money = bankroll; });
-      state.runtime = {
-        turn: 0, qIndex: 0, verdadChoice: null, usedLetters: [], wrongCount: 0,
-        bid: 0, bidStep: 1, bidder: 0, impostorIdx: Math.floor(Math.random() * state.players.length),
-        roleStage: 'handoff', roleViewerIdx: 0, votes: {}, voterIdx: 0, votedOutIdx: null
+      clearInterval(gameRuntime.timer);
+      const players = Array.from({ length: state.setup.playersCount }, (_, i) => ({
+        name: state.setup.playerNames[i] || `Jugador ${i + 1}`,
+        score: 0,
+        sub: state.subaccounts[i % 10]
+      }));
+
+      gameRuntime = {
+        game: state.currentGame,
+        players,
+        turn: 0,
+        qIndex: 0,
+        timerLeft: 10,
+        guessed: [],
+        wrong: 0,
+        wordObj: AHORCADO_WORDS[Math.floor(Math.random() * AHORCADO_WORDS.length)],
+        impostorIdx: Math.floor(Math.random() * players.length),
+        revealImpostor: false,
+        bidAmount: 20,
+        highestBid: 0,
+        highestBidder: null,
+        winner: null
       };
+
+      const meta = GAMES_META[state.currentGame];
+      document.getElementById('gp-icon').textContent = meta.icon;
+      document.getElementById('gp-title').textContent = meta.title;
+      document.getElementById('gp-meta').textContent = meta.sub;
+
       navigateTo('screen-gameplay');
       renderGameplay();
     }
 
-    function renderGameplay() {
-      const g = state.currentGame;
-      const meta = GAME_META[g];
-      document.getElementById('gp-icon').textContent = meta.icon;
-      document.getElementById('gp-title').textContent = meta.title;
-      document.getElementById('gp-meta').textContent = meta.sub;
-      if (g === 'verdad') renderVerdad();
-      else if (g === 'prefieres') renderPrefieres();
-      else if (g === 'ahorcado') renderAhorcado();
-      else if (g === 'subasta') renderSubasta();
-      else if (g === 'impostor') renderImpostor();
-      else if (g === 'conocen') renderConocen();
-      else renderQuiz();
-    }
-
     function renderScoreboard() {
-      document.getElementById('gp-scoreboard').innerHTML = `<div class="flex flex-wrap gap-2">${state.players.map(p => `<div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold">${p.name}: <span class="text-blue-600">${p.score} pts</span></div>`).join('')}</div>`;
+      const el = document.getElementById('gp-scoreboard');
+      el.innerHTML = `
+        <div class="text-xs font-black uppercase text-slate-400 mb-2.5">Marcador</div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
+          ${gameRuntime.players.map((p, i) => `
+            <div class="p-2.5 rounded-2xl border ${i === gameRuntime.turn ? 'bg-amber-50 border-amber-300' : 'bg-slate-50 border-slate-200'} flex items-center gap-2">
+              <div class="shrink-0">${renderMonkeySVG(p.sub.monkeyId, p.sub.colorId, 28)}</div>
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(p.name)}</div>
+                <div class="text-sm font-black text-blue-600">${p.score} pts</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
-    function renderQuiz() {
-      const pool = DATA.quiz[state.setupConfig.quizTheme] || DATA.quiz.Mixto;
-      const item = pool[state.runtime.qIndex % pool.length];
-      const pIdx = state.runtime.turn % state.players.length;
-      document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-2xl mx-auto"><div class="font-black text-xl mb-4">${state.players[pIdx].name}: ${item.q}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${item.opts.map((o, i) => `<button onclick="if(${i}=== ${item.a}){state.players[${pIdx}].score++;SFX.correct();}else{state.players[${pIdx}].score--;SFX.wrong();}state.runtime.qIndex++;state.runtime.turn++;renderQuiz()" class="py-3 px-4 rounded-2xl border-2 border-slate-200 hover:border-blue-500 font-bold">${o}</button>`).join('')}</div></div>`;
+    function renderGameplay() {
       renderScoreboard();
-    }
+      const body = document.getElementById('gp-body');
+      const current = gameRuntime.players[gameRuntime.turn];
 
-    function renderVerdad() {
-      const mode = DATA.verdad[state.setupConfig.verdadMode] || DATA.verdad.Normal;
-      const p = state.players[state.runtime.turn % state.players.length];
-      if (!state.runtime.verdadChoice) {
-        document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-xl mx-auto"><div class="text-xl font-black mb-4">Turno de ${p.name}</div><div class="grid grid-cols-2 gap-4"><button onclick="state.runtime.verdadChoice='verdades';renderVerdad()" class="py-6 rounded-3xl bg-blue-600 text-white font-black text-xl">🤔 Verdad</button><button onclick="state.runtime.verdadChoice='retos';renderVerdad()" class="py-6 rounded-3xl bg-rose-600 text-white font-black text-xl">🔥 Reto</button></div></div>`;
-      } else {
-        const list = mode[state.runtime.verdadChoice];
-        const text = list[state.runtime.qIndex % list.length];
-        document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-xl mx-auto"><div class="rounded-3xl p-8 bg-rose-50 border-2 border-rose-200 text-2xl font-black mb-5">${text}</div><button onclick="state.runtime.verdadChoice=null;state.runtime.qIndex++;state.runtime.turn++;renderVerdad()" class="px-8 py-3 rounded-2xl bg-slate-900 text-white font-black">Siguiente turno ➜</button></div>`;
+      if (gameRuntime.game === 'quiz') {
+        const item = QUIZ_BANK[gameRuntime.qIndex % QUIZ_BANK.length];
+        gameRuntime.timerLeft = 10;
+        clearInterval(gameRuntime.timer);
+        body.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black">Turno de: ${escapeHtml(current.name)}</span>
+            <span id="quiz-timer" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">⏱ 10s</span>
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-4">${escapeHtml(item.q)}</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${item.opts.map((opt, idx) => `
+              <button onclick="answerQuiz(${idx})" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50 border-2 border-slate-200 hover:border-blue-400 text-left font-extrabold text-slate-800 transition">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+        `;
+        gameRuntime.timer = setInterval(() => {
+          gameRuntime.timerLeft--;
+          const tEl = document.getElementById('quiz-timer');
+          if (tEl) tEl.textContent = `⏱ ${gameRuntime.timerLeft}s`;
+          if (gameRuntime.timerLeft <= 0) {
+            clearInterval(gameRuntime.timer);
+            current.score = Math.max(0, current.score - 1);
+            playTone(200, 0.2, 'sawtooth');
+            showToast('¡Tiempo agotado! -1 pt');
+            nextTurnQuiz();
+          }
+        }, 1000);
+      } else if (gameRuntime.game === 'verdad') {
+        const pool = VERDAD_BANK[state.setup.verdadMode] || VERDAD_BANK.Normal;
+        const prompt = pool[gameRuntime.qIndex % pool.length];
+        body.innerHTML = `
+          <div class="text-center py-4">
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black">Turno de ${escapeHtml(current.name)} · ${state.setup.verdadMode}</span>
+            <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt)}</h3>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="scoreAndNext(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Cumplido (+1 pt)</button>
+              <button onclick="scoreAndNext(0)" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente turno</button>
+            </div>
+          </div>
+        `;
+      } else if (gameRuntime.game === 'ahorcado') {
+        const word = gameRuntime.wordObj.word;
+        const display = word.split('').map(ch => gameRuntime.guessed.includes(ch) ? ch : '_').join(' ');
+        const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
+        const won = !display.includes('_');
+        const lost = gameRuntime.wrong >= 6;
+        body.innerHTML = `
+          <div class="text-center mb-4">
+            <div class="text-xs font-black text-emerald-700 uppercase">Turno de ${escapeHtml(current.name)} · Pista: ${gameRuntime.wordObj.hint} · Errores: ${gameRuntime.wrong}/6</div>
+            <div class="text-3xl sm:text-4xl font-black tracking-[0.25em] text-slate-900 my-4">${display}</div>
+            ${won ? `<div class="text-emerald-600 font-black mb-3">¡Adivinaste! +2 pts para ${escapeHtml(current.name)}</div>` : ''}
+            ${lost ? `<div class="text-rose-600 font-black mb-3">Era: ${word}</div>` : ''}
+            ${(won || lost) ? `<button onclick="resetAhorcado(${won ? 2 : 0})" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-black mb-4">Nueva palabra</button>` : ''}
+          </div>
+          <div class="flex flex-wrap justify-center gap-1.5">
+            ${letters.map(l => {
+              const used = gameRuntime.guessed.includes(l);
+              return `<button ${used || won || lost ? 'disabled' : ''} onclick="guessLetter('${l}')" class="w-9 h-9 rounded-xl font-black text-sm ${used ? 'bg-slate-200 text-slate-400' : 'bg-slate-900 text-white hover:bg-emerald-600'}">${l}</button>`;
+            }).join('')}
+          </div>
+        `;
+      } else if (gameRuntime.game === 'impostor') {
+        const bank = IMPOSTOR_BANK[gameRuntime.qIndex % IMPOSTOR_BANK.length];
+        const isImpostor = gameRuntime.turn === gameRuntime.impostorIdx;
+        body.innerHTML = `
+          <div class="text-center py-4">
+            <div class="text-xs font-black uppercase text-indigo-700 mb-2">Jugador actual: ${escapeHtml(current.name)}</div>
+            <div class="rounded-3xl bg-slate-900 text-white p-6 max-w-md mx-auto mb-5">
+              ${gameRuntime.revealImpostor
+                ? (isImpostor
+                    ? `<div class="text-rose-400 font-black text-2xl mb-1">¡ERES EL IMPOSTOR!</div><div class="text-slate-300 text-sm">Pista: ${bank.hint}</div>`
+                    : `<div class="text-emerald-400 font-black text-2xl mb-1">${bank.word}</div><div class="text-slate-300 text-sm">Pista: ${bank.hint}</div>`)
+                : `<div class="text-slate-400 font-bold">Toca revelar en secreto para ver tu rol</div>`
+              }
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="toggleRevealImpostor()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">${gameRuntime.revealImpostor ? 'Ocultar' : 'Revelar secreto'}</button>
+              <button onclick="nextImpostorTurn()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente jugador</button>
+              <button onclick="newImpostorRound()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Nueva ronda</button>
+            </div>
+          </div>
+        `;
+      } else if (gameRuntime.game === 'prefieres') {
+        const item = PREFIERES_BANK[gameRuntime.qIndex % PREFIERES_BANK.length];
+        body.innerHTML = `
+          <div class="text-center mb-4">
+            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-black">${item.tag} · Turno de ${escapeHtml(current.name)}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button onclick="scoreAndNext(1)" class="p-6 rounded-3xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xl shadow-md">${escapeHtml(item.a)}</button>
+            <button onclick="scoreAndNext(1)" class="p-6 rounded-3xl bg-violet-700 hover:bg-violet-800 text-white font-black text-xl shadow-md">${escapeHtml(item.b)}</button>
+          </div>
+        `;
+      } else if (gameRuntime.game === 'subasta') {
+        const item = SUBASTA_ITEMS[gameRuntime.qIndex % SUBASTA_ITEMS.length];
+        body.innerHTML = `
+          <div class="text-center py-3">
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">Categoría: ${item.cat}</span>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-2">${escapeHtml(item.title)}</h3>
+            <div class="text-sm font-bold text-slate-600 mb-5">
+              Puja más alta: <span class="text-emerald-700 font-black">$${gameRuntime.highestBid}</span>
+              ${gameRuntime.highestBidder !== null ? `(${escapeHtml(gameRuntime.players[gameRuntime.highestBidder].name)})` : '(Nadie aún)'}
+            </div>
+            <div class="flex flex-wrap justify-center gap-2 mb-5">
+              ${[20, 50, 100].map(amt => `
+                <button onclick="placeBid(${amt})" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black shadow">Pujar $${amt} · ${escapeHtml(current.name)}</button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="awardAuction()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Otorgar lote</button>
+              <button onclick="nextAuctionItem()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente lote</button>
+            </div>
+          </div>
+        `;
+      } else if (gameRuntime.game === 'conocen') {
+        const goal = state.setup.conocenGoal;
+        const prompt = CONOCEN_BANK[gameRuntime.qIndex % CONOCEN_BANK.length];
+        if (gameRuntime.winner) {
+          body.innerHTML = `
+            <div class="text-center py-8">
+              <div class="text-4xl mb-2">🏆</div>
+              <h3 class="text-3xl font-black text-slate-900 mb-2">¡Ganó ${escapeHtml(gameRuntime.winner.name)}!</h3>
+              <p class="text-slate-600 font-semibold mb-6">Alcanzó la meta de ${goal} puntos.</p>
+              <button onclick="startGame()" class="px-7 py-3 rounded-2xl bg-blue-600 text-white font-black">Jugar de nuevo</button>
+            </div>
+          `;
+          return;
+        }
+        body.innerHTML = `
+          <div class="text-center py-4">
+            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-black">Meta: ${goal} pts · Turno de ${escapeHtml(current.name)}</span>
+            <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt)}</h3>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="scoreConocen(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Acertaron (+1 pt)</button>
+              <button onclick="scoreConocen(-1)" class="px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black">Fallaron (-1 pt)</button>
+            </div>
+          </div>
+        `;
       }
-      renderScoreboard();
     }
 
-    function renderPrefieres() {
-      const pool = (DATA.prefieres[state.setupConfig.theme] || DATA.prefieres.Mixto)[state.setupConfig.prefieresIntensity] || DATA.prefieres.Mixto.Normal;
-      const [a, b] = pool[state.runtime.qIndex % pool.length];
-      const p = state.players[state.runtime.turn % state.players.length];
-      document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-2xl mx-auto"><div class="font-black text-lg mb-4">Pregunta para ${p.name}</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><button onclick="state.runtime.qIndex++;state.runtime.turn++;SFX.turn();renderPrefieres()" class="rounded-3xl p-6 bg-purple-50 border-2 border-purple-200 font-black text-lg">${a}</button><button onclick="state.runtime.qIndex++;state.runtime.turn++;SFX.turn();renderPrefieres()" class="rounded-3xl p-6 bg-indigo-50 border-2 border-indigo-200 font-black text-lg">${b}</button></div></div>`;
-      renderScoreboard();
+    function answerQuiz(idx) {
+      clearInterval(gameRuntime.timer);
+      const item = QUIZ_BANK[gameRuntime.qIndex % QUIZ_BANK.length];
+      const current = gameRuntime.players[gameRuntime.turn];
+      if (idx === item.ans) {
+        current.score += 1;
+        playTone(660, 0.16, 'triangle');
+        showToast('¡Correcto! +1 pt');
+      } else {
+        current.score = Math.max(0, current.score - 1);
+        playTone(210, 0.2, 'sawtooth');
+        showToast('Incorrecto · -1 pt');
+      }
+      nextTurnQuiz();
     }
 
-    function renderAhorcado() {
-      const item = DATA.ahorcado[state.runtime.qIndex % DATA.ahorcado.length];
-      const used = state.runtime.usedLetters;
-      const display = item.w.split('').map(c => used.includes(c) ? c : '_').join(' ');
-      const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
-      document.getElementById('gp-body').innerHTML = `<div class="text-center">${getHangmanMonkeySVG(state.runtime.wrongCount)}<div class="text-3xl font-black tracking-[0.2em] my-4">${display}</div><div class="flex flex-wrap justify-center gap-1.5 max-w-xl mx-auto">${letters.map(l => `<button ${used.includes(l) ? 'disabled' : ''} onclick="state.runtime.usedLetters.push('${l}');if('${item.w}'.includes('${l}'))SFX.correct();else{SFX.wrong();state.runtime.wrongCount++;}renderAhorcado()" class="w-9 h-9 rounded-xl font-black border-2 ${used.includes(l) ? 'bg-slate-200 text-slate-400' : 'bg-white border-slate-200'}">${l}</button>`).join('')}</div></div>`;
-      renderScoreboard();
+    function nextTurnQuiz() {
+      gameRuntime.qIndex++;
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      renderGameplay();
     }
 
-    function renderSubasta() {
-      const pool = DATA.subasta[state.setupConfig.subastaCategory] || DATA.subasta.Interior;
-      const item = pool[state.runtime.qIndex % pool.length];
-      const bidder = state.players[state.runtime.bidder % state.players.length];
-      document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-xl mx-auto"><div class="rounded-3xl p-8 bg-amber-50 border-2 border-amber-200 mb-4"><div class="text-2xl font-black mb-2">${item}</div><div class="text-4xl font-black text-emerald-700">$${state.runtime.bid}</div><div class="text-xs font-bold text-slate-500 mt-1">Postor: ${bidder.name} (Saldo: $${bidder.money})</div></div><div class="flex justify-center gap-2 mb-3">${[1, 20, 50, 100].map(s => `<button onclick="state.runtime.bidStep=${s};renderSubasta()" class="px-3 py-1.5 rounded-xl border-2 font-black text-xs ${state.runtime.bidStep === s ? 'border-emerald-600 bg-emerald-50 text-emerald-700' : 'border-slate-200'}">Paso $${s}</button>`).join('')}</div><div class="flex justify-center gap-3"><button onclick="state.runtime.bid=Math.max(0,state.runtime.bid-state.runtime.bidStep);renderSubasta()" class="px-5 py-3 rounded-2xl bg-slate-200 font-black">− Menos</button><button onclick="state.runtime.bid+=state.runtime.bidStep;renderSubasta()" class="px-5 py-3 rounded-2xl bg-amber-500 text-white font-black">+ Más</button><button onclick="bidder.money=Math.max(0,bidder.money-state.runtime.bid);bidder.score++;state.runtime.bid=0;state.runtime.qIndex++;SFX.correct();renderSubasta()" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black">¡Vendido!</button></div></div>`;
-      renderScoreboard();
+    function scoreAndNext(pts) {
+      gameRuntime.players[gameRuntime.turn].score += pts;
+      playTone(pts > 0 ? 580 : 350, 0.14);
+      gameRuntime.qIndex++;
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      renderGameplay();
     }
 
-    function renderImpostor() {
-      const item = DATA.impostor[state.runtime.qIndex % DATA.impostor.length];
-      const viewer = state.players[state.runtime.roleViewerIdx % state.players.length];
-      const isImp = (state.runtime.roleViewerIdx % state.players.length) === state.runtime.impostorIdx;
-      document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-xl mx-auto"><div class="rounded-3xl p-8 bg-slate-900 text-white mb-4"><div class="text-xl font-black mb-2">${viewer.name}</div><div class="text-2xl font-black">${isImp ? `🕵️ Impostor · Pista: ${item.hint}` : `✅ Palabra: ${item.word}`}</div></div><button onclick="state.runtime.roleViewerIdx++;if(state.runtime.roleViewerIdx>=state.players.length){state.runtime.roleViewerIdx=0;state.runtime.qIndex++;state.runtime.impostorIdx=Math.floor(Math.random()*state.players.length);}renderImpostor()" class="px-7 py-3 rounded-2xl bg-indigo-700 text-white font-black">Siguiente jugador ➜</button></div>`;
-      renderScoreboard();
+    function guessLetter(l) {
+      gameRuntime.guessed.push(l);
+      if (!gameRuntime.wordObj.word.includes(l)) {
+        gameRuntime.wrong++;
+        playTone(190, 0.18, 'sawtooth');
+      } else {
+        playTone(540, 0.12, 'triangle');
+      }
+      renderGameplay();
     }
 
-    function renderConocen() {
-      const pool = DATA.conocen[state.setupConfig.conocenMode] || DATA.conocen.Normal;
-      const q = pool[state.runtime.qIndex % pool.length];
-      const pIdx = state.runtime.turn % state.players.length;
-      document.getElementById('gp-body').innerHTML = `<div class="text-center max-w-xl mx-auto"><div class="rounded-3xl p-8 bg-sky-50 border-2 border-sky-200 text-2xl font-black mb-5">${state.players[pIdx].name}: ${q}</div><div class="flex justify-center gap-3"><button onclick="state.players[${pIdx}].score++;state.runtime.qIndex++;state.runtime.turn++;SFX.correct();renderConocen()" class="px-6 py-3 rounded-2xl bg-emerald-600 text-white font-black">✓ Acertó (+1)</button><button onclick="state.players[${pIdx}].score--;state.runtime.qIndex++;state.runtime.turn++;SFX.wrong();renderConocen()" class="px-6 py-3 rounded-2xl bg-rose-600 text-white font-black">✕ Falló (-1)</button></div></div>`;
-      renderScoreboard();
+    function resetAhorcado(pts) {
+      gameRuntime.players[gameRuntime.turn].score += pts;
+      gameRuntime.guessed = [];
+      gameRuntime.wrong = 0;
+      gameRuntime.wordObj = AHORCADO_WORDS[Math.floor(Math.random() * AHORCADO_WORDS.length)];
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      renderGameplay();
     }
 
-    window.navigateTo = navigateTo;
-    window.selectGame = selectGame;
-    window.toggleSound = toggleSound;
-    window.playPaolaFartSound = playPaolaFartSound;
-    window.openSubaccountModal = openSubaccountModal;
-    window.closeSubaccountModal = closeSubaccountModal;
-    window.selectSubaccount = selectSubaccount;
-    window.renderAvatarEditor = renderAvatarEditor;
-    window.onAvatarNameChange = onAvatarNameChange;
-    window.saveActiveSubaccountChanges = saveActiveSubaccountChanges;
-    window.addPlayer = addPlayer;
-    window.removePlayer = removePlayer;
-    window.startGame = startGame;
-
-    if (window.__pendingGameSelection) {
-      const pending = window.__pendingGameSelection;
-      window.__pendingGameSelection = null;
-      selectGame(pending);
+    function toggleRevealImpostor() {
+      gameRuntime.revealImpostor = !gameRuntime.revealImpostor;
+      renderGameplay();
     }
 
-    initMonkeyBackground();
-    document.getElementById('nav-brand-logo').innerHTML = getMonkeySVG('clasico', 'w-8 h-8');
-    document.getElementById('hero-mascot-wrap').innerHTML = getThinkingMonkeySVG();
-    syncHeaderProfile();
+    function nextImpostorTurn() {
+      gameRuntime.revealImpostor = false;
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      renderGameplay();
+    }
+
+    function newImpostorRound() {
+      gameRuntime.qIndex++;
+      gameRuntime.impostorIdx = Math.floor(Math.random() * gameRuntime.players.length);
+      gameRuntime.revealImpostor = false;
+      gameRuntime.turn = 0;
+      renderGameplay();
+    }
+
+    function placeBid(amt) {
+      gameRuntime.highestBid += amt;
+      gameRuntime.highestBidder = gameRuntime.turn;
+      playTone(520, 0.12);
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      renderGameplay();
+    }
+
+    function awardAuction() {
+      if (gameRuntime.highestBidder !== null) {
+        const winner = gameRuntime.players[gameRuntime.highestBidder];
+        winner.score += Math.max(1, Math.round(gameRuntime.highestBid / 20));
+        showToast(`Lote otorgado a ${winner.name}`);
+      }
+      nextAuctionItem();
+    }
+
+    function nextAuctionItem() {
+      gameRuntime.qIndex++;
+      gameRuntime.highestBid = 0;
+      gameRuntime.highestBidder = null;
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      renderGameplay();
+    }
+
+    function scoreConocen(delta) {
+      const current = gameRuntime.players[gameRuntime.turn];
+      current.score = Math.max(0, current.score + delta);
+      playTone(delta > 0 ? 640 : 220, 0.16);
+      if (current.score >= state.setup.conocenGoal) {
+        gameRuntime.winner = current;
+      } else {
+        gameRuntime.qIndex++;
+        gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      }
+      renderGameplay();
+    }
+
+    /* Inicialización */
+    updateHeaderUI();
   </script>
 </body>
 </html>
