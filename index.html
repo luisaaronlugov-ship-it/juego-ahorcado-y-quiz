@@ -1184,6 +1184,7 @@
       SFX.turn();
       state.players.forEach(p => { p.score = 0; p.money = 100; });
       const g = state.currentGame;
+      const impostorIdx = Math.floor(Math.random() * state.players.length);
       state.runtime = {
         turn: 0,
         qIndex: 0,
@@ -1193,7 +1194,13 @@
         customWord: null,
         settingCustomWord: g === 'ahorcado' && state.setupConfig.hangmanMode === 'elegir',
         bid: 20,
-        bidder: 0
+        bidder: 0,
+        impostorIdx,
+        roleStage: 'handoff', // 'handoff' | 'seen' | 'voting' | 'result'
+        roleViewerIdx: 0,
+        votes: {},
+        voterIdx: 0,
+        votedOutIdx: null
       };
       navigateTo('screen-gameplay');
       renderGameplay();
@@ -1362,20 +1369,212 @@
     /* 4. El Impostor */
     function renderImpostor() {
       const item = DATA.impostor[state.runtime.qIndex % DATA.impostor.length];
+      const total = state.players.length;
+      const viewerIdx = state.runtime.roleViewerIdx % total;
+      const viewer = state.players[viewerIdx];
+      const isImpostor = viewerIdx === state.runtime.impostorIdx;
+      const stage = state.runtime.roleStage || 'handoff';
+
+      if (stage === 'handoff' || stage === 'seen') {
+        document.getElementById('gp-body').innerHTML = `
+          <div class="text-center max-w-xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-black uppercase mb-3">
+              Jugador ${viewerIdx + 1} de ${total} · ${total - 1} Normales y 1 Impostor
+            </div>
+
+            ${stage === 'handoff' ? `
+              <div class="rounded-3xl p-8 bg-slate-900 text-white border-2 border-slate-700 mb-5 shadow-lg">
+                <div class="flex justify-center mb-3">
+                  <div style="background-color:${getColorHex(viewer.colorId)}" class="w-16 h-16 rounded-2xl flex items-center justify-center">
+                    ${getMonkeySVG(viewer.monkeyId, 'w-13 h-13')}
+                  </div>
+                </div>
+                <div class="text-2xl font-black mb-1">Pasa el dispositivo a ${viewer.name}</div>
+                <div class="text-xs text-slate-300 font-semibold">Los demás no deben mirar la pantalla.</div>
+              </div>
+              <button onclick="revealImpostorRole()" class="px-8 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-black shadow-lg transition active:scale-95">
+                👁️ Ver si soy el Impostor
+              </button>
+            ` : `
+              <div class="rounded-3xl p-8 border-2 mb-5 shadow-lg ${isImpostor ? 'bg-rose-950 border-rose-600 text-white' : 'bg-indigo-50 border-indigo-300 text-slate-900'}">
+                <div class="text-xs font-black uppercase tracking-wider mb-2 ${isImpostor ? 'text-rose-300' : 'text-indigo-700'}">
+                  Rol de ${viewer.name}
+                </div>
+                <div class="text-3xl sm:text-4xl font-black mb-3">
+                  ${isImpostor ? '🕵️ ¡ERES EL IMPOSTOR!' : '✅ JUGADOR NORMAL'}
+                </div>
+                <div class="text-base sm:text-lg font-bold ${isImpostor ? 'text-rose-100' : 'text-slate-800'}">
+                  ${isImpostor ? `Pista: ${item.hint} (No sabes la palabra)` : `Palabra secreta: <span class="underline">${item.word}</span>`}
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-3">
+                ${viewerIdx + 1 < total ? `
+                  <button onclick="nextImpostorRoleViewer()" class="px-8 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-black shadow-lg transition active:scale-95">
+                    Ocultar y pasar al siguiente ➜
+                  </button>
+                ` : `
+                  <button onclick="startImpostorVoting()" class="px-8 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black shadow-lg transition active:scale-95">
+                    🗳️ Ir a la mesa de votación
+                  </button>
+                `}
+              </div>
+            `}
+          </div>
+        `;
+        renderScoreboard(false);
+        return;
+      }
+
+      if (stage === 'voting') {
+        const voterIdx = state.runtime.voterIdx % total;
+        const voter = state.players[voterIdx];
+        const votes = state.runtime.votes || {};
+        const votedCount = Object.keys(votes).length;
+
+        document.getElementById('gp-body').innerHTML = `
+          <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-4">
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-900 text-xs font-black uppercase mb-2">
+                🗳️ Mesa de Votación · Voto ${votedCount + 1} de ${total}
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black text-slate-900">
+                Turno de votar: <span class="text-indigo-700">${voter.name}</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold">Debatan las pistas y elijan quién creen que es el impostor.</p>
+            </div>
+
+            <!-- Mesa circular con jugadores -->
+            <div class="rounded-3xl bg-slate-900 text-white p-5 sm:p-6 border-2 border-slate-700 mb-5 shadow-inner">
+              <div class="text-center text-[11px] font-black uppercase tracking-widest text-slate-400 mb-4">
+                Mesa de Jugadores · Haz clic para votar
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                ${state.players.map((p, idx) => {
+                  const isSelf = idx === voterIdx;
+                  const tally = Object.values(votes).filter(v => v === idx).length;
+                  return `
+                    <button ${isSelf ? 'disabled' : ''} onclick="castImpostorVote(${idx})"
+                      class="p-3.5 rounded-2xl border-2 text-left transition flex items-center gap-3 ${isSelf ? 'bg-slate-800/60 border-slate-700 opacity-55 cursor-not-allowed' : 'bg-slate-800 border-slate-600 hover:border-amber-400 hover:bg-slate-700 active:scale-95'}">
+                      <div style="background-color:${getColorHex(p.colorId)}" class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0">
+                        ${getMonkeySVG(p.monkeyId, 'w-9 h-9')}
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="font-black text-sm truncate">${p.name}</div>
+                        <div class="text-[11px] text-amber-300 font-bold">
+                          ${isSelf ? 'Tú votas' : `${tally} ${tally === 1 ? 'voto' : 'votos'}`}
+                        </div>
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="flex justify-center">
+              <button onclick="finishImpostorVoting()" class="px-6 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold text-xs sm:text-sm">
+                Cerrar votación y revelar
+              </button>
+            </div>
+          </div>
+        `;
+        renderScoreboard(true);
+        return;
+      }
+
+      // Resultado final de la ronda
+      const votedOutIdx = state.runtime.votedOutIdx;
+      const accused = state.players[votedOutIdx];
+      const realImpostor = state.players[state.runtime.impostorIdx];
+      const caught = votedOutIdx === state.runtime.impostorIdx;
+
       document.getElementById('gp-body').innerHTML = `
-        <div class="text-center max-w-xl mx-auto">
-          <div class="rounded-3xl p-8 bg-indigo-50 border-2 border-indigo-200 mb-5">
-            <div class="text-xs font-black uppercase text-indigo-700 mb-2">Palabra secreta</div>
-            <div class="text-3xl font-black text-slate-900">${state.runtime.reveal ? item.word : '••••••'}</div>
-            <div class="text-sm font-semibold text-slate-500 mt-2">Pista: ${item.hint}</div>
+        <div class="max-w-2xl mx-auto text-center">
+          <div class="rounded-3xl p-8 border-2 mb-5 ${caught ? 'bg-emerald-50 border-emerald-300' : 'bg-rose-50 border-rose-300'}">
+            <div class="text-xs font-black uppercase tracking-wider mb-2 ${caught ? 'text-emerald-700' : 'text-rose-700'}">
+              ${caught ? '🎉 ¡Impostor atrapado!' : '😈 ¡El Impostor escapó!'}
+            </div>
+            <div class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+              Más votado: ${accused ? accused.name : 'Empate'}
+            </div>
+            <div class="text-sm sm:text-base font-bold text-slate-700">
+              El impostor era <span class="text-rose-600 font-black">${realImpostor.name}</span> · Palabra: <span class="underline">${item.word}</span>
+            </div>
           </div>
-          <div class="flex justify-center gap-3">
-            <button onclick="state.runtime.reveal=!state.runtime.reveal;renderImpostor()" class="px-6 py-3 rounded-2xl bg-indigo-700 text-white font-black">${state.runtime.reveal ? 'Ocultar' : 'Mostrar palabra'}</button>
-            <button onclick="state.runtime.qIndex++;state.runtime.reveal=false;renderImpostor()" class="px-6 py-3 rounded-2xl bg-slate-200 text-slate-800 font-black">Siguiente ➜</button>
-          </div>
+          <button onclick="nextImpostorRound()" class="px-8 py-3.5 rounded-2xl bg-indigo-700 hover:bg-indigo-800 text-white font-black shadow-lg transition active:scale-95">
+            Nueva ronda ➜
+          </button>
         </div>
       `;
-      renderScoreboard(false);
+      renderScoreboard(true);
+    }
+
+    function revealImpostorRole() {
+      SFX.click();
+      state.runtime.roleStage = 'seen';
+      renderImpostor();
+    }
+
+    function nextImpostorRoleViewer() {
+      SFX.turn();
+      state.runtime.roleViewerIdx++;
+      state.runtime.roleStage = 'handoff';
+      renderImpostor();
+    }
+
+    function startImpostorVoting() {
+      SFX.turn();
+      state.runtime.roleStage = 'voting';
+      state.runtime.votes = {};
+      state.runtime.voterIdx = 0;
+      renderImpostor();
+    }
+
+    function castImpostorVote(targetIdx) {
+      SFX.click();
+      const voterIdx = state.runtime.voterIdx % state.players.length;
+      state.runtime.votes[voterIdx] = targetIdx;
+      state.runtime.voterIdx++;
+      if (Object.keys(state.runtime.votes).length >= state.players.length) {
+        finishImpostorVoting();
+      } else {
+        renderImpostor();
+      }
+    }
+
+    function finishImpostorVoting() {
+      const counts = state.players.map(() => 0);
+      Object.values(state.runtime.votes || {}).forEach(target => {
+        if (typeof target === 'number' && counts[target] !== undefined) counts[target]++;
+      });
+      let maxVotes = -1;
+      let votedOutIdx = 0;
+      counts.forEach((c, idx) => {
+        if (c > maxVotes) { maxVotes = c; votedOutIdx = idx; }
+      });
+
+      state.runtime.votedOutIdx = votedOutIdx;
+      state.runtime.roleStage = 'result';
+
+      if (votedOutIdx === state.runtime.impostorIdx) {
+        SFX.correct();
+        state.players.forEach((p, idx) => { if (idx !== state.runtime.impostorIdx) p.score += 1; });
+      } else {
+        SFX.wrong();
+        state.players[state.runtime.impostorIdx].score += 2;
+      }
+      renderImpostor();
+    }
+
+    function nextImpostorRound() {
+      SFX.turn();
+      state.runtime.qIndex++;
+      state.runtime.impostorIdx = Math.floor(Math.random() * state.players.length);
+      state.runtime.roleStage = 'handoff';
+      state.runtime.roleViewerIdx = 0;
+      state.runtime.votes = {};
+      state.runtime.voterIdx = 0;
+      state.runtime.votedOutIdx = null;
+      renderImpostor();
     }
 
     /* 5. ¿Qué Prefieres? */
