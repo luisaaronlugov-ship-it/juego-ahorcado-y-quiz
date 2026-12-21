@@ -64,11 +64,15 @@
       box-shadow: 0 18px 50px -20px rgba(15, 23, 42, 0.16);
       border: 1px solid rgba(15, 23, 42, 0.06);
     }
+
+    /* Scrollbar sutil en barra de nav móvil */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="monkey-pattern-bg min-h-screen flex flex-col">
 
-  <!-- Barra de navegación superior -->
+  <!-- Barra de navegación superior tipo cristal -->
   <header class="glass-nav sticky top-0 z-40 w-full">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <button onclick="navigateTo('screen-home')" class="flex items-center gap-2.5 text-left group shrink-0">
@@ -83,7 +87,7 @@
         </div>
       </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
         <button onclick="openSubaccountModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
           <span id="nav-active-avatar" class="w-5 h-5 flex items-center justify-center"></span>
           <span class="hidden md:inline" id="nav-active-name">Jugador 1</span>
@@ -117,19 +121,19 @@
     </div>
   </header>
 
-  <!-- Barra de estado de sala en línea -->
+  <!-- Barra oscura de estado de sala en línea -->
   <div id="online-room-bar" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 pt-3">
     <div class="rounded-2xl bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-md border border-slate-700">
       <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Sala en línea: <span id="room-code-label" class="text-amber-300 font-black">------</span></span>
+        <span>Sala en línea: <span id="room-code-label" class="text-amber-300 font-black tracking-wider">------</span></span>
         <span class="text-slate-400">·</span>
         <span id="room-players-label" class="text-slate-200">0 / 10 conectados</span>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="navigateTo('screen-room-lobby')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold">Ver sala</button>
-        <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold">Copiar código</button>
-        <button onclick="leaveOnlineRoom()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold">Salir</button>
+        <button onclick="navigateTo('screen-room-lobby')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold transition">Ver sala</button>
+        <button onclick="copyRoomCode()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold transition">Copiar código</button>
+        <button onclick="leaveOnlineRoom()" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-xs font-bold transition">Salir</button>
       </div>
     </div>
   </div>
@@ -166,7 +170,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">Quiz Cultura General</div>
-                <div class="text-xs text-blue-100 font-semibold mt-1">+1 / -1 · 10s · Meta 15 pts</div>
+                <div class="text-xs text-blue-100 font-semibold mt-1">+1 / -1 · 5 temas · 4 modos</div>
               </button>
 
               <button onclick="selectGame('verdad')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-rose-500 to-red-600 shadow-md relative overflow-hidden">
@@ -184,7 +188,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">El Ahorcado</div>
-                <div class="text-xs text-emerald-100 font-semibold mt-1">Sin tiempo · Cuerda café</div>
+                <div class="text-xs text-emerald-100 font-semibold mt-1">5 temas · 3 modos · Sin tiempo</div>
               </button>
 
               <button onclick="selectGame('impostor')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-slate-700 to-indigo-900 shadow-md relative overflow-hidden">
@@ -193,7 +197,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">El Impostor</div>
-                <div class="text-xs text-indigo-100 font-semibold mt-1">Sin tiempo · Infinito · Pistas</div>
+                <div class="text-xs text-indigo-100 font-semibold mt-1">5 temas · Clásico / 2 Imp. / Pistas</div>
               </button>
 
               <button onclick="selectGame('prefieres')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-purple-600 to-violet-700 shadow-md relative overflow-hidden">
@@ -202,7 +206,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">¿Qué Prefieres?</div>
-                <div class="text-xs text-purple-100 font-semibold mt-1">4 temas · Normal e Insano</div>
+                <div class="text-xs text-purple-100 font-semibold mt-1">4 temas · Normal / Insano / Debate</div>
               </button>
 
               <button onclick="selectGame('subasta')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-amber-500 to-emerald-600 shadow-md relative overflow-hidden">
@@ -211,7 +215,7 @@
                   <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 2</span>
                 </div>
                 <div class="font-black text-base sm:text-lg leading-tight">Subasta $20·$50·$100</div>
-                <div class="text-xs text-amber-50 font-semibold mt-1">4 categorías · Aleatorias</div>
+                <div class="text-xs text-amber-50 font-semibold mt-1">5 categorías · 3 modos</div>
               </button>
 
               <button onclick="selectGame('conocen')" class="game-card sm:col-span-2 text-left rounded-2xl p-4 text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 shadow-md relative overflow-hidden">
@@ -246,21 +250,21 @@
       </div>
     </section>
 
-    <!-- PANTALLA 1B: LOBBY / MENÚ DE SALA (TODOS LOS JUEGOS) -->
+    <!-- PANTALLA 1B: LOBBY / MENÚ DE SALA -->
     <section id="screen-room-lobby" class="screen">
       <div class="main-sheet p-5 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-100">
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black uppercase">Sala Activa</span>
-              <span id="lobby-room-code" class="px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-black tracking-[0.2em]">FBANEW</span>
+              <span id="lobby-room-code" class="px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-black tracking-[0.2em]">------</span>
             </div>
             <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Menú de Sala · Todos los Juegos</h2>
             <p class="text-sm text-slate-500 font-semibold">Revisa los jugadores conectados y elige cualquier juego para iniciar.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="copyRoomCode()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm">Copiar código</button>
-            <button onclick="navigateTo('screen-home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm">← Inicio</button>
+            <button onclick="copyRoomCode()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm transition">Copiar código</button>
+            <button onclick="navigateTo('screen-home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition">← Inicio</button>
           </div>
         </div>
 
@@ -282,28 +286,30 @@
       </div>
     </section>
 
-    <!-- PANTALLA 2: CONFIGURACIÓN -->
+    <!-- PANTALLA 2: CONFIGURACIÓN (CON TEMA Y MODO PARA TODOS LOS JUEGOS) -->
     <section id="screen-setup" class="screen">
       <div class="main-sheet p-5 sm:p-8 max-w-4xl mx-auto">
         <div class="flex flex-wrap items-start justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
           <div>
             <div class="flex items-center gap-2 mb-1">
-              <span id="setup-icon" class="text-2xl">🎲</span>
-              <h2 id="setup-title" class="text-2xl sm:text-3xl font-black text-slate-900">Verdad o Reto</h2>
-              <span id="setup-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">Mín. 2 Jugadores</span>
+              <span id="setup-icon" class="text-2xl">🧠</span>
+              <h2 id="setup-title" class="text-2xl sm:text-3xl font-black text-slate-900">Quiz Cultura General</h2>
+              <span id="setup-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">1-10 J</span>
             </div>
-            <p id="setup-sub" class="text-sm text-slate-500 font-semibold">Normal · Picante · Fiesta · Insano</p>
+            <p id="setup-sub" class="text-sm text-slate-500 font-semibold">+1 / -1 · 10s · Meta 15 pts</p>
           </div>
           <button onclick="navigateTo('screen-home')" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition active:scale-95">
             ← Cambiar juego
           </button>
         </div>
 
-        <div id="setup-options" class="mb-6"></div>
+        <!-- Selectores dinámicos de TEMA y MODO -->
+        <div id="setup-options" class="mb-6 space-y-4"></div>
 
+        <!-- Lista de jugadores -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-3">
-            <div id="setup-players-count" class="text-sm font-black text-slate-800">Jugadores (3/10)</div>
+            <div id="setup-players-count" class="text-sm font-black text-slate-800">Jugadores (2/10)</div>
             <div class="flex items-center gap-2">
               <button onclick="removePlayer()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-xs transition active:scale-95">
                 − Quitar
@@ -375,7 +381,7 @@
             <span id="gp-icon" class="text-3xl">🧠</span>
             <div>
               <h2 id="gp-title" class="text-xl sm:text-2xl font-black text-slate-900">Quiz Cultura General</h2>
-              <div id="gp-meta" class="text-xs font-bold text-slate-500">Tema: Mixto</div>
+              <div id="gp-meta" class="text-xs font-bold text-slate-500">Tema: Mixto · Modo: Clásico 10s</div>
             </div>
           </div>
           <button onclick="stopGameAndSetup()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs sm:text-sm transition active:scale-95">
@@ -459,30 +465,7 @@
     </div>
   </div>
 
-  <!-- MODAL AMIGOS -->
-  <div id="modal-friends" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div>
-          <h3 class="text-xl sm:text-2xl font-black text-slate-900">Menú de Amigos</h3>
-          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
-            Agrega amigos e invítalos a tu sala activa.
-          </p>
-        </div>
-        <button onclick="closeFriendsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-2 mb-4">
-        <input id="friend-search-input" type="text" maxlength="40" placeholder="Nombre de usuario (ej. paola)"
-          class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
-        <button onclick="addFriendByQuery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shrink-0">
-          + Agregar amigo
-        </button>
-      </div>
-
-      <div class="text-xs font-black uppercase text-slate-400 mb-2">Tu lista de amigos</div>
-      <div id="friends-list-grid" class="space-y-2"></div>
-  <!-- MODAL AMIGOS Y SOLICITUDES -->
+  <!-- MODAL AMIGOS Y SOLICITUDES (ÚNICO Y LIMPIO) -->
   <div id="modal-friends" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
@@ -495,7 +478,6 @@
         <button onclick="closeFriendsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Pestañas: Mis Amigos / Solicitudes -->
       <div class="flex gap-2 mb-4">
         <button id="friends-tab-list" onclick="switchFriendsTab('list')" class="flex-1 py-2 rounded-xl font-black text-xs sm:text-sm bg-indigo-600 text-white transition">
           Mis Amigos (<span id="friends-tab-count">0</span>)
@@ -505,20 +487,18 @@
         </button>
       </div>
 
-      <!-- Panel: Lista de Amigos -->
       <div id="friends-panel-list">
         <div class="flex flex-col sm:flex-row gap-2 mb-4">
           <input id="friend-search-input" type="text" maxlength="40" placeholder="Nombre de usuario (ej. paola)"
             class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none font-bold text-sm" />
           <button onclick="addFriendByQuery()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shrink-0">
-            + Enviar solicitud
+            + Agregar amigo
           </button>
         </div>
         <div class="text-xs font-black uppercase text-slate-400 mb-2">Tu lista de amigos</div>
         <div id="friends-list-grid" class="space-y-2"></div>
       </div>
 
-      <!-- Panel: Solicitudes pendientes -->
       <div id="friends-panel-requests" class="hidden">
         <div class="text-xs font-black uppercase text-slate-400 mb-2">Solicitudes recibidas</div>
         <div id="friends-requests-grid" class="space-y-2"></div>
@@ -526,7 +506,7 @@
     </div>
   </div>
 
-  <!-- MODAL SALAS (CREAR / UNIRSE CON CÓDIGO DE 6 DÍGITOS) -->
+  <!-- MODAL SALAS (CREAR / UNIRSE CON CÓDIGO DE 6 CARACTERES) -->
   <div id="modal-rooms" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-3 mb-4">
@@ -539,7 +519,6 @@
         <button onclick="closeRoomsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Crear Sala -->
       <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 mb-4">
         <div class="text-xs font-black uppercase text-emerald-800 mb-1">Crear nueva sala</div>
         <p class="text-xs text-emerald-700 font-semibold mb-3">Genera un código único de 6 letras/números para compartir (máx. 10 jugadores).</p>
@@ -557,12 +536,11 @@
         </div>
       </div>
 
-      <!-- Unirse a Sala -->
       <div class="rounded-2xl bg-indigo-50 border border-indigo-200 p-4">
         <div class="text-xs font-black uppercase text-indigo-800 mb-1">Unirse con código</div>
         <p class="text-xs text-indigo-700 font-semibold mb-3">Escribe los 6 caracteres de la sala para ver a las personas conectadas.</p>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="join-room-code-input" type="text" maxlength="6" placeholder="EJ: A7K9P2"
+          <input id="join-room-code-input" type="text" maxlength="6" placeholder="EJ: 9BYBXR"
             oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6)"
             class="flex-1 px-4 py-2.5 rounded-xl border-2 border-indigo-200 bg-white focus:border-indigo-500 focus:outline-none font-black text-center tracking-[0.25em] uppercase text-base text-slate-900" />
           <button onclick="joinOnlineRoom(document.getElementById('join-room-code-input').value)"
@@ -574,12 +552,12 @@
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- Toast de notificaciones -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
 
   <script>
     /* =========================================================================
-       CATÁLOGOS DE AVATARES, COLORES Y CONTENIDO DE LOS 7 JUEGOS
+       CATÁLOGOS DE AVATARES, COLORES, TEMAS Y MODOS POR MINIJUEGO
        ========================================================================= */
     const MONKEYS = [
       { id: 0, name: 'Chango Clásico', ear: '#8b5e34', face: '#f3d2a2', accent: '#ef4444' },
@@ -618,70 +596,149 @@
     ];
 
     const GAMES_META = {
-      quiz: { icon: '🧠', title: 'Quiz Cultura General', badge: '1-10 J', sub: '+1 / -1 · 10s · Meta 15 pts', minPlayers: 1 },
-      verdad: { icon: '🎲', title: 'Verdad o Reto', badge: 'Mín. 2', sub: 'Normal · Picante · Fiesta · Insano', minPlayers: 2 },
-      ahorcado: { icon: '🪢', title: 'El Ahorcado', badge: '1-10 J', sub: 'Sin tiempo · Cuerda café', minPlayers: 1 },
-      impostor: { icon: '🕵️', title: 'El Impostor', badge: 'Mín. 3', sub: 'Sin tiempo · Infinito · Pistas', minPlayers: 3 },
-      prefieres: { icon: '⚖️', title: '¿Qué Prefieres?', badge: '1-10 J', sub: '4 temas · Normal e Insano', minPlayers: 1 },
-      subasta: { icon: '🏷️', title: 'Subasta $20·$50·$100', badge: 'Mín. 2', sub: '4 categorías · Aleatorias', minPlayers: 2 },
-      conocen: { icon: '💜', title: '¿Qué tan bien se conocen?', badge: 'Nuevo', sub: 'En persona · +1 / -1 · Meta 5, 10 o 15 pts', minPlayers: 2 }
+      quiz: {
+        icon: '🧠', title: 'Quiz Cultura General', badge: '1-10 J',
+        sub: '+1 / -1 · 6 temas · 4 modos', minPlayers: 1,
+        themeLabel: 'Tema de preguntas',
+        themes: ['Mixto', 'Fútbol', 'Ciencia', 'Historia', 'Geografía', 'Cine y TV'],
+        modeLabel: 'Modo de juego',
+        modes: ['Clásico 10s', 'Rápido 5s', 'Sin tiempo', 'Meta 15 pts'],
+        accentClass: 'bg-blue-600 text-white border-blue-600'
+      },
+      verdad: {
+        icon: '🎲', title: 'Verdad o Reto', badge: 'Mín. 2',
+        sub: 'Normal · Picante · Fiesta · Insano', minPlayers: 2,
+        themeLabel: 'Tema del grupo',
+        themes: ['Mixto', 'Amigos', 'Fiesta', 'Parejas'],
+        modeLabel: 'Nivel / Modo',
+        modes: ['Normal', 'Picante', 'Fiesta', 'Insano'],
+        accentClass: 'bg-rose-600 text-white border-rose-600'
+      },
+      ahorcado: {
+        icon: '🪢', title: 'El Ahorcado', badge: '1-10 J',
+        sub: '5 temas · 3 modos · Sin tiempo', minPlayers: 1,
+        themeLabel: 'Tema de palabras',
+        themes: ['Mixto', 'Animales', 'Comida', 'Tecnología', 'Geografía'],
+        modeLabel: 'Modo de dificultad',
+        modes: ['Clásico 6 errores', 'Difícil 3 errores', 'Sin pistas'],
+        accentClass: 'bg-emerald-600 text-white border-emerald-600'
+      },
+      impostor: {
+        icon: '🕵️', title: 'El Impostor', badge: 'Mín. 3',
+        sub: '5 temas · Clásico / 2 Imp. / Con pista', minPlayers: 3,
+        themeLabel: 'Tema de la palabra secreta',
+        themes: ['Mixto', 'Comida', 'Lugares', 'Deportes', 'Objetos'],
+        modeLabel: 'Modo de partida',
+        modes: ['Clásico', '2 Impostores', 'Con pista'],
+        accentClass: 'bg-indigo-700 text-white border-indigo-700'
+      },
+      prefieres: {
+        icon: '⚖️', title: '¿Qué Prefieres?', badge: '1-10 J',
+        sub: '4 temas · Normal / Insano / Debate rápido', minPlayers: 1,
+        themeLabel: 'Tema de dilemas',
+        themes: ['Mixto', 'Vida diaria', 'Poderes', 'Comida'],
+        modeLabel: 'Modo de juego',
+        modes: ['Normal', 'Insano', 'Debate rápido'],
+        accentClass: 'bg-purple-600 text-white border-purple-600'
+      },
+      subasta: {
+        icon: '🏷️', title: 'Subasta $20·$50·$100', badge: 'Mín. 2',
+        sub: 'Presupuesto $20, $50 o $100 · Puja libre', minPlayers: 2,
+        themeLabel: 'Categoría / Tema',
+        themes: ['Todas', 'Eventos', 'Gastronomía', 'Viajes', 'Gaming'],
+        modeLabel: 'Presupuesto inicial por jugador',
+        modes: ['$20', '$50', '$100'],
+        accentClass: 'bg-amber-500 text-white border-amber-500'
+      },
+      conocen: {
+        icon: '💜', title: '¿Qué tan bien se conocen?', badge: 'Nuevo',
+        sub: 'En persona · +1 / -1 · Meta 5, 10 o 15 pts', minPlayers: 2,
+        themeLabel: 'Modo de preguntas',
+        themes: ['Normal', 'Mejor amigo', 'Pareja', 'Fiesta', 'Insano'],
+        modeLabel: 'Meta de puntos',
+        modes: ['5 pts', '10 pts', '15 pts'],
+        accentClass: 'bg-sky-600 text-white border-sky-600'
+      }
     };
 
+    /* BANCOS DE CONTENIDO FILTRABLES POR TEMA */
     const QUIZ_BANK = [
-      { q: '¿Cuál es el planeta más grande del Sistema Solar?', opts: ['Marte', 'Júpiter', 'Saturno', 'Neptuno'], ans: 1 },
-      { q: '¿En qué continente está Egipto?', opts: ['Asia', 'Europa', 'África', 'Oceanía'], ans: 2 },
-      { q: '¿Cuántos lados tiene un hexágono?', opts: ['5', '6', '7', '8'], ans: 1 },
-      { q: '¿Cuál es el océano más grande del mundo?', opts: ['Atlántico', 'Índico', 'Ártico', 'Pacífico'], ans: 3 },
-      { q: '¿Quién pintó La noche estrellada?', opts: ['Picasso', 'Van Gogh', 'Dalí', 'Monet'], ans: 1 },
-      { q: '¿Cuál es la capital de Japón?', opts: ['Kioto', 'Osaka', 'Tokio', 'Seúl'], ans: 2 },
-      { q: '¿Qué elemento químico tiene el símbolo Au?', opts: ['Plata', 'Oro', 'Argón', 'Aluminio'], ans: 1 }
+      { theme: 'Fútbol', q: '¿Qué selección ha ganado más Copas del Mundo?', opts: ['Alemania', 'Argentina', 'Brasil', 'Italia'], ans: 2 },
+      { theme: 'Fútbol', q: '¿Qué club tiene más títulos de la UEFA Champions League?', opts: ['AC Milan', 'Real Madrid', 'Barcelona', 'Bayern Múnich'], ans: 1 },
+      { theme: 'Fútbol', q: '¿En qué país se jugó el Mundial de Fútbol 2022?', opts: ['Rusia', 'Brasil', 'Catar', 'Sudáfrica'], ans: 2 },
+      { theme: 'Fútbol', q: '¿Quién es el máximo goleador histórico de los Mundiales masculinos?', opts: ['Pelé', 'Miroslav Klose', 'Ronaldo Nazário', 'Lionel Messi'], ans: 1 },
+      { theme: 'Fútbol', q: '¿Qué jugador ganó el Balón de Oro 2023?', opts: ['Erling Haaland', 'Kylian Mbappé', 'Lionel Messi', 'Karim Benzema'], ans: 2 },
+      { theme: 'Fútbol', q: '¿Cómo se le conoce al estadio del FC Barcelona?', opts: ['Santiago Bernabéu', 'Camp Nou', 'Anfield', 'Old Trafford'], ans: 1 },
+      { theme: 'Ciencia', q: '¿Cuál es el planeta más grande del Sistema Solar?', opts: ['Marte', 'Júpiter', 'Saturno', 'Neptuno'], ans: 1 },
+      { theme: 'Ciencia', q: '¿Qué elemento químico tiene el símbolo Au?', opts: ['Plata', 'Oro', 'Argón', 'Aluminio'], ans: 1 },
+      { theme: 'Ciencia', q: '¿Cuál es el órgano más grande del cuerpo humano?', opts: ['Hígado', 'Corazón', 'La piel', 'Pulmón'], ans: 2 },
+      { theme: 'Geografía', q: '¿En qué continente está Egipto?', opts: ['Asia', 'Europa', 'África', 'Oceanía'], ans: 2 },
+      { theme: 'Geografía', q: '¿Cuál es el océano más grande del mundo?', opts: ['Atlántico', 'Índico', 'Ártico', 'Pacífico'], ans: 3 },
+      { theme: 'Geografía', q: '¿Cuál es la capital de Japón?', opts: ['Kioto', 'Osaka', 'Tokio', 'Seúl'], ans: 2 },
+      { theme: 'Historia', q: '¿En qué año llegó el ser humano a la Luna?', opts: ['1965', '1969', '1972', '1959'], ans: 1 },
+      { theme: 'Historia', q: '¿Qué civilización construyó Machu Picchu?', opts: ['Maya', 'Azteca', 'Inca', 'Olmeca'], ans: 2 },
+      { theme: 'Cine y TV', q: '¿Quién dirigió Jurassic Park y E.T.?', opts: ['James Cameron', 'Steven Spielberg', 'Christopher Nolan', 'Tarantino'], ans: 1 },
+      { theme: 'Cine y TV', q: '¿Cuántos lados tiene un hexágono?', opts: ['5', '6', '7', '8'], ans: 1 }
     ];
 
     const VERDAD_BANK = {
       Normal: [
-        '¿Cuál es tu mayor miedo absurdo?',
-        '¿Qué mentira piadosa dijiste esta semana?',
-        '¿Cuál es tu peor hábito al despertar?'
+        { theme: 'Amigos', text: '¿Cuál es tu mayor miedo absurdo?' },
+        { theme: 'Amigos', text: '¿Qué mentira piadosa dijiste esta semana?' },
+        { theme: 'Fiesta', text: '¿Cuál es tu peor hábito al despertar?' },
+        { theme: 'Parejas', text: '¿Qué es lo primero que notas en una persona?' }
       ],
       Picante: [
-        '¿Quién de aquí te parece más atractivo?',
-        '¿Cuál es tu crush secreto actual?',
-        '¿Alguna vez leíste un chat que no era tuyo?'
+        { theme: 'Amigos', text: '¿Quién de aquí te parece más atractivo?' },
+        { theme: 'Parejas', text: '¿Cuál es tu crush secreto actual?' },
+        { theme: 'Fiesta', text: '¿Alguna vez leíste un chat que no era tuyo?' }
       ],
       Fiesta: [
-        'Imita a alguien del grupo durante 15 segundos.',
-        'Canta el coro de tu canción favorita con dramatismo.',
-        'Haz tu mejor pose de portada de revista.'
+        { theme: 'Fiesta', text: 'Imita a alguien del grupo durante 15 segundos.' },
+        { theme: 'Amigos', text: 'Canta el coro de tu canción favorita con dramatismo.' },
+        { theme: 'Parejas', text: 'Haz tu mejor pose de portada de revista.' }
       ],
       Insano: [
-        'Deja que el grupo elija tu foto de perfil por 1 hora.',
-        'Cuenta una anécdota vergonzosa sin reírte.',
-        'Habla con acento extranjero las próximas 2 rondas.'
+        { theme: 'Fiesta', text: '¿Cuál ha sido el lugar más arriesgado o público donde has tenido sexo o casi te cachan?' },
+        { theme: 'Amigos', text: '¿Con quién de este grupo tendrías una noche de sexo sin compromiso y por qué?' },
+        { theme: 'Parejas', text: 'Cuenta tu fantasía sexual más intensa que todavía no te has atrevido a cumplir.' },
+        { theme: 'Fiesta', text: '¿Cuál es la posición sexual que más te gusta o la que más ganas tienes de probar?' },
+        { theme: 'Amigos', text: '¿Alguna vez has mandado nudes o sexting a la persona equivocada? Cuenta cómo pasó.' }
       ]
     };
 
     const AHORCADO_WORDS = [
-      { word: 'MURCIELAGO', hint: 'Animal' },
-      { word: 'ASTRONAUTA', hint: 'Espacio' },
-      { word: 'PROGRAMAR', hint: 'Tecnología' },
-      { word: 'PIRAMIDE', hint: 'Historia' },
+      { word: 'MURCIELAGO', hint: 'Animales' },
+      { word: 'COCODRILO', hint: 'Animales' },
       { word: 'CHOCOLATE', hint: 'Comida' },
+      { word: 'AGUACATE', hint: 'Comida' },
+      { word: 'PROGRAMAR', hint: 'Tecnología' },
+      { word: 'ASTRONAUTA', hint: 'Tecnología' },
+      { word: 'PIRAMIDE', hint: 'Geografía' },
       { word: 'VOLCAN', hint: 'Geografía' }
     ];
 
     const IMPOSTOR_BANK = [
-      { word: 'Pizza', hint: 'Comida rápida' },
-      { word: 'Playa', hint: 'Vacaciones' },
+      { word: 'Pizza', hint: 'Comida' },
+      { word: 'Tacos', hint: 'Comida' },
+      { word: 'Playa', hint: 'Lugares' },
+      { word: 'Aeropuerto', hint: 'Lugares' },
       { word: 'Estadio', hint: 'Deportes' },
-      { word: 'Cine', hint: 'Entretenimiento' },
-      { word: 'Aeropuerto', hint: 'Viajes' }
+      { word: 'Basquetbol', hint: 'Deportes' },
+      { word: 'Guitarra', hint: 'Objetos' },
+      { word: 'Lentes', hint: 'Objetos' }
     ];
 
     const PREFIERES_BANK = [
-      { a: 'Viajar al pasado', b: 'Viajar al futuro', tag: 'Tiempo · Normal' },
-      { a: 'No volver a comer pizza', b: 'No volver a comer tacos', tag: 'Comida · Insano' },
-      { a: 'Tener supervelocidad', b: 'Poder volar', tag: 'Poderes · Normal' },
-      { a: 'Vivir sin internet', b: 'Vivir sin aire acondicionado', tag: 'Vida diaria · Insano' }
+      { theme: 'Vida diaria', mode: 'Normal', a: 'Viajar al pasado', b: 'Viajar al futuro' },
+      { theme: 'Comida', mode: 'Insano', a: 'No volver a comer pizza', b: 'No volver a comer tacos' },
+      { theme: 'Poderes', mode: 'Normal', a: 'Tener supervelocidad', b: 'Poder volar' },
+      { theme: 'Vida diaria', mode: 'Insano', a: 'Vivir sin internet', b: 'Vivir sin aire acondicionado' },
+      { theme: 'Comida', mode: 'Normal', a: 'Comer solo dulce', b: 'Comer solo salado' },
+      { theme: 'Poderes', mode: 'Insano', a: 'Leer la mente sin poder apagarlo', b: 'Ser invisible solo cuando nadie te mira' },
+      { theme: 'Vida diaria', mode: 'Insano', a: 'Tener el mejor sexo de tu vida pero solo 1 vez al año', b: 'Tener sexo mediocre todos los días' },
+      { theme: 'Vida diaria', mode: 'Insano', a: 'Que tus papás vean tu historial de porno', b: 'Que tu ex lea todas tus conversaciones hot actuales' },
+      { theme: 'Comida', mode: 'Insano', a: 'Hacer un trío con dos desconocidos muy atractivos', b: 'Tener una noche sin límites con tu crush de aquí' }
     ];
 
     const SUBASTA_ITEMS = [
@@ -689,21 +746,44 @@
       { title: 'Una cena infinita de tacos', cat: 'Gastronomía' },
       { title: 'Un viaje sorpresa a Japón', cat: 'Viajes' },
       { title: 'Una consola retro de colección', cat: 'Gaming' },
-      { title: 'Un pase de por vida al cine', cat: 'Cultura' }
+      { title: 'Un pase de por vida al cine', cat: 'Eventos' },
+      { title: 'Crucero por el Caribe todo pagado', cat: 'Viajes' }
     ];
 
-    const CONOCEN_BANK = [
-      '¿Cuál es la comida favorita de esa persona?',
-      '¿A qué hora suele dormirse en fin de semana?',
-      '¿Qué película ha visto más veces?',
-      '¿Cuál es su emoji más usado?',
-      '¿Qué la hace enojar más rápido?'
-    ];
+    const CONOCEN_BANK = {
+      'Normal': [
+        '¿Cuál es la comida favorita de esa persona?',
+        '¿A qué hora suele dormirse en fin de semana?',
+        '¿Qué película ha visto más veces?'
+      ],
+      'Mejor amigo': [
+        '¿Cuál es su peor defecto cuando tiene hambre?',
+        '¿Qué canción nunca se salta en su playlist?',
+        '¿Quién fue su primer crush famoso?'
+      ],
+      'Pareja': [
+        '¿Cuál fue la primera impresión que tuvo de ti?',
+        '¿Qué plan de cita prefiere un viernes por la noche?',
+        '¿Qué detalle pequeño la hace sonreír al instante?'
+      ],
+      'Fiesta': [
+        '¿Qué es lo primero que pide en una fiesta?',
+        '¿Qué tan rápido se anima a bailar?',
+        '¿Cuál es su historia más graciosa saliendo de noche?'
+      ],
+      'Insano': [
+        '¿Qué tan probable es que esta persona tenga sexo en un lugar público si se le da la oportunidad?',
+        '¿Qué parte del cuerpo cree el grupo que es su mayor punto débil o fetiche?',
+        '¿Con cuántas personas aproximadamente ha estado en la intimidad?',
+        '¿Preferiría dominar o ser dominada en la cama?',
+        '¿Cuál es su fantasía más subida de tono que nunca le contaría a sus papás?'
+      ]
+    };
 
     /* =========================================================================
-       ESTADO Y PERSISTENCIA (localStorage)
+       ESTADO Y PERSISTENCIA
        ========================================================================= */
-    const STORAGE_KEY = 'slash_games_state_v1';
+    const STORAGE_KEY = 'slash_games_state_v2';
 
     const defaultState = {
       soundEnabled: true,
@@ -716,14 +796,30 @@
       })),
       currentGame: 'quiz',
       setup: {
-        playersCount: 3,
+        playersCount: 2,
         playerNames: ['Jugador 1', 'Jugador 2', 'Jugador 3'],
-        verdadMode: 'Normal',
-        conocenGoal: 10
+        selectedTheme: {
+          quiz: 'Mixto',
+          verdad: 'Mixto',
+          ahorcado: 'Mixto',
+          impostor: 'Mixto',
+          prefieres: 'Mixto',
+          subasta: 'Todas',
+          conocen: 'Normal'
+        },
+        selectedMode: {
+          quiz: 'Clásico 10s',
+          verdad: 'Normal',
+          ahorcado: 'Clásico 6 errores',
+          impostor: 'Clásico',
+          prefieres: 'Normal',
+          subasta: '$50',
+          conocen: '10 pts'
+        }
       },
       account: null,
-      friends: [],
-      friendRequests: [],
+      friends: ['paola', 'carlos'],
+      friendRequests: ['valeria'],
       friendsTab: 'list',
       roomCode: null,
       roomPlayers: [],
@@ -742,12 +838,17 @@
         return {
           ...structuredClone(defaultState),
           ...parsed,
-          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
-          friendRequests: Array.isArray(parsed.friendRequests) ? parsed.friendRequests : [],
+          setup: {
+            ...structuredClone(defaultState.setup),
+            ...(parsed.setup || {}),
+            selectedTheme: { ...defaultState.setup.selectedTheme, ...((parsed.setup && parsed.setup.selectedTheme) || {}) },
+            selectedMode: { ...defaultState.setup.selectedMode, ...((parsed.setup && parsed.setup.selectedMode) || {}) }
+          },
+          friends: Array.isArray(parsed.friends) ? parsed.friends : ['paola', 'carlos'],
+          friendRequests: Array.isArray(parsed.friendRequests) ? parsed.friendRequests : ['valeria'],
           subaccounts: Array.isArray(parsed.subaccounts) && parsed.subaccounts.length === 10
             ? parsed.subaccounts
-            : structuredClone(defaultState.subaccounts),
-          setup: { ...structuredClone(defaultState.setup), ...(parsed.setup || {}) }
+            : structuredClone(defaultState.subaccounts)
         };
       } catch {
         return structuredClone(defaultState);
@@ -755,9 +856,7 @@
     }
 
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
     }
 
     function showToast(msg) {
@@ -784,41 +883,29 @@
       const c = COLORS[colorId % COLORS.length];
       return `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- Fondo circular con el color de la subcuenta -->
           <circle cx="60" cy="60" r="56" fill="${c.hex}" fill-opacity="0.14" stroke="${c.hex}" stroke-width="3.5"/>
-          <!-- Cola curva -->
           <path d="M84 88 C102 88 106 66 94 58 C88 54 83 60 88 64" stroke="${m.ear}" stroke-width="6" stroke-linecap="round" fill="none"/>
           <path d="M84 88 C102 88 106 66 94 58 C88 54 83 60 88 64" stroke="#3f2614" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.35"/>
-          <!-- Orejas -->
           <circle cx="23" cy="56" r="14" fill="${m.ear}" stroke="#3f2614" stroke-width="2.8"/>
           <circle cx="97" cy="56" r="14" fill="${m.ear}" stroke="#3f2614" stroke-width="2.8"/>
           <circle cx="23" cy="56" r="7.5" fill="${m.face}"/>
           <circle cx="97" cy="56" r="7.5" fill="${m.face}"/>
-          <!-- Cuerpo pequeño -->
           <ellipse cx="60" cy="96" rx="22" ry="15" fill="${m.ear}" stroke="#3f2614" stroke-width="2.5"/>
           <ellipse cx="60" cy="97" rx="13" ry="10" fill="${m.face}" opacity="0.85"/>
-          <!-- Cabeza -->
           <circle cx="60" cy="56" r="32" fill="${m.ear}" stroke="#3f2614" stroke-width="2.8"/>
-          <!-- Mechón de pelo -->
           <path d="M52 25 C56 16 64 16 68 25" stroke="${m.ear}" stroke-width="5" stroke-linecap="round" fill="${m.ear}"/>
-          <path d="M58 24 C60 18 65 18 67 24" stroke="#3f2614" stroke-width="2" stroke-linecap="round" fill="none"/>
-          <!-- Rostro interno -->
           <path d="M35 60 C35 44 48 40 60 45 C72 40 85 44 85 60 C85 77 73 84 60 84 C47 84 35 77 35 60 Z" fill="${m.face}"/>
-          <!-- Cejas expresivas -->
           <path d="M42 46 Q48 42 54 46" stroke="#3f2614" stroke-width="2.5" stroke-linecap="round" fill="none"/>
           <path d="M66 44 Q72 41 78 46" stroke="#3f2614" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          <!-- Ojos -->
           <circle cx="48" cy="55" r="6.2" fill="#ffffff" stroke="#3f2614" stroke-width="1.2"/>
           <circle cx="72" cy="55" r="6.2" fill="#ffffff" stroke="#3f2614" stroke-width="1.2"/>
           <circle cx="49" cy="55.5" r="3.4" fill="#0f172a"/>
           <circle cx="73" cy="55.5" r="3.4" fill="#0f172a"/>
           <circle cx="50.5" cy="54" r="1.3" fill="#ffffff"/>
           <circle cx="74.5" cy="54" r="1.3" fill="#ffffff"/>
-          <!-- Nariz y sonrisa -->
           <ellipse cx="56.5" cy="66" rx="2" ry="1.4" fill="#3f2614"/>
           <ellipse cx="63.5" cy="66" rx="2" ry="1.4" fill="#3f2614"/>
           <path d="M49 74 Q60 80 71 73" stroke="#3f2614" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <!-- Mejillas -->
           <ellipse cx="40" cy="66" rx="4.5" ry="2.6" fill="${m.accent}" opacity="0.28"/>
           <ellipse cx="80" cy="66" rx="4.5" ry="2.6" fill="${m.accent}" opacity="0.28"/>
         </svg>
@@ -863,10 +950,7 @@
     }
 
     function playPaolaFartSound() {
-      if (!state.soundEnabled) {
-        showToast('Activa el sonido para escuchar');
-        return;
-      }
+      if (!state.soundEnabled) return showToast('Activa el sonido para escuchar');
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
@@ -978,32 +1062,10 @@
       `).join('');
     }
 
-    function setEditingSubaccount(i) {
-      state.editingSubaccountIndex = i;
-      saveState();
-      renderAvatarsScreen();
-    }
-
-    function onAvatarNameChange(val) {
-      state.subaccounts[state.editingSubaccountIndex].name = val.slice(0, 20);
-      saveState();
-      updateHeaderUI();
-    }
-
-    function setMonkey(id) {
-      state.subaccounts[state.editingSubaccountIndex].monkeyId = id;
-      saveState();
-      renderAvatarsScreen();
-      updateHeaderUI();
-    }
-
-    function setColor(id) {
-      state.subaccounts[state.editingSubaccountIndex].colorId = id;
-      saveState();
-      renderAvatarsScreen();
-      updateHeaderUI();
-    }
-
+    function setEditingSubaccount(i) { state.editingSubaccountIndex = i; saveState(); renderAvatarsScreen(); }
+    function onAvatarNameChange(val) { state.subaccounts[state.editingSubaccountIndex].name = val.slice(0, 20); saveState(); updateHeaderUI(); }
+    function setMonkey(id) { state.subaccounts[state.editingSubaccountIndex].monkeyId = id; saveState(); renderAvatarsScreen(); updateHeaderUI(); }
+    function setColor(id) { state.subaccounts[state.editingSubaccountIndex].colorId = id; saveState(); renderAvatarsScreen(); updateHeaderUI(); }
     function saveActiveSubaccountChanges() {
       const sub = state.subaccounts[state.editingSubaccountIndex];
       if (!sub.name.trim()) sub.name = `Jugador ${state.editingSubaccountIndex + 1}`;
@@ -1014,7 +1076,7 @@
     }
 
     /* =========================================================================
-       MODALES: CUENTA, AMIGOS Y SALAS (6 DÍGITOS)
+       CUENTA, AMIGOS Y SALAS (SIN DUPLICADOS)
        ========================================================================= */
     function openAccountModal() {
       syncAccountModalUI();
@@ -1022,18 +1084,12 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-
     function closeAccountModal() {
       const modal = document.getElementById('modal-account');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
-
-    function switchAuthTab(mode) {
-      state.authTab = mode;
-      syncAccountModalUI();
-    }
-
+    function switchAuthTab(mode) { state.authTab = mode; syncAccountModalUI(); }
     function syncAccountModalUI() {
       const panel = document.getElementById('account-logged-panel');
       if (state.account) {
@@ -1043,14 +1099,12 @@
       } else {
         panel.classList.add('hidden');
       }
-
       const isReg = state.authTab === 'register';
       document.getElementById('tab-login').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm ${!isReg ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
       document.getElementById('tab-register').className = `flex-1 py-2 rounded-xl font-black text-xs sm:text-sm ${isReg ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700'}`;
       document.getElementById('auth-username-wrap').classList.toggle('hidden', !isReg);
       document.getElementById('auth-submit-btn').textContent = isReg ? 'Crear cuenta' : 'Entrar en línea';
     }
-
     function submitAccountAuth(e) {
       e.preventDefault();
       const email = document.getElementById('auth-email').value.trim();
@@ -1062,7 +1116,6 @@
       syncAccountModalUI();
       showToast(`Sesión iniciada como @${username}`);
     }
-
     function logoutOnlineAccount() {
       state.account = null;
       saveState();
@@ -1077,13 +1130,11 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-
     function closeFriendsModal() {
       const modal = document.getElementById('modal-friends');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
-
     function switchFriendsTab(tab) {
       state.friendsTab = tab;
       const isList = tab === 'list';
@@ -1096,7 +1147,6 @@
       renderFriendsList();
       renderFriendRequests();
     }
-
     function addFriendByQuery() {
       const input = document.getElementById('friend-search-input');
       const name = input.value.trim().toLowerCase().replace(/^@/, '');
@@ -1109,7 +1159,12 @@
       switchFriendsTab('list');
       showToast(`Agregaste a @${name}`);
     }
-
+    function removeFriend(name) {
+      state.friends = state.friends.filter(f => f !== name);
+      saveState();
+      updateHeaderUI();
+      switchFriendsTab('list');
+    }
     function acceptFriendRequest(name) {
       state.friendRequests = (state.friendRequests || []).filter(r => r !== name);
       if (!state.friends.includes(name)) state.friends.push(name);
@@ -1118,7 +1173,6 @@
       switchFriendsTab('requests');
       showToast(`Ahora @${name} es tu amigo`);
     }
-
     function rejectFriendRequest(name) {
       state.friendRequests = (state.friendRequests || []).filter(r => r !== name);
       saveState();
@@ -1126,7 +1180,28 @@
       switchFriendsTab('requests');
       showToast(`Solicitud de @${name} rechazada`);
     }
-
+    function renderFriendsList() {
+      const grid = document.getElementById('friends-list-grid');
+      if (!state.friends.length) {
+        grid.innerHTML = '<div class="text-sm text-slate-500 font-semibold py-4 text-center">Aún no tienes amigos agregados.</div>';
+        return;
+      }
+      grid.innerHTML = state.friends.map((f, i) => `
+        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="flex items-center gap-2.5">
+            ${renderMonkeySVG(i % MONKEYS.length, (i * 2) % COLORS.length, 36)}
+            <div>
+              <div class="text-sm font-black text-slate-900">@${escapeHtml(f)}</div>
+              <div class="text-[11px] font-semibold text-emerald-600">En línea</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="inviteFriendToRoom('${escapeHtml(f)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Invitar</button>
+            <button onclick="removeFriend('${escapeHtml(f)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
     function renderFriendRequests() {
       const grid = document.getElementById('friends-requests-grid');
       const reqs = state.friendRequests || [];
@@ -1150,18 +1225,10 @@
         </div>
       `).join('');
     }
-
-    function removeFriend(name) {
-      state.friends = state.friends.filter(f => f !== name);
-      saveState();
-      updateHeaderUI();
-      renderFriendsList();
-    }
-
     function inviteFriendToRoom(name) {
       if (!state.roomCode) createOnlineRoom(false);
       if (state.roomPlayers.length >= 10) return showToast('La sala ya está llena (máx. 10)');
-      if (!state.roomPlayers.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+      if (!state.roomPlayers.some(p => p.name.toLowerCase() === `@${name}`.toLowerCase())) {
         state.roomPlayers.push({
           name: `@${name}`,
           monkeyId: Math.floor(Math.random() * MONKEYS.length),
@@ -1174,61 +1241,7 @@
         updateHeaderUI();
         if (document.getElementById('screen-room-lobby').classList.contains('active')) renderRoomLobby();
       }
-      showToast(`@${name} se unió a la sala ${state.roomCode} (${state.roomPlayers.length}/10)`);
-    }
-
-    function closeFriendsModal() {
-      const modal = document.getElementById('modal-friends');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function addFriendByQuery() {
-      const input = document.getElementById('friend-search-input');
-      const name = input.value.trim().toLowerCase().replace(/^@/, '');
-      if (!name) return showToast('Escribe un usuario');
-      if (state.friends.includes(name)) return showToast('Ya está en tu lista');
-      state.friends.push(name);
-      saveState();
-      updateHeaderUI();
-      input.value = '';
-      renderFriendsList();
-      showToast(`Agregaste a @${name}`);
-    }
-
-    function removeFriend(name) {
-      state.friends = state.friends.filter(f => f !== name);
-      saveState();
-      updateHeaderUI();
-      renderFriendsList();
-    }
-
-    function inviteFriendToRoom(name) {
-      if (!state.roomCode) createOnlineRoom(false);
-      showToast(`Invitación enviada a @${name} (Sala ${state.roomCode})`);
-    }
-
-    function renderFriendsList() {
-      const grid = document.getElementById('friends-list-grid');
-      if (!state.friends.length) {
-        grid.innerHTML = '<div class="text-sm text-slate-500 font-semibold py-4 text-center">Aún no tienes amigos agregados.</div>';
-        return;
-      }
-      grid.innerHTML = state.friends.map((f, i) => `
-        <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200">
-          <div class="flex items-center gap-2.5">
-            ${renderMonkeySVG(i % MONKEYS.length, (i * 2) % COLORS.length, 36)}
-            <div>
-              <div class="text-sm font-black text-slate-900">@${escapeHtml(f)}</div>
-              <div class="text-[11px] font-semibold text-emerald-600">En línea</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="inviteFriendToRoom('${escapeHtml(f)}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">Invitar</button>
-            <button onclick="removeFriend('${escapeHtml(f)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-extrabold">✕</button>
-          </div>
-        </div>
-      `).join('');
+      showToast(`@${name} se unió a la sala ${state.roomCode}`);
     }
 
     function openRoomsModal() {
@@ -1243,103 +1256,11 @@
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-
     function closeRoomsModal() {
       const modal = document.getElementById('modal-rooms');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
-
-    function renderRoomLobby() {
-      const code = state.roomCode || 'FBANEW';
-      document.getElementById('lobby-room-code').textContent = code;
-
-      if (!state.roomPlayers || !state.roomPlayers.length) {
-        const sub = state.subaccounts[state.activeSubaccountIndex];
-        state.roomPlayers = [{
-          name: state.account ? `@${state.account.username}` : sub.name,
-          monkeyId: sub.monkeyId,
-          colorId: sub.colorId,
-          host: true
-        }];
-      }
-
-      const players = state.roomPlayers.slice(0, 10);
-      document.getElementById('lobby-players-count').textContent = `${players.length} / 10`;
-
-      const slots = Array.from({ length: 10 }, (_, i) => {
-        const p = players[i];
-        if (p) {
-          return `
-            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
-              ${renderMonkeySVG(p.monkeyId, p.colorId, 38)}
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
-                <div class="text-[10px] font-bold text-emerald-600">${p.host ? 'Anfitrión' : 'En sala'}</div>
-              </div>
-              ${!p.host ? `<button onclick="kickRoomPlayer(${i})" class="text-[10px] font-black text-rose-500 hover:text-rose-700" title="Quitar">✕</button>` : ''}
-            </div>
-          `;
-        }
-        return `
-          <div class="p-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/40 flex items-center justify-center text-[11px] font-bold text-slate-400 min-h-[64px]">
-            Espacio ${i + 1} libre
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('lobby-players-grid').innerHTML = slots;
-
-      const gameStyles = {
-        quiz: 'from-blue-600 to-blue-700',
-        verdad: 'from-rose-500 to-red-600',
-        ahorcado: 'from-emerald-600 to-teal-700',
-        impostor: 'from-slate-700 to-indigo-900',
-        prefieres: 'from-purple-600 to-violet-700',
-        subasta: 'from-amber-500 to-emerald-600',
-        conocen: 'from-sky-500 via-blue-600 to-indigo-600'
-      };
-
-      document.getElementById('lobby-games-grid').innerHTML = Object.entries(GAMES_META).map(([key, meta]) => `
-        <button onclick="selectGame('${key}')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br ${gameStyles[key] || 'from-slate-700 to-slate-900'} shadow-md">
-          <div class="flex items-start justify-between mb-2">
-            <span class="text-2xl">${meta.icon}</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">${meta.badge}</span>
-          </div>
-          <div class="font-black text-base leading-tight">${meta.title}</div>
-          <div class="text-xs text-white/85 font-semibold mt-1">${meta.sub}</div>
-        </button>
-      `).join('');
-    }
-
-    function addSimulatedRoomPlayer() {
-      if (!state.roomPlayers) state.roomPlayers = [];
-      if (state.roomPlayers.length >= 10) return showToast('Máximo 10 jugadores por sala');
-      const idx = state.roomPlayers.length;
-      const sub = state.subaccounts[idx % 10];
-      state.roomPlayers.push({
-        name: `Invitado ${idx + 1}`,
-        monkeyId: sub.monkeyId,
-        colorId: sub.colorId,
-        host: false
-      });
-      state.setup.playersCount = state.roomPlayers.length;
-      state.setup.playerNames = state.roomPlayers.map(p => p.name);
-      saveState();
-      updateHeaderUI();
-      renderRoomLobby();
-    }
-
-    function kickRoomPlayer(i) {
-      if (!state.roomPlayers || i <= 0) return;
-      state.roomPlayers.splice(i, 1);
-      state.setup.playersCount = Math.max(1, state.roomPlayers.length);
-      state.setup.playerNames = state.roomPlayers.map(p => p.name);
-      saveState();
-      updateHeaderUI();
-      renderRoomLobby();
-    }
-
     function createOnlineRoom(showBox = true) {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let code = '';
@@ -1357,37 +1278,22 @@
       saveState();
       updateHeaderUI();
       if (showBox) {
-        const box = document.getElementById('created-room-code-box');
-        const txt = document.getElementById('created-room-code-text');
-        if (box && txt) {
-          box.classList.remove('hidden');
-          txt.textContent = code;
-        }
+        document.getElementById('created-room-code-box').classList.remove('hidden');
+        document.getElementById('created-room-code-text').textContent = code;
         showToast(`Sala creada: ${code}`);
         return;
       }
-      showToast(`Sala creada: ${code}`);
       closeRoomsModal();
       navigateTo('screen-room-lobby');
     }
-
     function joinOnlineRoom(rawCode) {
       const code = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
       if (code.length !== 6) return showToast('El código debe tener 6 letras o números');
       state.roomCode = code;
       const sub = state.subaccounts[state.activeSubaccountIndex];
-      const me = {
-        name: state.account ? `@${state.account.username}` : sub.name,
-        monkeyId: sub.monkeyId,
-        colorId: sub.colorId,
-        host: false
-      };
-      // Si ya hay jugadores guardados para este código, mantenemos la lista y agregamos al usuario si no está
+      const me = { name: state.account ? `@${state.account.username}` : sub.name, monkeyId: sub.monkeyId, colorId: sub.colorId, host: false };
       if (!state.roomPlayers || !state.roomPlayers.length) {
-        state.roomPlayers = [
-          { name: '@anfitrion', monkeyId: 3, colorId: 2, host: true },
-          me
-        ];
+        state.roomPlayers = [{ name: '@anfitrion', monkeyId: 3, colorId: 2, host: true }, me];
       } else if (!state.roomPlayers.some(p => p.name === me.name) && state.roomPlayers.length < 10) {
         state.roomPlayers.push(me);
       }
@@ -1396,82 +1302,154 @@
       saveState();
       updateHeaderUI();
       closeRoomsModal();
-      showToast(`Te uniste a la sala ${state.roomCode}`);
+      showToast(`Te uniste a la sala ${code}`);
       navigateTo('screen-room-lobby');
     }
-
     function leaveOnlineRoom() {
       state.roomCode = null;
       saveState();
       updateHeaderUI();
       showToast('Saliste de la sala');
     }
-
     function copyRoomCode() {
       if (!state.roomCode) return;
       try {
-        navigator.clipboard?.writeText(state.roomCode);
+        const ta = document.createElement('textarea');
+        ta.value = state.roomCode;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
       } catch {}
       showToast(`Código ${state.roomCode} copiado`);
     }
 
+    function renderRoomLobby() {
+      document.getElementById('lobby-room-code').textContent = state.roomCode || '------';
+      if (!state.roomPlayers || !state.roomPlayers.length) {
+        const sub = state.subaccounts[state.activeSubaccountIndex];
+        state.roomPlayers = [{ name: state.account ? `@${state.account.username}` : sub.name, monkeyId: sub.monkeyId, colorId: sub.colorId, host: true }];
+      }
+      const players = state.roomPlayers.slice(0, 10);
+      document.getElementById('lobby-players-count').textContent = `${players.length} / 10`;
+
+      document.getElementById('lobby-players-grid').innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const p = players[i];
+        if (p) {
+          return `
+            <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+              ${renderMonkeySVG(p.monkeyId, p.colorId, 38)}
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[10px] font-bold text-emerald-600">${p.host ? 'Anfitrión' : 'En sala'}</div>
+              </div>
+              ${!p.host ? `<button onclick="kickRoomPlayer(${i})" class="text-[10px] font-black text-rose-500 hover:text-rose-700" title="Quitar">✕</button>` : ''}
+            </div>
+          `;
+        }
+        return `<div class="p-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/40 flex items-center justify-center text-[11px] font-bold text-slate-400 min-h-[64px]">Espacio ${i + 1} libre</div>`;
+      }).join('');
+
+      const gameStyles = {
+        quiz: 'from-blue-600 to-blue-700',
+        verdad: 'from-rose-500 to-red-600',
+        ahorcado: 'from-emerald-600 to-teal-700',
+        impostor: 'from-slate-700 to-indigo-900',
+        prefieres: 'from-purple-600 to-violet-700',
+        subasta: 'from-amber-500 to-emerald-600',
+        conocen: 'from-sky-500 via-blue-600 to-indigo-600'
+      };
+      document.getElementById('lobby-games-grid').innerHTML = Object.entries(GAMES_META).map(([key, meta]) => `
+        <button onclick="selectGame('${key}')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br ${gameStyles[key]} shadow-md">
+          <div class="flex items-start justify-between mb-2">
+            <span class="text-2xl">${meta.icon}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">${meta.badge}</span>
+          </div>
+          <div class="font-black text-base leading-tight">${meta.title}</div>
+          <div class="text-xs text-white/85 font-semibold mt-1">${meta.sub}</div>
+        </button>
+      `).join('');
+    }
+    function addSimulatedRoomPlayer() {
+      if (!state.roomPlayers) state.roomPlayers = [];
+      if (state.roomPlayers.length >= 10) return showToast('Máximo 10 jugadores por sala');
+      const idx = state.roomPlayers.length;
+      const sub = state.subaccounts[idx % 10];
+      state.roomPlayers.push({ name: `Invitado ${idx + 1}`, monkeyId: sub.monkeyId, colorId: sub.colorId, host: false });
+      state.setup.playersCount = state.roomPlayers.length;
+      state.setup.playerNames = state.roomPlayers.map(p => p.name);
+      saveState();
+      updateHeaderUI();
+      renderRoomLobby();
+    }
+    function kickRoomPlayer(i) {
+      if (!state.roomPlayers || i <= 0) return;
+      state.roomPlayers.splice(i, 1);
+      state.setup.playersCount = Math.max(1, state.roomPlayers.length);
+      state.setup.playerNames = state.roomPlayers.map(p => p.name);
+      saveState();
+      updateHeaderUI();
+      renderRoomLobby();
+    }
+
     /* =========================================================================
-       CONFIGURACIÓN Y MOTOR DE LOS 7 JUEGOS
+       CONFIGURACIÓN DE TEMA Y MODO + MOTOR DE LOS 7 JUEGOS
        ========================================================================= */
     function selectGame(gameKey) {
       state.currentGame = gameKey;
       const minP = GAMES_META[gameKey].minPlayers;
-      if (state.setup.playersCount < minP) {
-        state.setup.playersCount = minP;
-      }
+      if (state.setup.playersCount < minP) state.setup.playersCount = minP;
       saveState();
       navigateTo('screen-setup');
     }
 
+    function setGameTheme(gameKey, theme) {
+      state.setup.selectedTheme[gameKey] = theme;
+      saveState();
+      renderSetupScreen();
+    }
+
+    function setGameMode(gameKey, mode) {
+      state.setup.selectedMode[gameKey] = mode;
+      saveState();
+      renderSetupScreen();
+    }
+
     function renderSetupScreen() {
-      const meta = GAMES_META[state.currentGame];
+      const key = state.currentGame;
+      const meta = GAMES_META[key];
+      const curTheme = state.setup.selectedTheme[key] || meta.themes[0];
+      const curMode = state.setup.selectedMode[key] || meta.modes[0];
+
       document.getElementById('setup-icon').textContent = meta.icon;
       document.getElementById('setup-title').textContent = meta.title;
       document.getElementById('setup-badge').textContent = meta.badge;
       document.getElementById('setup-sub').textContent = meta.sub;
 
-      const opts = document.getElementById('setup-options');
-      if (state.currentGame === 'verdad') {
-        const modes = ['Normal', 'Picante', 'Fiesta', 'Insano'];
-        opts.innerHTML = `
-          <div class="text-xs font-black uppercase text-slate-500 mb-2">Nivel de retos</div>
+      document.getElementById('setup-options').innerHTML = `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-black uppercase tracking-wide text-slate-500 mb-2.5">${meta.themeLabel}</div>
           <div class="flex flex-wrap gap-2">
-            ${modes.map(m => `
-              <button onclick="setVerdadMode('${m}')" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border ${state.setup.verdadMode === m ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">${m}</button>
+            ${meta.themes.map(t => `
+              <button onclick="setGameTheme('${key}', '${t}')" class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border transition ${curTheme === t ? meta.accentClass + ' shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                ${t}
+              </button>
             `).join('')}
           </div>
-        `;
-      } else if (state.currentGame === 'conocen') {
-        opts.innerHTML = `
-          <div class="text-xs font-black uppercase text-slate-500 mb-2">Meta de puntos</div>
-          <div class="flex gap-2">
-            ${[5, 10, 15].map(g => `
-              <button onclick="setConocenGoal(${g})" class="px-4 py-2 rounded-xl font-extrabold text-xs sm:text-sm border ${state.setup.conocenGoal === g ? 'bg-blue-600 text-white border-blue-600' : 'bg-slate-50 text-slate-700 border-slate-200'}">${g} pts</button>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-black uppercase tracking-wide text-slate-500 mb-2.5">${meta.modeLabel}</div>
+          <div class="flex flex-wrap gap-2">
+            ${meta.modes.map(m => `
+              <button onclick="setGameMode('${key}', '${m}')" class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border transition ${curMode === m ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                ${m}
+              </button>
             `).join('')}
           </div>
-        `;
-      } else {
-        opts.innerHTML = '';
-      }
+        </div>
+      `;
 
       renderSetupPlayers();
-    }
-
-    function setVerdadMode(m) {
-      state.setup.verdadMode = m;
-      saveState();
-      renderSetupScreen();
-    }
-
-    function setConocenGoal(g) {
-      state.setup.conocenGoal = g;
-      saveState();
-      renderSetupScreen();
     }
 
     function renderSetupPlayers() {
@@ -1490,12 +1468,7 @@
         `;
       }).join('');
     }
-
-    function updatePlayerName(i, val) {
-      state.setup.playerNames[i] = val.trim() || `Jugador ${i + 1}`;
-      saveState();
-    }
-
+    function updatePlayerName(i, val) { state.setup.playerNames[i] = val.trim() || `Jugador ${i + 1}`; saveState(); }
     function addPlayer() {
       if (state.setup.playersCount >= 10) return showToast('Máximo 10 jugadores');
       const idx = state.setup.playersCount;
@@ -1504,7 +1477,6 @@
       saveState();
       renderSetupPlayers();
     }
-
     function removePlayer() {
       const min = GAMES_META[state.currentGame].minPlayers;
       if (state.setup.playersCount <= min) return showToast(`Mínimo ${min} jugadores`);
@@ -1512,49 +1484,74 @@
       saveState();
       renderSetupPlayers();
     }
-
-    function stopGameAndSetup() {
-      clearInterval(gameRuntime.timer);
-      navigateTo('screen-setup');
-    }
+    function stopGameAndSetup() { clearInterval(gameRuntime.timer); navigateTo('screen-setup'); }
 
     function startGame() {
       clearInterval(gameRuntime.timer);
+      const key = state.currentGame;
+      const theme = state.setup.selectedTheme[key];
+      const mode = state.setup.selectedMode[key];
+      const initialCash = key === 'subasta' ? (parseInt(String(mode).replace(/\D/g, ''), 10) || 50) : 0;
       const players = Array.from({ length: state.setup.playersCount }, (_, i) => ({
         name: state.setup.playerNames[i] || `Jugador ${i + 1}`,
         score: 0,
+        cash: initialCash,
         sub: state.subaccounts[i % 10]
       }));
 
+      // Filtrado por tema
+      const quizPool = theme === 'Mixto' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.theme === theme);
+      const ahorcadoPool = theme === 'Mixto' ? AHORCADO_WORDS : AHORCADO_WORDS.filter(w => w.hint === theme);
+      const impostorPool = theme === 'Mixto' ? IMPOSTOR_BANK : IMPOSTOR_BANK.filter(w => w.hint === theme);
+      let prefieresPool = theme === 'Mixto' ? PREFIERES_BANK : PREFIERES_BANK.filter(p => p.theme === theme);
+      if (key === 'prefieres' && mode === 'Insano') {
+        const insanoOnly = prefieresPool.filter(p => p.mode === 'Insano');
+        if (insanoOnly.length) prefieresPool = insanoOnly;
+      }
+      const subastaPool = theme === 'Todas' ? SUBASTA_ITEMS : SUBASTA_ITEMS.filter(s => s.cat === theme);
+
+      const impSet = new Set();
+      const targetImpostors = (mode === '2 Impostores' && players.length >= 4) ? 2 : 1;
+      while (impSet.size < targetImpostors) impSet.add(Math.floor(Math.random() * players.length));
+
       gameRuntime = {
-        game: state.currentGame,
+        game: key,
+        theme,
+        mode,
         players,
         turn: 0,
         qIndex: 0,
-        timerLeft: 10,
+        timerLeft: mode === 'Rápido 5s' ? 5 : 10,
+        quizPool: quizPool.length ? quizPool : QUIZ_BANK,
+        ahorcadoPool: ahorcadoPool.length ? ahorcadoPool : AHORCADO_WORDS,
+        impostorPool: impostorPool.length ? impostorPool : IMPOSTOR_BANK,
+        prefieresPool: prefieresPool.length ? prefieresPool : PREFIERES_BANK,
+        subastaPool: subastaPool.length ? subastaPool : SUBASTA_ITEMS,
         guessed: [],
         wrong: 0,
-        wordObj: AHORCADO_WORDS[Math.floor(Math.random() * AHORCADO_WORDS.length)],
-        impostorIdx: Math.floor(Math.random() * players.length),
+        maxWrong: mode === 'Difícil 3 errores' ? 3 : 6,
+        wordObj: (ahorcadoPool.length ? ahorcadoPool : AHORCADO_WORDS)[Math.floor(Math.random() * (ahorcadoPool.length ? ahorcadoPool.length : AHORCADO_WORDS.length))],
+        impostorIdxs: Array.from(impSet),
         revealImpostor: false,
-        bidAmount: 20,
+        initialCash,
+        bidInput: 1,
         highestBid: 0,
         highestBidder: null,
+        goal: parseInt(mode, 10) || (mode === 'Meta 15 pts' ? 15 : 10),
         winner: null
       };
 
-      const meta = GAMES_META[state.currentGame];
+      const meta = GAMES_META[key];
       document.getElementById('gp-icon').textContent = meta.icon;
       document.getElementById('gp-title').textContent = meta.title;
-      document.getElementById('gp-meta').textContent = meta.sub;
+      document.getElementById('gp-meta').textContent = `Tema: ${theme} · Modo: ${mode}`;
 
       navigateTo('screen-gameplay');
       renderGameplay();
     }
 
     function renderScoreboard() {
-      const el = document.getElementById('gp-scoreboard');
-      el.innerHTML = `
+      document.getElementById('gp-scoreboard').innerHTML = `
         <div class="text-xs font-black uppercase text-slate-400 mb-2.5">Marcador</div>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2">
           ${gameRuntime.players.map((p, i) => `
@@ -1562,7 +1559,7 @@
               <div class="shrink-0">${renderMonkeySVG(p.sub.monkeyId, p.sub.colorId, 28)}</div>
               <div class="min-w-0">
                 <div class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(p.name)}</div>
-                <div class="text-sm font-black text-blue-600">${p.score} pts</div>
+                <div class="text-sm font-black text-blue-600">${p.score} pts${gameRuntime.game === 'subasta' ? ` <span class="text-emerald-700 font-extrabold">· $${p.cash}</span>` : ''}</div>
               </div>
             </div>
           `).join('')}
@@ -1575,14 +1572,27 @@
       const body = document.getElementById('gp-body');
       const current = gameRuntime.players[gameRuntime.turn];
 
+      if (gameRuntime.winner) {
+        body.innerHTML = `
+          <div class="text-center py-8">
+            <div class="text-5xl mb-2">🏆</div>
+            <h3 class="text-3xl font-black text-slate-900 mb-2">¡Ganó ${escapeHtml(gameRuntime.winner.name)}!</h3>
+            <p class="text-slate-600 font-semibold mb-6">Logró ${gameRuntime.winner.score} puntos en modo ${escapeHtml(gameRuntime.mode)}.</p>
+            <button onclick="startGame()" class="px-7 py-3 rounded-2xl bg-blue-600 text-white font-black shadow">Jugar de nuevo</button>
+          </div>
+        `;
+        return;
+      }
+
       if (gameRuntime.game === 'quiz') {
-        const item = QUIZ_BANK[gameRuntime.qIndex % QUIZ_BANK.length];
-        gameRuntime.timerLeft = 10;
+        const item = gameRuntime.quizPool[gameRuntime.qIndex % gameRuntime.quizPool.length];
+        const useTimer = gameRuntime.mode !== 'Sin tiempo';
+        gameRuntime.timerLeft = gameRuntime.mode === 'Rápido 5s' ? 5 : 10;
         clearInterval(gameRuntime.timer);
         body.innerHTML = `
           <div class="flex items-center justify-between mb-3">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black">Turno de: ${escapeHtml(current.name)}</span>
-            <span id="quiz-timer" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">⏱ 10s</span>
+            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-black">Turno de: ${escapeHtml(current.name)} · ${item.theme}</span>
+            <span id="quiz-timer" class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">${useTimer ? `⏱ ${gameRuntime.timerLeft}s` : '♾ Sin tiempo'}</span>
           </div>
           <h3 class="text-xl sm:text-2xl font-black text-slate-900 mb-4">${escapeHtml(item.q)}</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1591,25 +1601,29 @@
             `).join('')}
           </div>
         `;
-        gameRuntime.timer = setInterval(() => {
-          gameRuntime.timerLeft--;
-          const tEl = document.getElementById('quiz-timer');
-          if (tEl) tEl.textContent = `⏱ ${gameRuntime.timerLeft}s`;
-          if (gameRuntime.timerLeft <= 0) {
-            clearInterval(gameRuntime.timer);
-            current.score = Math.max(0, current.score - 1);
-            playTone(200, 0.2, 'sawtooth');
-            showToast('¡Tiempo agotado! -1 pt');
-            nextTurnQuiz();
-          }
-        }, 1000);
+        if (useTimer) {
+          gameRuntime.timer = setInterval(() => {
+            gameRuntime.timerLeft--;
+            const tEl = document.getElementById('quiz-timer');
+            if (tEl) tEl.textContent = `⏱ ${gameRuntime.timerLeft}s`;
+            if (gameRuntime.timerLeft <= 0) {
+              clearInterval(gameRuntime.timer);
+              current.score = Math.max(0, current.score - 1);
+              playTone(200, 0.2, 'sawtooth');
+              showToast('¡Tiempo agotado! -1 pt');
+              nextTurnQuiz();
+            }
+          }, 1000);
+        }
       } else if (gameRuntime.game === 'verdad') {
-        const pool = VERDAD_BANK[state.setup.verdadMode] || VERDAD_BANK.Normal;
-        const prompt = pool[gameRuntime.qIndex % pool.length];
+        const pool = VERDAD_BANK[gameRuntime.mode] || VERDAD_BANK.Normal;
+        const filtered = gameRuntime.theme === 'Mixto' ? pool : pool.filter(p => p.theme === gameRuntime.theme);
+        const activePool = filtered.length ? filtered : pool;
+        const prompt = activePool[gameRuntime.qIndex % activePool.length];
         body.innerHTML = `
           <div class="text-center py-4">
-            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black">Turno de ${escapeHtml(current.name)} · ${state.setup.verdadMode}</span>
-            <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt)}</h3>
+            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black">Turno de ${escapeHtml(current.name)} · ${gameRuntime.theme} · ${gameRuntime.mode}</span>
+            <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt.text)}</h3>
             <div class="flex flex-wrap justify-center gap-3">
               <button onclick="scoreAndNext(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Cumplido (+1 pt)</button>
               <button onclick="scoreAndNext(0)" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente turno</button>
@@ -1618,16 +1632,42 @@
         `;
       } else if (gameRuntime.game === 'ahorcado') {
         const word = gameRuntime.wordObj.word;
-        const display = word.split('').map(ch => gameRuntime.guessed.includes(ch) ? ch : '_').join(' ');
+        const display = word.split('').map(ch => (ch === ' ' || gameRuntime.guessed.includes(ch)) ? ch : '_').join(' ');
         const letters = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'.split('');
         const won = !display.includes('_');
-        const lost = gameRuntime.wrong >= 6;
+        const lost = gameRuntime.wrong >= gameRuntime.maxWrong;
+        const showHint = gameRuntime.mode !== 'Sin pistas';
         body.innerHTML = `
           <div class="text-center mb-4">
-            <div class="text-xs font-black text-emerald-700 uppercase">Turno de ${escapeHtml(current.name)} · Pista: ${gameRuntime.wordObj.hint} · Errores: ${gameRuntime.wrong}/6</div>
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-2">
+              <div class="text-xs font-black text-emerald-700 uppercase">Turno de ${escapeHtml(current.name)} ${showHint ? `· Pista: ${escapeHtml(gameRuntime.wordObj.hint)}` : '· Sin pistas'} · Errores: ${gameRuntime.wrong}/${gameRuntime.maxWrong}</div>
+              <button onclick="toggleCustomAhorcado()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-black transition">
+                ${gameRuntime.showCustomAhorcado ? 'Cerrar personalizada' : '✏️ Poner palabra y pista'}
+              </button>
+            </div>
+            ${gameRuntime.showCustomAhorcado ? `
+              <form onsubmit="submitCustomAhorcado(event)" class="max-w-md mx-auto my-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2.5">
+                <div class="text-xs font-black text-slate-800">Un jugador escribe la palabra en secreto:</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <input id="custom-ahorcado-word" type="password" maxlength="20" required placeholder="Palabra secreta"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:border-emerald-500" />
+                  <input id="custom-ahorcado-hint" type="text" maxlength="30" placeholder="Pista (opcional)"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:border-emerald-500" />
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-semibold text-slate-500">Se oculta al escribir para no dar spoilers.</span>
+                  <button type="submit" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shrink-0">Usar palabra</button>
+                </div>
+              </form>
+            ` : ''}
+            <div class="flex justify-center my-3">
+              <div class="rounded-3xl bg-amber-50 border-2 border-amber-200 px-6 py-3 shadow-inner">
+                ${renderAhorcadoSVG(gameRuntime.wrong, gameRuntime.maxWrong)}
+              </div>
+            </div>
             <div class="text-3xl sm:text-4xl font-black tracking-[0.25em] text-slate-900 my-4">${display}</div>
             ${won ? `<div class="text-emerald-600 font-black mb-3">¡Adivinaste! +2 pts para ${escapeHtml(current.name)}</div>` : ''}
-            ${lost ? `<div class="text-rose-600 font-black mb-3">Era: ${word}</div>` : ''}
+            ${lost ? `<div class="text-rose-600 font-black mb-3">Era: ${escapeHtml(word)}</div>` : ''}
             ${(won || lost) ? `<button onclick="resetAhorcado(${won ? 2 : 0})" class="px-6 py-2.5 rounded-xl bg-emerald-600 text-white font-black mb-4">Nueva palabra</button>` : ''}
           </div>
           <div class="flex flex-wrap justify-center gap-1.5">
@@ -1638,16 +1678,17 @@
           </div>
         `;
       } else if (gameRuntime.game === 'impostor') {
-        const bank = IMPOSTOR_BANK[gameRuntime.qIndex % IMPOSTOR_BANK.length];
-        const isImpostor = gameRuntime.turn === gameRuntime.impostorIdx;
+        const bank = gameRuntime.impostorPool[gameRuntime.qIndex % gameRuntime.impostorPool.length];
+        const isImpostor = gameRuntime.impostorIdxs.includes(gameRuntime.turn);
+        const showHint = gameRuntime.mode === 'Con pista';
         body.innerHTML = `
           <div class="text-center py-4">
-            <div class="text-xs font-black uppercase text-indigo-700 mb-2">Jugador actual: ${escapeHtml(current.name)}</div>
+            <div class="text-xs font-black uppercase text-indigo-700 mb-2">Jugador actual: ${escapeHtml(current.name)} · Modo: ${gameRuntime.mode}</div>
             <div class="rounded-3xl bg-slate-900 text-white p-6 max-w-md mx-auto mb-5">
               ${gameRuntime.revealImpostor
                 ? (isImpostor
-                    ? `<div class="text-rose-400 font-black text-2xl mb-1">¡ERES EL IMPOSTOR!</div><div class="text-slate-300 text-sm">Pista: ${bank.hint}</div>`
-                    : `<div class="text-emerald-400 font-black text-2xl mb-1">${bank.word}</div><div class="text-slate-300 text-sm">Pista: ${bank.hint}</div>`)
+                    ? `<div class="text-rose-400 font-black text-2xl mb-1">¡ERES EL IMPOSTOR!</div><div class="text-slate-300 text-sm">${showHint ? `Pista: ${bank.hint}` : 'Disimula y descubre la palabra'}</div>`
+                    : `<div class="text-emerald-400 font-black text-2xl mb-1">${bank.word}</div><div class="text-slate-300 text-sm">Categoría: ${bank.hint}</div>`)
                 : `<div class="text-slate-400 font-bold">Toca revelar en secreto para ver tu rol</div>`
               }
             </div>
@@ -1659,10 +1700,10 @@
           </div>
         `;
       } else if (gameRuntime.game === 'prefieres') {
-        const item = PREFIERES_BANK[gameRuntime.qIndex % PREFIERES_BANK.length];
+        const item = gameRuntime.prefieresPool[gameRuntime.qIndex % gameRuntime.prefieresPool.length];
         body.innerHTML = `
           <div class="text-center mb-4">
-            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-black">${item.tag} · Turno de ${escapeHtml(current.name)}</span>
+            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-black">${item.theme} · ${gameRuntime.mode} · Turno de ${escapeHtml(current.name)}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button onclick="scoreAndNext(1)" class="p-6 rounded-3xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xl shadow-md">${escapeHtml(item.a)}</button>
@@ -1670,20 +1711,54 @@
           </div>
         `;
       } else if (gameRuntime.game === 'subasta') {
-        const item = SUBASTA_ITEMS[gameRuntime.qIndex % SUBASTA_ITEMS.length];
+        const item = gameRuntime.subastaPool[gameRuntime.qIndex % gameRuntime.subastaPool.length];
+        const minBid = Math.max(1, gameRuntime.highestBid + 1);
+        const maxBid = current.cash;
+        const canBid = maxBid >= minBid;
+        const currentBidVal = canBid ? Math.min(maxBid, Math.max(minBid, Number(gameRuntime.bidInput) || minBid)) : 0;
+        gameRuntime.bidInput = currentBidVal;
+
         body.innerHTML = `
           <div class="text-center py-3">
-            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">Categoría: ${item.cat}</span>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black">Categoría: ${item.cat} · Inicial: $${gameRuntime.initialCash}</span>
             <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-3 mb-2">${escapeHtml(item.title)}</h3>
-            <div class="text-sm font-bold text-slate-600 mb-5">
+            <div class="text-sm font-bold text-slate-600 mb-4">
               Puja más alta: <span class="text-emerald-700 font-black">$${gameRuntime.highestBid}</span>
               ${gameRuntime.highestBidder !== null ? `(${escapeHtml(gameRuntime.players[gameRuntime.highestBidder].name)})` : '(Nadie aún)'}
             </div>
-            <div class="flex flex-wrap justify-center gap-2 mb-5">
-              ${[20, 50, 100].map(amt => `
-                <button onclick="placeBid(${amt})" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black shadow">Pujar $${amt} · ${escapeHtml(current.name)}</button>
-              `).join('')}
+
+            <div class="max-w-md mx-auto rounded-2xl bg-slate-50 border border-slate-200 p-4 mb-5">
+              <div class="flex items-center justify-between text-xs font-black mb-2">
+                <span class="text-slate-700">Turno: ${escapeHtml(current.name)}</span>
+                <span class="text-emerald-700">Tu saldo: $${current.cash}</span>
+              </div>
+              ${canBid ? `
+                <div class="flex items-center gap-3 mb-3">
+                  <input id="subasta-bid-range" type="range" min="${minBid}" max="${maxBid}" value="${currentBidVal}"
+                    oninput="syncAuctionBidInput(this.value)" class="flex-1 accent-amber-500 cursor-pointer" />
+                  <div class="flex items-center border-2 border-slate-200 bg-white rounded-xl px-2 py-1">
+                    <span class="font-black text-slate-500 mr-1">$</span>
+                    <input id="subasta-bid-number" type="number" min="${minBid}" max="${maxBid}" value="${currentBidVal}"
+                      oninput="syncAuctionBidInput(this.value)" class="w-16 font-black text-slate-900 text-center focus:outline-none" />
+                  </div>
+                </div>
+                <div class="flex flex-wrap justify-center gap-1.5 mb-3">
+                  <button onclick="bumpAuctionBid(1)" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold">+$1</button>
+                  <button onclick="bumpAuctionBid(5)" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold">+$5</button>
+                  <button onclick="bumpAuctionBid(10)" class="px-3 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-extrabold">+$10</button>
+                  <button onclick="syncAuctionBidInput(${maxBid})" class="px-3 py-1 rounded-lg bg-amber-100 border border-amber-300 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">All-in ($${maxBid})</button>
+                </div>
+                <button onclick="placeCustomBid()" class="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black shadow transition">
+                  Pujar $${currentBidVal} (Mín. $${minBid} · Máx. $${maxBid})
+                </button>
+              ` : `
+                <div class="text-sm font-bold text-rose-600 py-2">
+                  ${current.cash <= 0 ? 'Te quedaste sin dinero ($0). No puedes pujar.' : `Tu saldo ($${current.cash}) no alcanza para superar $${gameRuntime.highestBid}.`}
+                </div>
+                <button onclick="passAuctionTurn()" class="mt-2 px-5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-black">Pasar turno</button>
+              `}
             </div>
+
             <div class="flex flex-wrap justify-center gap-3">
               <button onclick="awardAuction()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Otorgar lote</button>
               <button onclick="nextAuctionItem()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente lote</button>
@@ -1691,22 +1766,11 @@
           </div>
         `;
       } else if (gameRuntime.game === 'conocen') {
-        const goal = state.setup.conocenGoal;
-        const prompt = CONOCEN_BANK[gameRuntime.qIndex % CONOCEN_BANK.length];
-        if (gameRuntime.winner) {
-          body.innerHTML = `
-            <div class="text-center py-8">
-              <div class="text-4xl mb-2">🏆</div>
-              <h3 class="text-3xl font-black text-slate-900 mb-2">¡Ganó ${escapeHtml(gameRuntime.winner.name)}!</h3>
-              <p class="text-slate-600 font-semibold mb-6">Alcanzó la meta de ${goal} puntos.</p>
-              <button onclick="startGame()" class="px-7 py-3 rounded-2xl bg-blue-600 text-white font-black">Jugar de nuevo</button>
-            </div>
-          `;
-          return;
-        }
+        const pool = CONOCEN_BANK[gameRuntime.theme] || CONOCEN_BANK.Normal;
+        const prompt = pool[gameRuntime.qIndex % pool.length];
         body.innerHTML = `
           <div class="text-center py-4">
-            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-black">Meta: ${goal} pts · Turno de ${escapeHtml(current.name)}</span>
+            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-black">Modo: ${gameRuntime.theme} · Meta: ${gameRuntime.goal} pts · Turno de ${escapeHtml(current.name)}</span>
             <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt)}</h3>
             <div class="flex flex-wrap justify-center gap-3">
               <button onclick="scoreConocen(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Acertaron (+1 pt)</button>
@@ -1719,12 +1783,13 @@
 
     function answerQuiz(idx) {
       clearInterval(gameRuntime.timer);
-      const item = QUIZ_BANK[gameRuntime.qIndex % QUIZ_BANK.length];
+      const item = gameRuntime.quizPool[gameRuntime.qIndex % gameRuntime.quizPool.length];
       const current = gameRuntime.players[gameRuntime.turn];
       if (idx === item.ans) {
         current.score += 1;
         playTone(660, 0.16, 'triangle');
         showToast('¡Correcto! +1 pt');
+        if (gameRuntime.mode === 'Meta 15 pts' && current.score >= 15) gameRuntime.winner = current;
       } else {
         current.score = Math.max(0, current.score - 1);
         playTone(210, 0.2, 'sawtooth');
@@ -1732,13 +1797,11 @@
       }
       nextTurnQuiz();
     }
-
     function nextTurnQuiz() {
       gameRuntime.qIndex++;
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       renderGameplay();
     }
-
     function scoreAndNext(pts) {
       gameRuntime.players[gameRuntime.turn].score += pts;
       playTone(pts > 0 ? 580 : 350, 0.14);
@@ -1746,8 +1809,40 @@
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       renderGameplay();
     }
-
+    function renderAhorcadoSVG(wrong, maxWrong = 6) {
+      const steps = maxWrong <= 3 ? wrong * 2 : wrong;
+      const dead = wrong >= maxWrong;
+      return `
+        <svg width="160" height="170" viewBox="0 0 160 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Base y estructura de madera -->
+          <line x1="20" y1="158" x2="140" y2="158" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+          <line x1="45" y1="158" x2="45" y2="18" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+          <line x1="45" y1="18" x2="112" y2="18" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+          <line x1="45" y1="42" x2="70" y2="18" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+          <!-- Cuerda café -->
+          <line x1="112" y1="18" x2="112" y2="44" stroke="#a16207" stroke-width="4" stroke-dasharray="4 2" stroke-linecap="round"/>
+          <circle cx="112" cy="46" r="4" stroke="#92400e" stroke-width="3" fill="none"/>
+          <!-- 1. Cabeza -->
+          ${steps >= 1 ? `<circle cx="112" cy="62" r="15" stroke="#0f172a" stroke-width="4" fill="#fde68a"/>` : ''}
+          ${steps >= 1 && dead ? `
+            <path d="M105 57 L109 61 M109 57 L105 61 M115 57 L119 61 M119 57 L115 61" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M106 70 Q112 66 118 70" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          ` : ''}
+          <!-- 2. Cuerpo -->
+          ${steps >= 2 ? `<line x1="112" y1="77" x2="112" y2="116" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round"/>` : ''}
+          <!-- 3. Brazo izquierdo -->
+          ${steps >= 3 ? `<line x1="112" y1="88" x2="90" y2="104" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>` : ''}
+          <!-- 4. Brazo derecho -->
+          ${steps >= 4 ? `<line x1="112" y1="88" x2="134" y2="104" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>` : ''}
+          <!-- 5. Pierna izquierda -->
+          ${steps >= 5 ? `<line x1="112" y1="116" x2="94" y2="144" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>` : ''}
+          <!-- 6. Pierna derecha -->
+          ${steps >= 6 ? `<line x1="112" y1="116" x2="130" y2="144" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>` : ''}
+        </svg>
+      `;
+    }
     function guessLetter(l) {
+      if (gameRuntime.guessed.includes(l)) return;
       gameRuntime.guessed.push(l);
       if (!gameRuntime.wordObj.word.includes(l)) {
         gameRuntime.wrong++;
@@ -1757,65 +1852,111 @@
       }
       renderGameplay();
     }
-
+    function toggleCustomAhorcado() {
+      gameRuntime.showCustomAhorcado = !gameRuntime.showCustomAhorcado;
+      renderGameplay();
+    }
+    function submitCustomAhorcado(e) {
+      e.preventDefault();
+      const rawWord = (document.getElementById('custom-ahorcado-word')?.value || '').trim().toUpperCase();
+      const cleanWord = rawWord.normalize('NFD').replace(/[\u0300-\u0302\u0304-\u036f]/g, '').replace(/[^A-ZÑ ]/g, '').trim();
+      const hint = (document.getElementById('custom-ahorcado-hint')?.value || '').trim() || 'Palabra personalizada';
+      if (cleanWord.replace(/\s+/g, '').length < 2) return showToast('Escribe una palabra de al menos 2 letras');
+      gameRuntime.wordObj = { word: cleanWord, hint };
+      gameRuntime.guessed = [];
+      gameRuntime.wrong = 0;
+      gameRuntime.showCustomAhorcado = false;
+      playTone(580, 0.14, 'triangle');
+      showToast('Palabra personalizada lista');
+      renderGameplay();
+    }
     function resetAhorcado(pts) {
       gameRuntime.players[gameRuntime.turn].score += pts;
       gameRuntime.guessed = [];
       gameRuntime.wrong = 0;
-      gameRuntime.wordObj = AHORCADO_WORDS[Math.floor(Math.random() * AHORCADO_WORDS.length)];
+      const pool = gameRuntime.ahorcadoPool.length ? gameRuntime.ahorcadoPool : AHORCADO_WORDS;
+      gameRuntime.wordObj = pool[Math.floor(Math.random() * pool.length)];
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       renderGameplay();
     }
-
     function toggleRevealImpostor() {
       gameRuntime.revealImpostor = !gameRuntime.revealImpostor;
       renderGameplay();
     }
-
     function nextImpostorTurn() {
       gameRuntime.revealImpostor = false;
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       renderGameplay();
     }
-
     function newImpostorRound() {
       gameRuntime.qIndex++;
-      gameRuntime.impostorIdx = Math.floor(Math.random() * gameRuntime.players.length);
+      const impSet = new Set();
+      const targetImpostors = (gameRuntime.mode === '2 Impostores' && gameRuntime.players.length >= 4) ? 2 : 1;
+      while (impSet.size < targetImpostors) impSet.add(Math.floor(Math.random() * gameRuntime.players.length));
+      gameRuntime.impostorIdxs = Array.from(impSet);
       gameRuntime.revealImpostor = false;
       gameRuntime.turn = 0;
       renderGameplay();
     }
-
-    function placeBid(amt) {
-      gameRuntime.highestBid += amt;
+    function syncAuctionBidInput(val) {
+      const current = gameRuntime.players[gameRuntime.turn];
+      const minBid = Math.max(1, gameRuntime.highestBid + 1);
+      const maxBid = current.cash;
+      const clamped = Math.min(maxBid, Math.max(minBid, parseInt(val, 10) || minBid));
+      gameRuntime.bidInput = clamped;
+      const rEl = document.getElementById('subasta-bid-range');
+      const nEl = document.getElementById('subasta-bid-number');
+      if (rEl) rEl.value = clamped;
+      if (nEl) nEl.value = clamped;
+      const btn = document.querySelector('#gp-body button[onclick="placeCustomBid()"]');
+      if (btn) btn.textContent = `Pujar $${clamped} (Mín. $${minBid} · Máx. $${maxBid})`;
+    }
+    function bumpAuctionBid(delta) {
+      syncAuctionBidInput((Number(gameRuntime.bidInput) || 1) + delta);
+    }
+    function placeCustomBid() {
+      const current = gameRuntime.players[gameRuntime.turn];
+      const minBid = Math.max(1, gameRuntime.highestBid + 1);
+      const amt = Math.min(current.cash, Math.max(minBid, Number(gameRuntime.bidInput) || minBid));
+      if (current.cash < minBid) return showToast('No te alcanza el dinero para esta puja');
+      gameRuntime.highestBid = amt;
       gameRuntime.highestBidder = gameRuntime.turn;
       playTone(520, 0.12);
+      showToast(`${current.name} pujó $${amt}`);
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      gameRuntime.bidInput = Math.max(1, gameRuntime.highestBid + 1);
       renderGameplay();
     }
-
+    function passAuctionTurn() {
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      gameRuntime.bidInput = Math.max(1, gameRuntime.highestBid + 1);
+      renderGameplay();
+    }
     function awardAuction() {
       if (gameRuntime.highestBidder !== null) {
         const winner = gameRuntime.players[gameRuntime.highestBidder];
-        winner.score += Math.max(1, Math.round(gameRuntime.highestBid / 20));
-        showToast(`Lote otorgado a ${winner.name}`);
+        winner.cash = Math.max(0, winner.cash - gameRuntime.highestBid);
+        winner.score += 1;
+        playTone(640, 0.18, 'triangle');
+        showToast(`Lote para ${winner.name} (-$${gameRuntime.highestBid}, +1 pt)`);
+      } else {
+        showToast('Nadie pujó en este lote');
       }
       nextAuctionItem();
     }
-
     function nextAuctionItem() {
       gameRuntime.qIndex++;
       gameRuntime.highestBid = 0;
       gameRuntime.highestBidder = null;
+      gameRuntime.bidInput = 1;
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       renderGameplay();
     }
-
     function scoreConocen(delta) {
       const current = gameRuntime.players[gameRuntime.turn];
       current.score = Math.max(0, current.score + delta);
       playTone(delta > 0 ? 640 : 220, 0.16);
-      if (current.score >= state.setup.conocenGoal) {
+      if (current.score >= gameRuntime.goal) {
         gameRuntime.winner = current;
       } else {
         gameRuntime.qIndex++;
@@ -1825,7 +1966,13 @@
     }
 
     /* Inicialización */
-    updateHeaderUI();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        updateHeaderUI();
+      });
+    } else {
+      updateHeaderUI();
+    }
   </script>
 </body>
 </html>
