@@ -208,6 +208,10 @@
           </div>
 
           <div class="lg:col-span-5 flex flex-col">
+            <button onclick="playPaolaFartSound()"
+              class="w-full mb-3.5 py-3.5 px-5 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-black text-base sm:text-lg shadow-lg border-2 border-red-800/40 transition cursor-pointer">
+              callate el osico paola
+            </button>
             <div class="rounded-3xl bg-[#fff8dd] border-2 border-[#f3e3aa] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] sm:min-h-[370px] shadow-inner">
               <div id="hero-mascot-wrap" class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center"></div>
               <div class="mt-4 px-5 py-2 rounded-full bg-white border border-amber-200 shadow-sm text-xs sm:text-sm font-extrabold text-amber-900">
@@ -545,6 +549,76 @@
       soundEnabled = !soundEnabled;
       document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Sonido' : '🔇 Silencio';
       if (soundEnabled) SFX.click();
+    }
+
+    function playPaolaFartSound() {
+      if (!soundEnabled) return;
+      try {
+        ensureAudio();
+        const now = audioCtx.currentTime;
+        const duration = 0.65;
+
+        // Oscilador principal de baja frecuencia con modulación (efecto vibración/pedo)
+        const osc = audioCtx.createOscillator();
+        const lfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        const filter = audioCtx.createBiquadFilter();
+        const masterGain = audioCtx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(115, now);
+        osc.frequency.exponentialRampToValueAtTime(52, now + duration);
+
+        lfo.type = 'sine';
+        lfo.frequency.setValueAtTime(24, now);
+        lfo.frequency.linearRampToValueAtTime(12, now + duration);
+        lfoGain.gain.setValueAtTime(38, now);
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(340, now);
+        filter.Q.setValueAtTime(6, now);
+
+        masterGain.gain.setValueAtTime(0.001, now);
+        masterGain.gain.linearRampToValueAtTime(0.32, now + 0.04);
+        masterGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        osc.connect(filter);
+        filter.connect(masterGain);
+        masterGain.connect(audioCtx.destination);
+
+        osc.start(now);
+        lfo.start(now);
+        osc.stop(now + duration);
+        lfo.stop(now + duration);
+
+        // Capa de ruido filtrado para darle textura realista
+        const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          output[i] = Math.random() * 2 - 1;
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const noiseFilter = audioCtx.createBiquadFilter();
+        noiseFilter.type = 'bandpass';
+        noiseFilter.frequency.setValueAtTime(210, now);
+        noiseFilter.Q.setValueAtTime(2.5, now);
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(0.001, now);
+        noiseGain.gain.linearRampToValueAtTime(0.18, now + 0.05);
+        noiseGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        noise.connect(noiseFilter);
+        noiseFilter.connect(noiseGain);
+        noiseGain.connect(audioCtx.destination);
+        noise.start(now);
+        noise.stop(now + duration);
+      } catch (e) {}
     }
 
     /* ============================================================
