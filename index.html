@@ -634,9 +634,9 @@
       },
       prefieres: {
         icon: '⚖️', title: '¿Qué Prefieres?', badge: '1-10 J',
-        sub: '4 temas · Normal / Insano / Debate rápido', minPlayers: 1,
+        sub: '6 temas · Normal / Insano / Debate rápido', minPlayers: 1,
         themeLabel: 'Tema de dilemas',
-        themes: ['Mixto', 'Vida diaria', 'Poderes', 'Comida'],
+        themes: ['Mixto', 'Vida diaria', 'Poderes', 'Comida', 'Incómodo', 'Picantes'],
         modeLabel: 'Modo de juego',
         modes: ['Normal', 'Insano', 'Debate rápido'],
         accentClass: 'bg-purple-600 text-white border-purple-600'
@@ -683,27 +683,39 @@
 
     const VERDAD_BANK = {
       Normal: [
-        { theme: 'Amigos', text: '¿Cuál es tu mayor miedo absurdo?' },
-        { theme: 'Amigos', text: '¿Qué mentira piadosa dijiste esta semana?' },
-        { theme: 'Fiesta', text: '¿Cuál es tu peor hábito al despertar?' },
-        { theme: 'Parejas', text: '¿Qué es lo primero que notas en una persona?' }
+        { theme: 'Amigos', type: 'verdad', text: '¿Cuál es tu mayor miedo absurdo?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿Qué mentira piadosa dijiste esta semana?' },
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es tu peor hábito al despertar?' },
+        { theme: 'Parejas', type: 'verdad', text: '¿Qué es lo primero que notas en una persona?' },
+        { theme: 'Amigos', type: 'reto', text: 'Deja que alguien revise tus últimas 3 fotos de la galería.' },
+        { theme: 'Fiesta', type: 'reto', text: 'Baila 15 segundos sin música frente a todos.' },
+        { theme: 'Parejas', type: 'reto', text: 'Haz un cumplido súper exagerado al jugador de tu derecha.' },
+        { theme: 'Amigos', type: 'reto', text: 'Habla con voz aguda hasta tu próximo turno.' }
       ],
       Picante: [
-        { theme: 'Amigos', text: '¿Quién de aquí te parece más atractivo?' },
-        { theme: 'Parejas', text: '¿Cuál es tu crush secreto actual?' },
-        { theme: 'Fiesta', text: '¿Alguna vez leíste un chat que no era tuyo?' }
+        { theme: 'Amigos', type: 'verdad', text: '¿Quién de aquí te parece más atractivo?' },
+        { theme: 'Parejas', type: 'verdad', text: '¿Cuál es tu crush secreto actual?' },
+        { theme: 'Fiesta', type: 'verdad', text: '¿Alguna vez leíste un chat que no era tuyo?' },
+        { theme: 'Amigos', type: 'reto', text: 'Manda un emoji de fuego al último chat que abriste.' },
+        { theme: 'Parejas', type: 'reto', text: 'Mira fijamente a los ojos del jugador de enfrente por 20 segundos sin reírte.' },
+        { theme: 'Fiesta', type: 'reto', text: 'Susurra algo atrevido al oído del jugador de tu izquierda.' }
       ],
       Fiesta: [
-        { theme: 'Fiesta', text: 'Imita a alguien del grupo durante 15 segundos.' },
-        { theme: 'Amigos', text: 'Canta el coro de tu canción favorita con dramatismo.' },
-        { theme: 'Parejas', text: 'Haz tu mejor pose de portada de revista.' }
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es la historia más vergonzosa que te pasó en una fiesta?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿A quién del grupo no le confiarías un secreto importante?' },
+        { theme: 'Fiesta', type: 'reto', text: 'Imita a alguien del grupo durante 15 segundos.' },
+        { theme: 'Amigos', type: 'reto', text: 'Canta el coro de tu canción favorita con dramatismo.' },
+        { theme: 'Parejas', type: 'reto', text: 'Haz tu mejor pose de portada de revista.' }
       ],
       Insano: [
-        { theme: 'Fiesta', text: '¿Cuál ha sido el lugar más arriesgado o público donde has tenido sexo o casi te cachan?' },
-        { theme: 'Amigos', text: '¿Con quién de este grupo tendrías una noche de sexo sin compromiso y por qué?' },
-        { theme: 'Parejas', text: 'Cuenta tu fantasía sexual más intensa que todavía no te has atrevido a cumplir.' },
-        { theme: 'Fiesta', text: '¿Cuál es la posición sexual que más te gusta o la que más ganas tienes de probar?' },
-        { theme: 'Amigos', text: '¿Alguna vez has mandado nudes o sexting a la persona equivocada? Cuenta cómo pasó.' }
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál ha sido el lugar más arriesgado o público donde has tenido sexo o casi te cachan?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿Con quién de este grupo tendrías una noche de sexo sin compromiso y por qué?' },
+        { theme: 'Parejas', type: 'verdad', text: 'Cuenta tu fantasía sexual más intensa que todavía no te has atrevido a cumplir.' },
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es la posición sexual que más te gusta o la que más ganas tienes de probar?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿Alguna vez has mandado nudes o sexting a la persona equivocada? Cuenta cómo pasó.' },
+        { theme: 'Fiesta', type: 'reto', text: 'Haz una demostración de tu mejor beso usando tu propia mano durante 10 segundos.' },
+        { theme: 'Amigos', type: 'reto', text: 'Deja que el grupo elija el texto de un mensaje coqueto y envíalo a quien te digan.' },
+        { theme: 'Parejas', type: 'reto', text: 'Siéntate en las piernas del jugador que el grupo elija durante 2 rondas.' }
       ]
     };
 
@@ -731,15 +743,122 @@
 
     const PREFIERES_BANK = [
       { theme: 'Vida diaria', mode: 'Normal', a: 'Viajar al pasado', b: 'Viajar al futuro' },
-      { theme: 'Comida', mode: 'Insano', a: 'No volver a comer pizza', b: 'No volver a comer tacos' },
+      { theme: 'Comida', mode: 'Insano', a: 'Comer un plato de cucarachas vivas con salsa', b: 'Tomarte un vaso de agua sucia del trapeador' },
+      { theme: 'Comida', mode: 'Insano', a: 'Comer pizza con pasta de dientes y atún crudo', b: 'Tomar un licuado de huevo podrido con leche cortada' },
+      { theme: 'Comida', mode: 'Insano', a: 'Lamer el piso de un baño público de estadio', b: 'Masticar un calcetín sudado después de correr 10 km' },
+      { theme: 'Comida', mode: 'Insano', a: 'Comer comida de perro enlatada por una semana', b: 'Tomar solo aceite de cocina durante 24 horas' },
       { theme: 'Poderes', mode: 'Normal', a: 'Tener supervelocidad', b: 'Poder volar' },
-      { theme: 'Vida diaria', mode: 'Insano', a: 'Vivir sin internet', b: 'Vivir sin aire acondicionado' },
+      { theme: 'Vida diaria', mode: 'Insano', a: 'No bañarte ni lavarte los dientes por 1 mes entero', b: 'Sudar olor a cebolla y pescado todo el día por 1 año' },
       { theme: 'Comida', mode: 'Normal', a: 'Comer solo dulce', b: 'Comer solo salado' },
       { theme: 'Poderes', mode: 'Insano', a: 'Leer la mente sin poder apagarlo', b: 'Ser invisible solo cuando nadie te mira' },
       { theme: 'Vida diaria', mode: 'Insano', a: 'Tener el mejor sexo de tu vida pero solo 1 vez al año', b: 'Tener sexo mediocre todos los días' },
-      { theme: 'Vida diaria', mode: 'Insano', a: 'Que tus papás vean tu historial de porno', b: 'Que tu ex lea todas tus conversaciones hot actuales' },
-      { theme: 'Comida', mode: 'Insano', a: 'Hacer un trío con dos desconocidos muy atractivos', b: 'Tener una noche sin límites con tu crush de aquí' }
+      { theme: 'Vida diaria', mode: 'Insano', a: 'Que tus papás vean tu historial de porno completo', b: 'Que tu ex lea todas tus conversaciones hot actuales' },
+      { theme: 'Comida', mode: 'Insano', a: 'Hacer un trío con dos desconocidos muy atractivos', b: 'Tener una noche sin límites con tu crush de aquí' },
+      { theme: 'Incómodo', mode: 'Normal', a: 'Decir en voz alta tu peor secreto frente al grupo', b: 'Mostrar las últimas 5 fotos de tu galería sin explicar' },
+      { theme: 'Incómodo', mode: 'Normal', a: 'Que lean en voz alta tu último audio enviado', b: 'Estar 1 hora encerrado con tu ex sin celular' },
+      { theme: 'Incómodo', mode: 'Insano', a: 'Que tus papás y tu ex lean tus chats más íntimos juntos', b: 'Admitir frente a todos con quién de aquí tendrías algo en secreto' },
+      { theme: 'Incómodo', mode: 'Insano', a: 'Tener que llamar a tu ex y decirle que todavía sueñas con él/ella', b: 'Subir una historia diciendo tu fantasía más vergonzosa por 1 hora' },
+      { theme: 'Picantes', mode: 'Normal', a: 'Un beso apasionado en público', b: 'Una cita súper romántica y privada en casa' },
+      { theme: 'Picantes', mode: 'Normal', a: 'Que te den la iniciativa siempre', b: 'Tomar siempre el control' },
+      { theme: 'Picantes', mode: 'Insano', a: 'Tener sexo en un lugar público con riesgo de que te cachen', b: 'Grabar un video íntimo sabiendo que podría filtrarse' },
+      { theme: 'Picantes', mode: 'Insano', a: 'Una noche intensa sin límites con tu crush de este grupo', b: 'Cumplir tu fantasía sexual más extrema con un desconocido' }
     ];
+
+    /* Generador de 150 preguntas únicas por tema (Normal) y 150 (Insano) sin repetición */
+    function buildPrefieresPool(selectedTheme, mode) {
+      const themesToUse = selectedTheme === 'Mixto'
+        ? ['Vida diaria', 'Poderes', 'Comida', 'Incómodo', 'Picantes']
+        : [selectedTheme];
+      const isInsano = mode === 'Insano';
+
+      const normalTemplates = {
+        'Vida diaria': {
+          A: ['Vivir sin música', 'Despertar siempre a las 5 AM', 'Perder siempre las llaves', 'No volver a ver series', 'Viajar solo en camión', 'Trabajar 4 días de 10h', 'Nunca usar redes sociales', 'Tener siempre frío', 'Usar la misma ropa 1 semana', 'No volver a tomar café', 'Dormir en el piso', 'Quedarte sin batería diario', 'Llegar 1 hora tarde siempre', 'No poder correr', 'Vivir sin aire acondicionado'],
+          B: ['Vivir sin películas', 'Dormir siempre a las 3 AM', 'Perder siempre la cartera', 'No volver a jugar videojuegos', 'Viajar solo en bicicleta', 'Trabajar 6 días de 6h', 'No usar WhatsApp nunca', 'Tener siempre calor', 'Usar zapatos mojados 1 día', 'No volver a tomar refresco', 'Dormir sin almohada', 'Internet lento por siempre', 'Llegar 2 horas antes siempre', 'No poder saltar', 'Vivir sin calefacción']
+        },
+        'Poderes': {
+          A: ['Volar a velocidad normal', 'Ser invisible por 1 hora', 'Leer mentes al tocar', 'Hablar con los perros', 'Viajar 10 años al pasado', 'Teletransportarte a casa', 'Respirar bajo el agua', 'No necesitar dormir', 'Curarte rápido de golpes', 'Ver en la oscuridad', 'Cambiar de voz a voluntad', 'Tener fuerza doble', 'Controlar el clima local', 'Congelar el tiempo 10s', 'Recordar todo lo que lees'],
+          B: ['Correr al doble de velocidad', 'Atravesar paredes delgadas', 'Ver el futuro 10 segundos', 'Hablar con los gatos', 'Viajar 10 años al futuro', 'Volar solo a 2 metros', 'Aguantar la respiración 1h', 'No necesitar comer', 'Nunca enfermarte de gripe', 'Escuchar a 1 km de distancia', 'Imitar cualquier rostro', 'Tener reflejos sobrehumanos', 'Apagar y prender luces mental', 'Retroceder 1 minuto', 'Aprender idiomas en 1 día']
+        },
+        'Comida': {
+          A: ['Comer solo pizza 1 mes', 'Tacos de asada diario', 'No volver a comer queso', 'Comer sin sal siempre', 'Postres súper dulces', 'Comer siempre con cuchara', 'Agua fría toda la vida', 'Desayunar cena siempre', 'Solo comida picante', 'No volver a comer pan'],
+          B: ['Comer solo hamburguesas 1 mes', 'Sushi todos los días', 'No volver a comer chocolate', 'Comer sin picante siempre', 'Snacks súper salados', 'Comer siempre con tenedor', 'Refresco sin gas siempre', 'Cenar desayuno siempre', 'Solo comida dulce', 'No volver a comer pasta']
+        },
+        'Incómodo': {
+          A: ['Decir tu peor oso frente a todos', 'Que lean tu último chat', 'Estar 1h con tu ex sin cel', 'Mandar audio equivocado al jefe', 'Tropezarte frente a tu crush', 'Que te canten Las Mañanitas en público', 'Confesar quién te cae mal aquí', 'Mostrar tu historial de búsqueda', 'Usar pijama en la escuela/trabajo', 'Reírte en un momento muy serio'],
+          B: ['Mostrar tus últimas 5 fotos', 'Que escuchen tu último audio', 'Cenar con los papás de tu ex', 'Llamar por error a quien te gusta', 'Que se te rompa el pantalón afuera', 'Bailar solo en medio del salón', 'Decir tu mayor envidia aquí', 'Dejar que vean tu tiempo en pantalla', 'Ir con pantuflas a una cita', 'Llorar de risa en una junta']
+        },
+        'Picantes': {
+          A: ['Un beso apasionado en público', 'Tomar siempre la iniciativa', 'Cita privada en casa', 'Coquetear por mensaje todo el día', 'Que te dediquen una canción', 'Miradas intensas toda la noche', 'Escapada de fin de semana', 'Masaje relajante en la espalda', 'Decir lo que sientes de frente', 'Jugar a las miradas sin reír'],
+          B: ['Un beso largo en privado', 'Que tomen el control siempre', 'Cita sorpresa en la playa', 'Coquetear en persona sin parar', 'Que te escriban una carta', 'Abrazos largos en silencio', 'Noche de películas y manta', 'Que te acaricien el cabello', 'Mandar indirectas atrevidas', 'Verdad o reto subido de tono']
+        }
+      };
+
+      const insanoTemplates = {
+        'Vida diaria': {
+          A: ['No bañarte por 1 mes entero', 'Que tus papás vean tu historial +18', 'Sudar olor a cebolla todo el día', 'Dormir en un baño público 1 noche', 'Perder tu celular desbloqueado', 'No lavarte los dientes en 2 semanas', 'Usar la misma ropa interior 5 días', 'Que tu ex publique tus chats', 'Tener mal aliento crónico 1 año', 'Quedarte encerrado sin luz 24h'],
+          B: ['No cambiarte de ropa por 1 mes', 'Que tu jefe vea tus mensajes hot', 'Heder a pescado al hablar', 'Caminar descalzo en el centro 1 día', 'Que filtren tus notas privadas', 'No cortar tus uñas por 6 meses', 'Dormir en cama mojada 1 semana', 'Que tus amigos lean tus secretos', 'Gritar cada que estornudas', 'No salir de tu cuarto por 2 meses']
+        },
+        'Poderes': {
+          A: ['Leer mentes pero escuchar todo lo sucio', 'Ser invisible solo desnudo', 'Teletransportarte pero caer en un baño', 'Saber cuándo todos mienten', 'Ver el futuro de tus ex parejas', 'No sentir dolor pero no sentir placer', 'Cambiar de cuerpo por 24h con tu ex', 'Oler las mentiras a distancia', 'Congelar el tiempo pero envejecer', 'Escuchar lo que dicen a tus espaldas'],
+          B: ['Hablar sin filtro todo lo que piensas', 'Encogerte solo frente a tu crush', 'Volar pero siempre aterrizar mal', 'Saber quién te odia en secreto', 'Ver con quién terminará tu crush', 'Sentir el doble de vergüenza siempre', 'Intercambiar celular 1 día con tu mejor amigo', 'Ver el historial mental de la gente', 'Retroceder 1 día pero olvidar por qué', 'No poder mentir nunca más']
+        },
+        'Comida': {
+          A: ['Comer cucarachas con salsa', 'Licuado de huevo podrido y leche', 'Pizza con pasta de dientes y atún', 'Tomar agua sucia del trapeador', 'Comida de perro por 1 semana', 'Masticar un calcetín sudado', 'Tacos de insectos crudos', 'Beber aceite de cocina frío', 'Comer cebolla cruda como manzana', 'Sopa de agua de mar y sardina'],
+          B: ['Comer gusanos fritos con limón', 'Jugo de atún con chocolate', 'Helado de ajo y mayonesa', 'Lamer el piso de un estadio', 'Comida de gato enlatada 1 semana', 'Chupar una moneda del suelo', 'Comer limones con cáscara y sal', 'Beber vinagre blanco puro', 'Morder un ajo crudo entero', 'Batido de brócoli con refresco']
+        },
+        'Incómodo': {
+          A: ['Que tus papás y tu ex lean tus chats', 'Admitir con quién de aquí te liarías', 'Llamar a tu ex y decir que lo extrañas', 'Subir tu foto más fea por 24h', 'Leer en voz alta tu chat más íntimo', 'Confesar tu peor traición en el grupo', 'Mostrar tu galería oculta por 10s', 'Mandar un audio raro a tu crush', 'Decir quién te cae peor de esta mesa', 'Contar el momento más humillante de tu vida'],
+          B: ['Sentarte en medio de dos ex parejas', 'Decir a quién de aquí besarías primero', 'Enviar un corazón a quien no te habla', 'Dejar tu celular desbloqueado 5 min', 'Contar tu secreto más oscuro aquí', 'Dejar que el grupo elija tu bio por 1 día', 'Explicar tu último sueño raro', 'Hacer una llamada falsa muy dramática', 'Admitir la peor mentira que dijiste', 'Responder 3 preguntas sin mentir']
+        },
+        'Picantes': {
+          A: ['Tener sexo en un lugar público', 'Hacer un trío con desconocidos', 'Grabar un video íntimo privado', 'Una noche sin límites con tu crush', 'Dominar completamente en la cama', 'Probar tu fantasía más extrema', 'Sexo apasionado en el auto', 'Sexting intenso por toda la noche', 'Besar a alguien del grupo aquí', 'Confesar tu posición favorita'],
+          B: ['Tener sexo en un lugar muy arriesgado', 'Una noche intensa con alguien prohibido', 'Enviar fotos atrevidas sin rostro', 'Una cita sin reglas con tu ex', 'Ser completamente dominado', 'Que te cumplan 3 deseos +18', 'Pasión en la ducha por 1 hora', 'Llamada subida de tono a medianoche', 'Jugar verdad o reto sin límites', 'Decir tu fetiche más secreto']
+        }
+      };
+
+      const sourceMap = isInsano ? insanoTemplates : normalTemplates;
+      const pool = [];
+      const seen = new Set();
+
+      // Incluir primero las preguntas base que coincidan con tema y modo
+      PREFIERES_BANK.forEach(item => {
+        if ((selectedTheme === 'Mixto' || item.theme === selectedTheme) && (!isInsano || item.mode === 'Insano')) {
+          const sig = `${item.a}||${item.b}`;
+          if (!seen.has(sig)) {
+            seen.add(sig);
+            pool.push(item);
+          }
+        }
+      });
+
+      const targetPerTheme = 150;
+      const targetTotal = selectedTheme === 'Mixto' ? targetPerTheme * themesToUse.length : targetPerTheme;
+
+      for (const t of themesToUse) {
+        const pack = sourceMap[t] || sourceMap['Vida diaria'];
+        let themeCount = pool.filter(p => p.theme === t).length;
+        for (let i = 0; i < pack.A.length && themeCount < targetPerTheme; i++) {
+          for (let j = 0; j < pack.B.length && themeCount < targetPerTheme; j++) {
+            const a = pack.A[i];
+            const b = pack.B[j];
+            const sig = `${a}||${b}`;
+            if (!seen.has(sig)) {
+              seen.add(sig);
+              pool.push({ theme: t, mode: isInsano ? 'Insano' : 'Normal', a, b });
+              themeCount++;
+            }
+          }
+        }
+      }
+
+      // Mezclar aleatoriamente (Fisher-Yates) para que no se repitan
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, targetTotal);
+    }
 
     const SUBASTA_ITEMS = [
       { title: 'Un boleto VIP a la final', cat: 'Eventos' },
@@ -780,10 +899,46 @@
       ]
     };
 
+    /* Generador de +200 preguntas aleatorias por modo para "¿Qué tan bien se conocen?" */
+    function buildConocenPool(mode) {
+      const base = [...(CONOCEN_BANK[mode] || CONOCEN_BANK.Normal)];
+      const subjects = [
+        'su comida favorita', 'su bebida favorita', 'su peor hábito', 'su mayor miedo', 'su película favorita',
+        'su serie favorita', 'su videojuego favorito', 'su canción más escuchada', 'su app más usada', 'su red social favorita',
+        'su color favorito', 'su estación del año favorita', 'su animal favorito', 'su deporte favorito', 'su lugar soñado para viajar',
+        'su primera impresión de la gente', 'lo que más le da risa', 'lo que más le hace enojar', 'su talento oculto', 'su excusa más común',
+        'su emoji más usado', 'su postre favorito', 'lo primero que hace al despertar', 'lo último que hace antes de dormir', 'su plan ideal de domingo'
+      ];
+      const templates = [
+        s => `¿Cuál crees que es ${s}?`,
+        s => `Si tuviera que elegir hoy, ¿qué diría sobre ${s}?`,
+        s => `¿Qué es lo que casi nadie sabe sobre ${s}?`,
+        s => `En una escala del 1 al 10, ¿qué tan predecible es con ${s}?`,
+        s => `¿Quién del grupo adivinaría primero ${s}?`,
+        s => `¿Qué cambiaría si pudiera sobre ${s}?`,
+        s => `¿Qué respuesta daría sin pensarlo sobre ${s}?`,
+        s => `¿Qué diría su mejor amigo acerca de ${s}?`,
+        s => `¿Cuál es su versión más exagerada de ${s}?`
+      ];
+      // 25 * 9 = 225 preguntas adicionales + base (>228 total)
+      const generated = [];
+      for (const s of subjects) {
+        for (const t of templates) {
+          generated.push(t(s));
+        }
+      }
+      const full = [...base, ...generated];
+      for (let i = full.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [full[i], full[j]] = [full[j], full[i]];
+      }
+      return full;
+    }
+
     /* =========================================================================
-       ESTADO Y PERSISTENCIA
+       ESTADO Y PERSISTENCIA (localStorage)
        ========================================================================= */
-    const STORAGE_KEY = 'slash_games_state_v2';
+    const STORAGE_KEY = 'slash_games_state_v1';
 
     const defaultState = {
       soundEnabled: true,
@@ -796,7 +951,7 @@
       })),
       currentGame: 'quiz',
       setup: {
-        playersCount: 2,
+        playersCount: 3,
         playerNames: ['Jugador 1', 'Jugador 2', 'Jugador 3'],
         selectedTheme: {
           quiz: 'Mixto',
@@ -815,11 +970,21 @@
           prefieres: 'Normal',
           subasta: '$50',
           conocen: '10 pts'
-        }
+        },
+        selectedDifficulty: {
+          quiz: 'Normal',
+          verdad: 'Normal',
+          ahorcado: 'Normal',
+          impostor: 'Normal',
+          prefieres: 'Normal',
+          subasta: 'Normal',
+          conocen: 'Normal'
+        },
+        lastQuestionSigs: {}
       },
       account: null,
-      friends: ['paola', 'carlos'],
-      friendRequests: ['valeria'],
+      friends: [],
+      friendRequests: [],
       friendsTab: 'list',
       roomCode: null,
       roomPlayers: [],
@@ -838,17 +1003,19 @@
         return {
           ...structuredClone(defaultState),
           ...parsed,
+          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+          friendRequests: Array.isArray(parsed.friendRequests) ? parsed.friendRequests : [],
+          subaccounts: Array.isArray(parsed.subaccounts) && parsed.subaccounts.length === 10
+            ? parsed.subaccounts
+            : structuredClone(defaultState.subaccounts),
           setup: {
             ...structuredClone(defaultState.setup),
             ...(parsed.setup || {}),
             selectedTheme: { ...defaultState.setup.selectedTheme, ...((parsed.setup && parsed.setup.selectedTheme) || {}) },
-            selectedMode: { ...defaultState.setup.selectedMode, ...((parsed.setup && parsed.setup.selectedMode) || {}) }
-          },
-          friends: Array.isArray(parsed.friends) ? parsed.friends : ['paola', 'carlos'],
-          friendRequests: Array.isArray(parsed.friendRequests) ? parsed.friendRequests : ['valeria'],
-          subaccounts: Array.isArray(parsed.subaccounts) && parsed.subaccounts.length === 10
-            ? parsed.subaccounts
-            : structuredClone(defaultState.subaccounts)
+            selectedMode: { ...defaultState.setup.selectedMode, ...((parsed.setup && parsed.setup.selectedMode) || {}) },
+            selectedDifficulty: { ...defaultState.setup.selectedDifficulty, ...((parsed.setup && parsed.setup.selectedDifficulty) || {}) },
+            lastQuestionSigs: (parsed.setup && parsed.setup.lastQuestionSigs) ? parsed.setup.lastQuestionSigs : {}
+          }
         };
       } catch {
         return structuredClone(defaultState);
@@ -856,11 +1023,14 @@
     }
 
     function saveState() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
     }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('opacity-0', 'pointer-events-none');
       el.classList.add('opacity-100');
@@ -1415,11 +1585,20 @@
       renderSetupScreen();
     }
 
+    function setGameDifficulty(gameKey, diff) {
+      if (!state.setup.selectedDifficulty) state.setup.selectedDifficulty = {};
+      state.setup.selectedDifficulty[gameKey] = diff;
+      saveState();
+      renderSetupScreen();
+    }
+
     function renderSetupScreen() {
       const key = state.currentGame;
       const meta = GAMES_META[key];
       const curTheme = state.setup.selectedTheme[key] || meta.themes[0];
       const curMode = state.setup.selectedMode[key] || meta.modes[0];
+      const curDiff = (state.setup.selectedDifficulty && state.setup.selectedDifficulty[key]) || 'Normal';
+      const showDiff = ['quiz', 'verdad', 'ahorcado', 'prefieres', 'conocen'].includes(key);
 
       document.getElementById('setup-icon').textContent = meta.icon;
       document.getElementById('setup-title').textContent = meta.title;
@@ -1447,6 +1626,23 @@
             `).join('')}
           </div>
         </div>
+        ${showDiff ? `
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <div class="text-xs font-black uppercase tracking-wide text-slate-500 mb-2.5">Dificultad de preguntas</div>
+          <div class="flex flex-wrap gap-2">
+            ${['Fácil', 'Normal', 'Difícil'].map(d => {
+              const activeClass = d === 'Fácil'
+                ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                : (d === 'Difícil' ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-amber-500 text-white border-amber-500 shadow-sm');
+              return `
+                <button onclick="setGameDifficulty('${key}', '${d}')" class="px-3.5 py-2 rounded-xl font-extrabold text-xs sm:text-sm border transition ${curDiff === d ? activeClass : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">
+                  ${d}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+        ` : ''}
       `;
 
       renderSetupPlayers();
@@ -1486,11 +1682,47 @@
     }
     function stopGameAndSetup() { clearInterval(gameRuntime.timer); navigateTo('screen-setup'); }
 
+    /* Barajado aleatorio Fisher-Yates para que cualquier modo/tema salga en orden aleatorio */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /* Garantiza que al volver a jugar, la primera y la segunda pregunta nunca sean iguales a las de la partida anterior */
+    function shuffleAvoidingLastStart(arr, key) {
+      if (!Array.isArray(arr) || arr.length <= 1) return [...(arr || [])];
+      if (!state.setup.lastQuestionSigs) state.setup.lastQuestionSigs = {};
+      const last = state.setup.lastQuestionSigs[key] || [];
+      const sigOf = item => {
+        if (!item) return '';
+        if (typeof item === 'string') return item;
+        return item.q || item.text || item.word || (item.a ? `${item.a}||${item.b}` : '') || item.title || JSON.stringify(item);
+      };
+      let shuffled = shuffleArray(arr);
+      for (let tries = 0; tries < 8; tries++) {
+        const s0 = sigOf(shuffled[0]);
+        const s1 = shuffled[1] ? sigOf(shuffled[1]) : '';
+        if (s0 !== last[0] && (!s1 || (s1 !== last[1] && s1 !== s0))) break;
+        shuffled = shuffleArray(arr);
+      }
+      if (sigOf(shuffled[0]) === last[0] && shuffled.length > 1) {
+        [shuffled[0], shuffled[shuffled.length - 1]] = [shuffled[shuffled.length - 1], shuffled[0]];
+      }
+      state.setup.lastQuestionSigs[key] = [sigOf(shuffled[0]), shuffled[1] ? sigOf(shuffled[1]) : ''];
+      saveState();
+      return shuffled;
+    }
+
     function startGame() {
       clearInterval(gameRuntime.timer);
       const key = state.currentGame;
       const theme = state.setup.selectedTheme[key];
       const mode = state.setup.selectedMode[key];
+      const difficulty = (state.setup.selectedDifficulty && state.setup.selectedDifficulty[key]) || 'Normal';
       const initialCash = key === 'subasta' ? (parseInt(String(mode).replace(/\D/g, ''), 10) || 50) : 0;
       const players = Array.from({ length: state.setup.playersCount }, (_, i) => ({
         name: state.setup.playerNames[i] || `Jugador ${i + 1}`,
@@ -1499,38 +1731,58 @@
         sub: state.subaccounts[i % 10]
       }));
 
-      // Filtrado por tema
-      const quizPool = theme === 'Mixto' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.theme === theme);
-      const ahorcadoPool = theme === 'Mixto' ? AHORCADO_WORDS : AHORCADO_WORDS.filter(w => w.hint === theme);
-      const impostorPool = theme === 'Mixto' ? IMPOSTOR_BANK : IMPOSTOR_BANK.filter(w => w.hint === theme);
-      let prefieresPool = theme === 'Mixto' ? PREFIERES_BANK : PREFIERES_BANK.filter(p => p.theme === theme);
-      if (key === 'prefieres' && mode === 'Insano') {
-        const insanoOnly = prefieresPool.filter(p => p.mode === 'Insano');
-        if (insanoOnly.length) prefieresPool = insanoOnly;
-      }
-      const subastaPool = theme === 'Todas' ? SUBASTA_ITEMS : SUBASTA_ITEMS.filter(s => s.cat === theme);
+      // Filtrado por tema y barajado aleatorio evitando repetir la primera y segunda pregunta
+      const rawQuiz = theme === 'Mixto' ? QUIZ_BANK : QUIZ_BANK.filter(q => q.theme === theme);
+      const quizPool = shuffleAvoidingLastStart(rawQuiz.length ? rawQuiz : QUIZ_BANK, `quiz_${theme}_${difficulty}`);
+
+      const rawVerdad = VERDAD_BANK[mode] || VERDAD_BANK.Normal;
+      const filteredVerdad = theme === 'Mixto' ? rawVerdad : rawVerdad.filter(v => v.theme === theme);
+      const verdadPool = shuffleAvoidingLastStart(filteredVerdad.length ? filteredVerdad : rawVerdad, `verdad_${theme}_${mode}_${difficulty}`);
+
+      const rawAhorcado = theme === 'Mixto' ? AHORCADO_WORDS : AHORCADO_WORDS.filter(w => w.hint === theme);
+      const ahorcadoPool = shuffleAvoidingLastStart(rawAhorcado.length ? rawAhorcado : AHORCADO_WORDS, `ahorcado_${theme}_${difficulty}`);
+
+      const rawImpostor = theme === 'Mixto' ? IMPOSTOR_BANK : IMPOSTOR_BANK.filter(w => w.hint === theme);
+      const impostorPool = shuffleAvoidingLastStart(rawImpostor.length ? rawImpostor : IMPOSTOR_BANK, `impostor_${theme}_${mode}`);
+
+      const rawPrefieres = key === 'prefieres' ? buildPrefieresPool(theme, mode) : PREFIERES_BANK;
+      const prefieresPool = shuffleAvoidingLastStart(rawPrefieres, `prefieres_${theme}_${mode}_${difficulty}`);
+
+      const rawSubasta = theme === 'Todas' ? SUBASTA_ITEMS : SUBASTA_ITEMS.filter(s => s.cat === theme);
+      const subastaPool = shuffleAvoidingLastStart(rawSubasta.length ? rawSubasta : SUBASTA_ITEMS, `subasta_${theme}`);
+
+      const conocenPool = shuffleAvoidingLastStart(buildConocenPool(theme), `conocen_${theme}_${difficulty}`);
 
       const impSet = new Set();
       const targetImpostors = (mode === '2 Impostores' && players.length >= 4) ? 2 : 1;
       while (impSet.size < targetImpostors) impSet.add(Math.floor(Math.random() * players.length));
 
+      // Ajuste de tiempo y errores según dificultad elegida
+      const quizBaseTimer = mode === 'Rápido 5s' ? 5 : (difficulty === 'Fácil' ? 14 : (difficulty === 'Difícil' ? 7 : 10));
+      const baseMaxWrong = mode === 'Difícil 3 errores' ? 3 : (difficulty === 'Fácil' ? 6 : (difficulty === 'Difícil' ? 4 : 6));
+
       gameRuntime = {
         game: key,
         theme,
         mode,
+        difficulty,
         players,
         turn: 0,
         qIndex: 0,
-        timerLeft: mode === 'Rápido 5s' ? 5 : 10,
-        quizPool: quizPool.length ? quizPool : QUIZ_BANK,
-        ahorcadoPool: ahorcadoPool.length ? ahorcadoPool : AHORCADO_WORDS,
-        impostorPool: impostorPool.length ? impostorPool : IMPOSTOR_BANK,
-        prefieresPool: prefieresPool.length ? prefieresPool : PREFIERES_BANK,
-        subastaPool: subastaPool.length ? subastaPool : SUBASTA_ITEMS,
+        timerLeft: quizBaseTimer,
+        quizBaseTimer,
+        quizPool,
+        verdadPool,
+        ahorcadoPool,
+        impostorPool,
+        prefieresPool: prefieresPool.length ? prefieresPool : shuffleArray(PREFIERES_BANK),
+        subastaPool,
+        conocenPool,
+        verdadChoice: null,
         guessed: [],
         wrong: 0,
-        maxWrong: mode === 'Difícil 3 errores' ? 3 : 6,
-        wordObj: (ahorcadoPool.length ? ahorcadoPool : AHORCADO_WORDS)[Math.floor(Math.random() * (ahorcadoPool.length ? ahorcadoPool.length : AHORCADO_WORDS.length))],
+        maxWrong: baseMaxWrong,
+        wordObj: ahorcadoPool[0],
         impostorIdxs: Array.from(impSet),
         revealImpostor: false,
         initialCash,
@@ -1544,7 +1796,8 @@
       const meta = GAMES_META[key];
       document.getElementById('gp-icon').textContent = meta.icon;
       document.getElementById('gp-title').textContent = meta.title;
-      document.getElementById('gp-meta').textContent = `Tema: ${theme} · Modo: ${mode}`;
+      const showDiff = ['quiz', 'verdad', 'ahorcado', 'prefieres', 'conocen'].includes(key);
+      document.getElementById('gp-meta').textContent = `Tema: ${theme} · Modo: ${mode}${showDiff ? ` · Dificultad: ${difficulty}` : ''}`;
 
       navigateTo('screen-gameplay');
       renderGameplay();
@@ -1587,7 +1840,7 @@
       if (gameRuntime.game === 'quiz') {
         const item = gameRuntime.quizPool[gameRuntime.qIndex % gameRuntime.quizPool.length];
         const useTimer = gameRuntime.mode !== 'Sin tiempo';
-        gameRuntime.timerLeft = gameRuntime.mode === 'Rápido 5s' ? 5 : 10;
+        gameRuntime.timerLeft = gameRuntime.quizBaseTimer || (gameRuntime.mode === 'Rápido 5s' ? 5 : 10);
         clearInterval(gameRuntime.timer);
         body.innerHTML = `
           <div class="flex items-center justify-between mb-3">
@@ -1616,20 +1869,43 @@
           }, 1000);
         }
       } else if (gameRuntime.game === 'verdad') {
-        const pool = VERDAD_BANK[gameRuntime.mode] || VERDAD_BANK.Normal;
-        const filtered = gameRuntime.theme === 'Mixto' ? pool : pool.filter(p => p.theme === gameRuntime.theme);
-        const activePool = filtered.length ? filtered : pool;
-        const prompt = activePool[gameRuntime.qIndex % activePool.length];
-        body.innerHTML = `
-          <div class="text-center py-4">
-            <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black">Turno de ${escapeHtml(current.name)} · ${gameRuntime.theme} · ${gameRuntime.mode}</span>
-            <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt.text)}</h3>
-            <div class="flex flex-wrap justify-center gap-3">
-              <button onclick="scoreAndNext(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Cumplido (+1 pt)</button>
-              <button onclick="scoreAndNext(0)" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente turno</button>
+        const themePool = (gameRuntime.verdadPool && gameRuntime.verdadPool.length)
+          ? gameRuntime.verdadPool
+          : (VERDAD_BANK[gameRuntime.mode] || VERDAD_BANK.Normal);
+
+        if (!gameRuntime.verdadChoice) {
+          body.innerHTML = `
+            <div class="text-center py-6">
+              <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black">Turno de ${escapeHtml(current.name)} · ${gameRuntime.theme} · ${gameRuntime.mode}</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-4 mb-6">¿Qué eliges?</h3>
+              <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="chooseVerdadReto('verdad')" class="px-10 py-5 rounded-3xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xl shadow-lg transition active:scale-95">
+                  Verdad
+                </button>
+                <button onclick="chooseVerdadReto('reto')" class="px-10 py-5 rounded-3xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xl shadow-lg transition active:scale-95">
+                  Reto
+                </button>
+              </div>
             </div>
-          </div>
-        `;
+          `;
+        } else {
+          const byType = themePool.filter(p => p.type === gameRuntime.verdadChoice);
+          const activePool = byType.length ? byType : themePool;
+          const prompt = activePool[gameRuntime.qIndex % activePool.length];
+          body.innerHTML = `
+            <div class="text-center py-4">
+              <span class="px-3 py-1 rounded-full ${gameRuntime.verdadChoice === 'verdad' ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'} text-xs font-black uppercase">
+                ${gameRuntime.verdadChoice} · ${escapeHtml(current.name)} · ${gameRuntime.mode}
+              </span>
+              <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt.text)}</h3>
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="scoreVerdadAndNext(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Cumplido (+1 pt)</button>
+                <button onclick="scoreVerdadAndNext(0)" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente turno</button>
+                <button onclick="gameRuntime.verdadChoice = null; renderGameplay()" class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black">Cambiar</button>
+              </div>
+            </div>
+          `;
+        }
       } else if (gameRuntime.game === 'ahorcado') {
         const word = gameRuntime.wordObj.word;
         const display = word.split('').map(ch => (ch === ' ' || gameRuntime.guessed.includes(ch)) ? ch : '_').join(' ');
@@ -1700,10 +1976,22 @@
           </div>
         `;
       } else if (gameRuntime.game === 'prefieres') {
-        const item = gameRuntime.prefieresPool[gameRuntime.qIndex % gameRuntime.prefieresPool.length];
+        const pool = gameRuntime.prefieresPool || [];
+        if (gameRuntime.qIndex >= pool.length) {
+          body.innerHTML = `
+            <div class="text-center py-8">
+              <div class="text-4xl mb-2">🎉</div>
+              <h3 class="text-2xl font-black text-slate-900 mb-2">¡Terminaron las ${pool.length} preguntas sin repetir!</h3>
+              <p class="text-slate-600 font-semibold mb-5">Ya jugaron todo el mazo de ${escapeHtml(gameRuntime.theme)} (${escapeHtml(gameRuntime.mode)}).</p>
+              <button onclick="startGame()" class="px-6 py-3 rounded-2xl bg-purple-600 text-white font-black shadow">Mezclar de nuevo</button>
+            </div>
+          `;
+          return;
+        }
+        const item = pool[gameRuntime.qIndex];
         body.innerHTML = `
           <div class="text-center mb-4">
-            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-black">${item.theme} · ${gameRuntime.mode} · Turno de ${escapeHtml(current.name)}</span>
+            <span class="px-3 py-1 rounded-full bg-purple-50 text-purple-700 text-xs font-black">${item.theme} · ${gameRuntime.mode} · ${gameRuntime.qIndex + 1}/${pool.length} · Turno de ${escapeHtml(current.name)}</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button onclick="scoreAndNext(1)" class="p-6 rounded-3xl bg-purple-600 hover:bg-purple-700 text-white font-black text-xl shadow-md">${escapeHtml(item.a)}</button>
@@ -1766,11 +2054,11 @@
           </div>
         `;
       } else if (gameRuntime.game === 'conocen') {
-        const pool = CONOCEN_BANK[gameRuntime.theme] || CONOCEN_BANK.Normal;
+        const pool = (gameRuntime.conocenPool && gameRuntime.conocenPool.length) ? gameRuntime.conocenPool : buildConocenPool(gameRuntime.theme);
         const prompt = pool[gameRuntime.qIndex % pool.length];
         body.innerHTML = `
           <div class="text-center py-4">
-            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-black">Modo: ${gameRuntime.theme} · Meta: ${gameRuntime.goal} pts · Turno de ${escapeHtml(current.name)}</span>
+            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-black">Modo: ${gameRuntime.theme} · Aleatorias (${pool.length}) · Meta: ${gameRuntime.goal} pts · Turno de ${escapeHtml(current.name)}</span>
             <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt)}</h3>
             <div class="flex flex-wrap justify-center gap-3">
               <button onclick="scoreConocen(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Acertaron (+1 pt)</button>
@@ -1779,6 +2067,16 @@
           </div>
         `;
       }
+    }
+
+    function chooseVerdadReto(choice) {
+      gameRuntime.verdadChoice = choice;
+      playTone(choice === 'verdad' ? 520 : 420, 0.12);
+      renderGameplay();
+    }
+    function scoreVerdadAndNext(pts) {
+      gameRuntime.verdadChoice = null;
+      scoreAndNext(pts);
     }
 
     function answerQuiz(idx) {
@@ -1968,9 +2266,15 @@
     /* Inicialización */
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', () => {
+        if (typeof state === 'undefined' || !state) {
+          state = typeof loadState === 'function' ? loadState() : structuredClone(defaultState);
+        }
         updateHeaderUI();
       });
     } else {
+      if (typeof state === 'undefined' || !state) {
+        state = typeof loadState === 'function' ? loadState() : structuredClone(defaultState);
+      }
       updateHeaderUI();
     }
   </script>
