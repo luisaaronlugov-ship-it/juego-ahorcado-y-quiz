@@ -118,7 +118,6 @@
     <!-- ================= SCREEN 1: INICIO / MENÚ ================= -->
     <section id="screen-home" class="screen active">
       <div class="main-sheet p-5 sm:p-8 lg:p-10">
-        <!-- Badges superiores -->
         <div class="flex flex-wrap items-center gap-2 mb-4">
           <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-black uppercase tracking-wide">
             🎮 7 Juegos en Grupo
@@ -129,7 +128,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <!-- Columna Izquierda: Título + 7 Juegos -->
           <div class="lg:col-span-7">
             <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.08] mb-3">
               Aprende, debate y<br />
@@ -139,9 +137,7 @@
               Elige tu juego favorito en <strong>Slash Games</strong>. Todos los changos son gráficos SVG universales que se ven idénticos en cualquier celular o PC.
             </p>
 
-            <!-- Grid de 6 juegos + 1 ancho completo -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- Quiz -->
               <button onclick="selectGame('quiz')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-blue-600 to-blue-700 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🧠</span>
@@ -151,7 +147,6 @@
                 <div class="text-xs text-blue-100 font-semibold mt-1">+1 / -1 · 10s · Meta 15 pts</div>
               </button>
 
-              <!-- Verdad o Reto -->
               <button onclick="selectGame('verdad')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-rose-500 to-red-600 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🎲</span>
@@ -161,7 +156,6 @@
                 <div class="text-xs text-rose-100 font-semibold mt-1">Normal · Picante · Fiesta · Insano</div>
               </button>
 
-              <!-- El Ahorcado -->
               <button onclick="selectGame('ahorcado')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-emerald-600 to-teal-700 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🪢</span>
@@ -171,7 +165,6 @@
                 <div class="text-xs text-emerald-100 font-semibold mt-1">Sin tiempo · Cuerda café</div>
               </button>
 
-              <!-- El Impostor -->
               <button onclick="selectGame('impostor')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-slate-700 to-indigo-900 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🕵️</span>
@@ -181,7 +174,6 @@
                 <div class="text-xs text-indigo-100 font-semibold mt-1">Sin tiempo · Infinito · Pistas</div>
               </button>
 
-              <!-- ¿Qué Prefieres? -->
               <button onclick="selectGame('prefieres')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-purple-600 to-violet-700 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">⚖️</span>
@@ -191,7 +183,6 @@
                 <div class="text-xs text-purple-100 font-semibold mt-1">4 temas · Normal e Insano</div>
               </button>
 
-              <!-- Subasta -->
               <button onclick="selectGame('subasta')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-amber-500 to-emerald-600 shadow-md relative overflow-hidden">
                 <div class="flex items-start justify-between mb-3">
                   <span class="text-2xl">🏷️</span>
@@ -201,7 +192,6 @@
                 <div class="text-xs text-amber-50 font-semibold mt-1">4 categorías · 150 aleatorias</div>
               </button>
 
-              <!-- ¿Qué tan bien se conocen? -->
               <button onclick="selectGame('conocen')" class="game-card sm:col-span-2 text-left rounded-2xl p-4 text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 shadow-md relative overflow-hidden">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-3">
@@ -217,12 +207,9 @@
             </div>
           </div>
 
-          <!-- Columna Derecha: Mascota Chango Pensando -->
           <div class="lg:col-span-5 flex flex-col">
             <div class="rounded-3xl bg-[#fff8dd] border-2 border-[#f3e3aa] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] sm:min-h-[370px] shadow-inner">
-              <div id="hero-mascot-wrap" class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
-                <!-- SVG chango pensando -->
-              </div>
+              <div id="hero-mascot-wrap" class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center"></div>
               <div class="mt-4 px-5 py-2 rounded-full bg-white border border-amber-200 shadow-sm text-xs sm:text-sm font-extrabold text-amber-900">
                 ¿Te sabes la respuesta?
               </div>
@@ -249,10 +236,8 @@
           </button>
         </div>
 
-        <!-- Opciones dinámicas por juego -->
         <div id="setup-options" class="mb-6"></div>
 
-        <!-- Lista de jugadores -->
         <div class="mb-6">
           <div class="flex items-center justify-between mb-3">
             <div id="setup-players-count" class="text-sm font-black text-slate-800">Jugadores (3/10)</div>
@@ -289,13 +274,11 @@
           </button>
         </div>
 
-        <!-- Selector rápido de subcuenta a editar -->
         <div class="mb-5">
           <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Subcuenta que estás editando (no afecta tu cuenta principal)</div>
           <div id="avatar-subaccount-pills" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- Vista previa oscura -->
         <div class="rounded-3xl bg-slate-800 text-white p-5 sm:p-6 mb-6 flex flex-col sm:flex-row items-center gap-4 shadow-lg">
           <div id="preview-avatar-box" class="w-20 h-20 rounded-2xl flex items-center justify-center border-2 border-white/25 shrink-0 shadow-inner"></div>
           <div class="flex-1 text-center sm:text-left w-full">
@@ -309,13 +292,11 @@
           </button>
         </div>
 
-        <!-- 1. 15 Changos -->
         <div class="mb-6">
           <div class="text-sm font-black text-slate-800 mb-3">1. Elige tu Chango (15 disponibles)</div>
           <div id="monkeys-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
         </div>
 
-        <!-- 2. 15 Colores -->
         <div>
           <div class="text-sm font-black text-slate-800 mb-3">2. Elige tu Color (15 disponibles)</div>
           <div id="colors-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
@@ -359,7 +340,6 @@
         <button onclick="closeSubaccountModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Info de cuenta principal Google (solo lectura) -->
       <div id="google-account-banner" class="mb-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
         <div class="text-xs text-slate-600 font-semibold">
           Inicia sesión con Google para guardar tus 10 subcuentas en la nube.
@@ -369,7 +349,6 @@
         </button>
       </div>
 
-      <!-- Grid de 10 subcuentas -->
       <div id="subaccounts-modal-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
     </div>
   </div>
@@ -471,40 +450,30 @@
     function getThinkingMonkeySVG() {
       return `
         <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
-          <!-- Signos ? -->
           <text x="158" y="48" font-size="38" font-weight="900" fill="#eab308" stroke="#92400e" stroke-width="2" transform="rotate(12 158 48)">?</text>
           <text x="180" y="76" font-size="26" font-weight="900" fill="#facc15" stroke="#92400e" stroke-width="1.5" transform="rotate(24 180 76)">?</text>
-          <!-- Cola -->
           <path d="M135 162 Q178 158 175 128 Q172 108 158 118" fill="none" stroke="#7c4a21" stroke-width="12" stroke-linecap="round"/>
-          <!-- Cuerpo -->
           <ellipse cx="105" cy="158" rx="34" ry="30" fill="#7c4a21"/>
           <ellipse cx="105" cy="160" rx="20" ry="18" fill="#f1c27d"/>
-          <!-- Patas -->
           <ellipse cx="82" cy="182" rx="16" ry="10" fill="#7c4a21"/>
           <ellipse cx="128" cy="182" rx="16" ry="10" fill="#7c4a21"/>
-          <!-- Orejas -->
           <circle cx="52" cy="96" r="22" fill="#7c4a21"/>
           <circle cx="52" cy="96" r="12" fill="#f1c27d"/>
           <circle cx="158" cy="96" r="22" fill="#7c4a21"/>
           <circle cx="158" cy="96" r="12" fill="#f1c27d"/>
-          <!-- Cabeza -->
           <circle cx="105" cy="95" r="48" fill="#7c4a21"/>
           <ellipse cx="105" cy="108" rx="34" ry="26" fill="#f1c27d"/>
           <ellipse cx="88" cy="88" rx="15" ry="17" fill="#f1c27d"/>
           <ellipse cx="122" cy="88" rx="15" ry="17" fill="#f1c27d"/>
-          <!-- Ojos mirando arriba -->
           <circle cx="88" cy="84" r="9" fill="#ffffff"/>
           <circle cx="122" cy="84" r="9" fill="#ffffff"/>
           <circle cx="90" cy="81" r="5" fill="#0f172a"/>
           <circle cx="124" cy="81" r="5" fill="#0f172a"/>
           <circle cx="92" cy="79" r="1.8" fill="#ffffff"/>
           <circle cx="126" cy="79" r="1.8" fill="#ffffff"/>
-          <!-- Cejas -->
           <path d="M76 70 Q88 64 98 70" fill="none" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/>
           <path d="M112 68 Q124 60 136 68" fill="none" stroke="#451a03" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Boca pensando -->
           <path d="M94 118 Q105 113 116 119" fill="none" stroke="#5c3d2e" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- Mano en la barbilla -->
           <path d="M135 142 Q152 126 122 118" fill="none" stroke="#7c4a21" stroke-width="11" stroke-linecap="round"/>
         </svg>
       `;
@@ -633,9 +602,10 @@
             ["Comer solo pizza un mes", "Comer solo tacos un mes"]
           ],
           Insano: [
-            ["Que todo el grupo lea tu historial privado", "Que lean tus chats más explícitos de madrugada"],
-            ["Una noche loca y sin censura con tu ex", "Una noche apasionada con alguien desconocido"],
-            ["Confesar tu fetiche más raro en voz alta", "Enviar un mensaje atrevido al último contacto de tu chat"]
+            ["Que todo el grupo vea tu historial porno completo de los últimos 6 meses", "Que lean en voz alta tus chats y nudes enviados de madrugada"],
+            ["Tener sexo oral increíble pero nunca llegar al orgasmo con penetración", "Solo penetración rápida de 2 minutos sin preliminares nunca más"],
+            ["Grabar un video íntimo y que lo vea tu ex", "Tener que ver el video íntimo más explícito de tus papás"],
+            ["Una noche salvaje y sin límites con tu ex tóxico", "Un trío con dos desconocidos elegidos al azar en una fiesta"]
           ]
         },
         Relaciones: {
@@ -645,9 +615,10 @@
             ["Amistad para toda la vida", "Un romance inolvidable de un año"]
           ],
           Insano: [
-            ["Que tu pareja descubra tu fantasía más explícita", "Descubrir tú una infidelidad pasada"],
-            ["Tener sexo solo con la luz apagada siempre", "Hacerlo siempre en lugares arriesgados donde puedan verlos"],
-            ["Volver a estar íntimamente con un ex", "Probar algo nuevo y extremo con alguien del grupo"]
+            ["Que tu pareja te sea infiel solo físicamente en una borrachera", "Que tenga una relación emocional y sexting explícito durante meses sin verse"],
+            ["Tener sexo siempre con la luz completamente apagada y bajo las sábanas", "Hacerlo siempre en lugares públicos arriesgados donde puedan atraparlos"],
+            ["Volver a acostarte con tu ex a escondidas", "Cumplir tu fantasía sexual más rara y explícita con alguien de este grupo"],
+            ["Que tu pareja descubra todos tus fetiches más oscuros", "Descubrir que tu pareja grabó un video íntimo sin decirte"]
           ]
         },
         Juegos: {
@@ -657,9 +628,10 @@
             ["Ser el mejor en trivia", "Ser invencible en deportes"]
           ],
           Insano: [
-            ["Perder un reto y quitarse una prenda", "Beber doble y responder una verdad sin censura"],
-            ["Besar a la persona de tu izquierda", "Enviar una foto atrevida a tu crush"],
-            ["Cumplir el reto más picante del grupo", "Dejar que el grupo elija a quién le escribes un mensaje subido de tono"]
+            ["Jugar verdad o reto y quitarte una prenda cada vez que pierdas", "Responder 3 preguntas sexuales ultra explícitas sin censura frente a todos"],
+            ["Darle un beso con lengua de 5 segundos a la persona de tu izquierda", "Enviar una foto provocativa real a la persona que el grupo elija de tu chat"],
+            ["Cumplir el reto más caliente y arriesgado que invente el grupo", "Dejar que el grupo revise tu galería oculta / carpeta privada durante 1 minuto"],
+            ["Sentarte en las piernas de quien elija el grupo toda la partida", "Dejar que manden un audio subido de tono desde tu WhatsApp a tu crush"]
           ]
         },
         Normal: {
@@ -669,9 +641,10 @@
             ["No dormir nunca y no cansarte", "Dormir 12 horas siempre que quieras"]
           ],
           Insano: [
-            ["Una vida llena de excesos sin consecuencias", "Una vida tranquila pero sin emociones fuertes"],
-            ["Que tus papás vean tus fotos privadas", "Que tu jefe lea tus conversaciones íntimas"],
-            ["Hacer un trío con desconocidos", "Tener una aventura secreta con alguien prohibido"]
+            ["Tener una vida llena de sexo salvaje, excesos y fetiches sin consecuencias", "Tener una vida tranquila y estable pero con sexo aburrido siempre"],
+            ["Que tus papás vean todas tus fotos y videos explícitos privados", "Que tu jefe y compañeros lean tus conversaciones sexuales más sucias"],
+            ["Hacer un trío explícito con dos personas que conoces de vista", "Tener una aventura sexual secreta con alguien totalmente prohibido"],
+            ["Confesar en voz alta a cuánta gente te has llevado a la cama exactamente", "Decir con lujo de detalles cuál ha sido tu peor y tu mejor polvo"]
           ]
         }
       },
@@ -1196,11 +1169,14 @@
         bid: 20,
         bidder: 0,
         impostorIdx,
-        roleStage: 'handoff', // 'handoff' | 'seen' | 'voting' | 'result'
+        roleStage: 'handoff',
         roleViewerIdx: 0,
         votes: {},
         voterIdx: 0,
-        votedOutIdx: null
+        votedOutIdx: null,
+        prefVotes: {},
+        prefVoterIdx: 0,
+        prefShowResults: false
       };
       navigateTo('screen-gameplay');
       renderGameplay();
@@ -1443,7 +1419,6 @@
               <p class="text-xs sm:text-sm text-slate-500 font-semibold">Debatan las pistas y elijan quién creen que es el impostor.</p>
             </div>
 
-            <!-- Mesa circular con jugadores -->
             <div class="rounded-3xl bg-slate-900 text-white p-5 sm:p-6 border-2 border-slate-700 mb-5 shadow-inner">
               <div class="text-center text-[11px] font-black uppercase tracking-widest text-slate-400 mb-4">
                 Mesa de Jugadores · Haz clic para votar
@@ -1481,7 +1456,6 @@
         return;
       }
 
-      // Resultado final de la ronda
       const votedOutIdx = state.runtime.votedOutIdx;
       const accused = state.players[votedOutIdx];
       const realImpostor = state.players[state.runtime.impostorIdx];
@@ -1577,23 +1551,78 @@
       renderImpostor();
     }
 
-    /* 5. ¿Qué Prefieres? */
+    /* 5. ¿Qué Prefieres? (UNA PREGUNTA A UN SOLO JUGADOR Y PASA AL SIGUIENTE) */
     function renderPrefieres() {
       const theme = state.setupConfig.theme || 'Mixto';
       const intensity = state.setupConfig.prefieresIntensity || 'Normal';
       const pool = (DATA.prefieres[theme] && DATA.prefieres[theme][intensity]) || DATA.prefieres.Mixto.Normal;
       const [a, b] = pool[state.runtime.qIndex % pool.length];
       const isInsane = intensity === 'Insano';
+
+      const pIdx = state.runtime.turn % state.players.length;
+      const player = state.players[pIdx];
+      const lastChoice = state.runtime.lastPrefChoice;
+
       document.getElementById('gp-body').innerHTML = `
         <div class="text-center max-w-2xl mx-auto">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
-            <div class="rounded-3xl p-6 border-2 font-black text-lg ${isInsane ? 'bg-fuchsia-950 border-fuchsia-700 text-fuchsia-50' : 'bg-purple-50 border-purple-200 text-slate-900'}">${a}</div>
-            <div class="rounded-3xl p-6 border-2 font-black text-lg ${isInsane ? 'bg-slate-900 border-fuchsia-700 text-fuchsia-50' : 'bg-indigo-50 border-indigo-200 text-slate-900'}">${b}</div>
+          <!-- Encabezado claro arriba de la pregunta indicando a quién se le hace -->
+          <div class="flex flex-col items-center justify-center mb-4">
+            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border-2 shadow-sm ${
+              isInsane
+                ? 'bg-fuchsia-950 text-fuchsia-100 border-fuchsia-700'
+                : 'bg-purple-50 text-purple-900 border-purple-200'
+            }">
+              <div style="background-color:${getColorHex(player.colorId)}" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0">
+                ${getMonkeySVG(player.monkeyId, 'w-6 h-6')}
+              </div>
+              <div class="text-left leading-tight">
+                <div class="text-[10px] font-black uppercase tracking-wider opacity-75">Pregunta para</div>
+                <div class="text-sm sm:text-base font-black">${player.name}</div>
+              </div>
+            </div>
           </div>
-          <button onclick="state.runtime.qIndex++;SFX.turn();renderPrefieres()" class="px-8 py-3.5 rounded-2xl bg-purple-600 text-white font-black shadow-lg">Siguiente dilema ➜</button>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <button onclick="choosePrefieres('A')"
+              class="rounded-3xl p-6 border-2 font-black text-lg transition text-left relative overflow-hidden active:scale-95 cursor-pointer ${
+                isInsane
+                  ? 'bg-fuchsia-950 hover:bg-fuchsia-900 border-fuchsia-700 hover:border-fuchsia-400 text-fuchsia-50'
+                  : 'bg-purple-50 hover:bg-purple-100 border-purple-200 hover:border-purple-500 text-slate-900'
+              }">
+              <div class="text-[11px] font-black uppercase tracking-wider mb-2 ${isInsane ? 'text-fuchsia-300' : 'text-purple-600'}">Opción A</div>
+              <div class="leading-snug">${a}</div>
+            </button>
+
+            <button onclick="choosePrefieres('B')"
+              class="rounded-3xl p-6 border-2 font-black text-lg transition text-left relative overflow-hidden active:scale-95 cursor-pointer ${
+                isInsane
+                  ? 'bg-slate-900 hover:bg-slate-800 border-fuchsia-700 hover:border-fuchsia-400 text-fuchsia-50'
+                  : 'bg-indigo-50 hover:bg-indigo-100 border-indigo-200 hover:border-indigo-500 text-slate-900'
+              }">
+              <div class="text-[11px] font-black uppercase tracking-wider mb-2 ${isInsane ? 'text-fuchsia-300' : 'text-indigo-600'}">Opción B</div>
+              <div class="leading-snug">${b}</div>
+            </button>
+          </div>
+
+          ${lastChoice ? `
+            <div class="text-xs font-bold text-slate-500">
+              Última respuesta: <span class="font-black text-slate-800">${lastChoice.player}</span> eligió la <span class="font-black text-purple-700">Opción ${lastChoice.option}</span>.
+            </div>
+          ` : ''}
         </div>
       `;
       renderScoreboard(false);
+    }
+
+    function choosePrefieres(opt) {
+      SFX.click();
+      const pIdx = state.runtime.turn % state.players.length;
+      const player = state.players[pIdx];
+      state.runtime.lastPrefChoice = { player: player.name, option: opt };
+      state.runtime.qIndex++;
+      state.runtime.turn++;
+      SFX.turn();
+      renderPrefieres();
     }
 
     /* 6. Subasta */
