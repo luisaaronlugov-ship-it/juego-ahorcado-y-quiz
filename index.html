@@ -19,13 +19,72 @@
 
     /* Fondo repetitivo con patrón sutil de changos y signos de interrogación */
     .monkey-pattern-bg {
-      background-color: #fbf4d6;
+      background-color: #faf7ec;
       background-image:
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
-        radial-gradient(circle at 88% 85%, rgba(245, 217, 130, 0.28) 0%, transparent 45%),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' opacity='0.14'%3E%3Ccircle cx='34' cy='36' r='16' fill='%238b5e34'/%3E%3Cellipse cx='34' cy='40' rx='11' ry='9' fill='%23f3d2a2'/%3E%3Ccircle cx='29' cy='35' r='2' fill='%230f172a'/%3E%3Ccircle cx='39' cy='35' r='2' fill='%230f172a'/%3E%3Ctext x='92' y='46' font-family='Inter,sans-serif' font-size='28' font-weight='900' fill='%23b45309'%3E%3F%3C/text%3E%3Ctext x='24' y='114' font-family='Inter,sans-serif' font-size='26' font-weight='900' fill='%23059669'%3E%C2%BF%3C/text%3E%3Ccircle cx='102' cy='102' r='15' fill='%235c3a21'/%3E%3Cellipse cx='102' cy='105' rx='10' ry='8' fill='%23e6ccb2'/%3E%3C/g%3E%3C/svg%3E");
+        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.85) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(245, 217, 130, 0.22) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' opacity='0.09'%3E%3Ccircle cx='34' cy='36' r='16' fill='%238b5e34'/%3E%3Cellipse cx='34' cy='40' rx='11' ry='9' fill='%23f3d2a2'/%3E%3Ccircle cx='29' cy='35' r='2' fill='%230f172a'/%3E%3Ccircle cx='39' cy='35' r='2' fill='%230f172a'/%3E%3Ctext x='92' y='46' font-family='Inter,sans-serif' font-size='28' font-weight='900' fill='%23b45309'%3E%3F%3C/text%3E%3Ctext x='24' y='114' font-family='Inter,sans-serif' font-size='26' font-weight='900' fill='%23059669'%3E%C2%BF%3C/text%3E%3Ccircle cx='102' cy='102' r='15' fill='%235c3a21'/%3E%3Cellipse cx='102' cy='105' rx='10' ry='8' fill='%23e6ccb2'/%3E%3C/g%3E%3C/svg%3E");
       background-repeat: repeat;
       background-size: 140px 140px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.22s ease-out;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .game-card {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s cubic-bezier(.22,.61,.36,1), box-shadow 0.18s ease, filter 0.18s ease;
+      box-shadow: 0 10px 24px -10px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .game-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .game-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -12px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: brightness(1.03);
+    }
+    .game-card:active {
+      transform: scale(0.985);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .main-sheet {
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 32px;
+      box-shadow: 0 24px 60px -24px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-pill {
+      transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .nav-pill:hover {
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, 0.16);
+    }
+    .nav-pill:active {
+      transform: scale(0.96);
     }
 
     .screen {
@@ -68,54 +127,76 @@
     /* Scrollbar sutil en barra de nav móvil */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animaciones tipo app de tienda: confeti y flotante de recompensa */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.25s ease-out; }
   </style>
 </head>
 <body class="monkey-pattern-bg min-h-screen flex flex-col">
 
   <!-- Barra de navegación superior tipo cristal -->
   <header class="glass-nav sticky top-0 z-40 w-full">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <button onclick="navigateTo('screen-home')" class="flex items-center gap-2.5 text-left group shrink-0">
-        <div id="nav-brand-logo" class="w-10 h-10 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center shadow-sm group-hover:scale-105 transition"></div>
+        <div id="nav-brand-logo" class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center shadow-sm group-hover:scale-105 transition"></div>
         <div class="leading-tight">
           <div class="text-base sm:text-lg font-black tracking-tight text-slate-900">
             Slash <span class="text-blue-600">Games</span>
           </div>
-          <div class="text-[11px] font-semibold text-emerald-700 hidden sm:block">
-            Juega, diviértete y piensa
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 hidden sm:block">
+            Juega · Piensa · Gana
           </div>
         </div>
       </button>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1">
-        <button onclick="openSubaccountModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
+        <button onclick="openSubaccountModal()" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 hover:bg-slate-200/80 text-slate-800 font-bold text-xs sm:text-sm shrink-0">
           <span id="nav-active-avatar" class="w-5 h-5 flex items-center justify-center"></span>
           <span class="hidden md:inline" id="nav-active-name">Jugador 1</span>
-          <span class="text-[10px] opacity-70">▼</span>
+          <span class="text-[10px] opacity-60">▼</span>
         </button>
 
-        <button onclick="navigateTo('screen-avatars')" class="px-3 py-1.5 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/80 text-amber-950 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
-          Avatar / Color
+        <button onclick="navigateTo('screen-avatars')" class="nav-pill px-3 py-1.5 rounded-full bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 font-bold text-xs sm:text-sm shrink-0">
+          Avatares
         </button>
 
-        <button onclick="navigateTo('screen-home')" class="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
-          Menú
+        <button onclick="openFriendsModal()" class="nav-pill px-3 py-1.5 rounded-full bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 font-bold text-xs sm:text-sm shrink-0">
+          👥 <span class="hidden sm:inline">Amigos</span> <span id="nav-friends-badge" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black leading-none">0</span>
         </button>
 
-        <button id="btn-sound" onclick="toggleSound()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
-          🔊 Sonido
+        <button onclick="openRoomsModal()" class="nav-pill px-3 py-1.5 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-xs sm:text-sm shrink-0">
+          🚪 <span class="hidden sm:inline">Salas</span>
         </button>
 
-        <button onclick="openFriendsModal()" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
-          👥 Amigos <span id="nav-friends-badge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-indigo-600 text-white text-[10px]">0</span>
+        <button onclick="openRewardsModal()" class="nav-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm shrink-0" title="Nivel, monedas y logros">
+          <span>🏆</span>
+          <span id="nav-level-badge">Nv.1</span>
+          <span class="text-amber-500">·</span>
+          <span id="nav-coins-badge">🪙 100</span>
         </button>
 
-        <button onclick="openRoomsModal()" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
-          🚪 Salas
+        <button id="btn-sound" onclick="toggleSound()" class="nav-pill px-2.5 py-1.5 rounded-full bg-slate-100/90 hover:bg-slate-200/80 text-slate-700 font-bold text-xs sm:text-sm shrink-0">
+          🔊
         </button>
 
-        <button id="btn-account-auth" onclick="openAccountModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs sm:text-sm transition active:scale-95 shrink-0">
-          Cuenta / En línea
+        <button id="btn-account-auth" onclick="openAccountModal()" class="nav-pill px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shrink-0">
+          Cuenta
         </button>
       </div>
     </div>
@@ -151,100 +232,116 @@
           <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-black uppercase tracking-wide">
             👥 1 a 10 Jugadores
           </span>
+          <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-black uppercase tracking-wide">
+            ⚡ Sin descargas
+          </span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          <div class="lg:col-span-7">
-            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.08] mb-3">
-              Aprende, debate y<br />
-              <span class="text-blue-600">gana</span> en grupo
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <!-- Columna Izquierda: Título + Grid de juegos simétrico sin huecos -->
+          <div class="lg:col-span-8 flex flex-col">
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 leading-[1.06] mb-2.5">
+              Aprende, debate y <span class="text-blue-600">gana</span> en grupo
             </h1>
-            <p class="text-sm sm:text-base text-slate-600 font-medium mb-6 max-w-xl">
-              Elige tu juego favorito en <strong>Slash Games</strong>. Todos los changos son gráficos SVG universales que se ven idénticos en cualquier celular o PC.
+            <p class="text-sm sm:text-base text-slate-500 font-medium mb-6 max-w-2xl">
+              Elige tu minijuego favorito en <strong>Slash Games</strong>. Cada juego incluye temas, modos y dificultad personalizable para que ninguna partida sea igual.
             </p>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <button onclick="selectGame('quiz')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-blue-600 to-blue-700 shadow-md relative overflow-hidden">
-                <div class="flex items-start justify-between mb-3">
-                  <span class="text-2xl">🧠</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
+            <!-- Grid de 2 columnas en móvil/tablet y 2 columnas + destacado ancho para usar todo el espacio sin huecos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
+              <button onclick="selectGame('quiz')" class="game-card text-left rounded-3xl p-5 text-white bg-gradient-to-br from-blue-600 to-indigo-700 flex flex-col justify-between min-h-[128px]">
+                <div class="flex items-start justify-between w-full mb-3">
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner">🧠</div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">1-10 J</span>
                 </div>
-                <div class="font-black text-base sm:text-lg leading-tight">Quiz Cultura General</div>
-                <div class="text-xs text-blue-100 font-semibold mt-1">+1 / -1 · 5 temas · 4 modos</div>
+                <div>
+                  <div class="font-black text-lg leading-tight">Quiz Cultura General</div>
+                  <div class="text-xs text-blue-100/90 font-semibold mt-1">+1 / -1 · 6 temas · Fútbol incluido</div>
+                </div>
               </button>
 
-              <button onclick="selectGame('verdad')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-rose-500 to-red-600 shadow-md relative overflow-hidden">
-                <div class="flex items-start justify-between mb-3">
-                  <span class="text-2xl">🎲</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 2</span>
+              <button onclick="selectGame('verdad')" class="game-card text-left rounded-3xl p-5 text-white bg-gradient-to-br from-rose-500 to-red-600 flex flex-col justify-between min-h-[128px]">
+                <div class="flex items-start justify-between w-full mb-3">
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner">🎲</div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">Mín. 2</span>
                 </div>
-                <div class="font-black text-base sm:text-lg leading-tight">Verdad o Reto</div>
-                <div class="text-xs text-rose-100 font-semibold mt-1">Normal · Picante · Fiesta · Insano</div>
+                <div>
+                  <div class="font-black text-lg leading-tight">Verdad o Reto</div>
+                  <div class="text-xs text-rose-100/90 font-semibold mt-1">Elige Verdad o Reto · Normal a Insano</div>
+                </div>
               </button>
 
-              <button onclick="selectGame('ahorcado')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-emerald-600 to-teal-700 shadow-md relative overflow-hidden">
-                <div class="flex items-start justify-between mb-3">
-                  <span class="text-2xl">🪢</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
+              <button onclick="selectGame('ahorcado')" class="game-card text-left rounded-3xl p-5 text-white bg-gradient-to-br from-emerald-600 to-teal-700 flex flex-col justify-between min-h-[128px]">
+                <div class="flex items-start justify-between w-full mb-3">
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner">🪢</div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">1-10 J</span>
                 </div>
-                <div class="font-black text-base sm:text-lg leading-tight">El Ahorcado</div>
-                <div class="text-xs text-emerald-100 font-semibold mt-1">5 temas · 3 modos · Sin tiempo</div>
+                <div>
+                  <div class="font-black text-lg leading-tight">El Ahorcado</div>
+                  <div class="text-xs text-emerald-100/90 font-semibold mt-1">5 temas · Palabra personalizada · Cuerda</div>
+                </div>
               </button>
 
-              <button onclick="selectGame('impostor')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-slate-700 to-indigo-900 shadow-md relative overflow-hidden">
-                <div class="flex items-start justify-between mb-3">
-                  <span class="text-2xl">🕵️</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 3</span>
+              <button onclick="selectGame('impostor')" class="game-card text-left rounded-3xl p-5 text-white bg-gradient-to-br from-slate-700 to-indigo-900 flex flex-col justify-between min-h-[128px]">
+                <div class="flex items-start justify-between w-full mb-3">
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner">🕵️</div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">Mín. 3</span>
                 </div>
-                <div class="font-black text-base sm:text-lg leading-tight">El Impostor</div>
-                <div class="text-xs text-indigo-100 font-semibold mt-1">5 temas · Clásico / 2 Imp. / Pistas</div>
+                <div>
+                  <div class="font-black text-lg leading-tight">El Impostor</div>
+                  <div class="text-xs text-indigo-100/90 font-semibold mt-1">5 temas · Clásico / 2 Impostores / Pistas</div>
+                </div>
               </button>
 
-              <button onclick="selectGame('prefieres')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-purple-600 to-violet-700 shadow-md relative overflow-hidden">
-                <div class="flex items-start justify-between mb-3">
-                  <span class="text-2xl">⚖️</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">1-10 J</span>
+              <button onclick="selectGame('prefieres')" class="game-card text-left rounded-3xl p-5 text-white bg-gradient-to-br from-purple-600 to-violet-800 flex flex-col justify-between min-h-[128px]">
+                <div class="flex items-start justify-between w-full mb-3">
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner">⚖️</div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">1-10 J</span>
                 </div>
-                <div class="font-black text-base sm:text-lg leading-tight">¿Qué Prefieres?</div>
-                <div class="text-xs text-purple-100 font-semibold mt-1">4 temas · Normal / Insano / Debate</div>
+                <div>
+                  <div class="font-black text-lg leading-tight">¿Qué Prefieres?</div>
+                  <div class="text-xs text-purple-100/90 font-semibold mt-1">6 temas · 150 preguntas por modo</div>
+                </div>
               </button>
 
-              <button onclick="selectGame('subasta')" class="game-card text-left rounded-2xl p-4 text-white bg-gradient-to-br from-amber-500 to-emerald-600 shadow-md relative overflow-hidden">
-                <div class="flex items-start justify-between mb-3">
-                  <span class="text-2xl">🏷️</span>
-                  <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-black uppercase">Mín. 2</span>
+              <button onclick="selectGame('subasta')" class="game-card text-left rounded-3xl p-5 text-white bg-gradient-to-br from-amber-500 to-orange-600 flex flex-col justify-between min-h-[128px]">
+                <div class="flex items-start justify-between w-full mb-3">
+                  <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner">🏷️</div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-[10px] font-black uppercase tracking-wider">Mín. 2</span>
                 </div>
-                <div class="font-black text-base sm:text-lg leading-tight">Subasta $20·$50·$100</div>
-                <div class="text-xs text-amber-50 font-semibold mt-1">5 categorías · 3 modos</div>
+                <div>
+                  <div class="font-black text-lg leading-tight">Subasta $20·$50·$100</div>
+                  <div class="text-xs text-amber-50/90 font-semibold mt-1">Puja libre desde $1 hasta tu saldo</div>
+                </div>
               </button>
 
-              <button onclick="selectGame('conocen')" class="game-card sm:col-span-2 text-left rounded-2xl p-4 text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 shadow-md relative overflow-hidden">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-3">
-                    <span class="text-2xl">💜</span>
-                    <div>
-                      <div class="font-black text-base sm:text-lg leading-tight">¿Qué tan bien se conocen?</div>
-                      <div class="text-xs text-sky-100 font-semibold mt-0.5">En persona · +1 / -1 · Meta 5, 10 o 15 pts · 5 modos</div>
-                    </div>
+              <!-- Tarjeta destacada de ancho completo para cerrar el grid sin huecos -->
+              <button onclick="selectGame('conocen')" class="game-card sm:col-span-2 text-left rounded-3xl p-5 text-white bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-between gap-4 min-h-[96px]">
+                <div class="flex items-center gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-2xl shadow-inner shrink-0">💜</div>
+                  <div>
+                    <div class="font-black text-lg sm:text-xl leading-tight">¿Qué tan bien se conocen?</div>
+                    <div class="text-xs sm:text-sm text-sky-100/90 font-semibold mt-0.5">+200 preguntas aleatorias · +1 / -1 · Meta 5, 10 o 15 pts · 5 modos</div>
                   </div>
-                  <span class="px-2.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black uppercase shrink-0">Nuevo</span>
                 </div>
+                <span class="px-3 py-1 rounded-full bg-amber-400 text-amber-950 text-[11px] font-black uppercase tracking-wide shrink-0 shadow-sm">Nuevo</span>
               </button>
             </div>
           </div>
 
-          <div class="lg:col-span-5 flex flex-col">
-            <button onclick="playPaolaFartSound()"
-              class="w-full mb-3.5 py-3.5 px-5 rounded-2xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-black text-base sm:text-lg shadow-lg border-2 border-red-800/40 transition cursor-pointer">
-              callate el osico paola
-            </button>
-            <div class="rounded-3xl bg-[#fff8dd] border-2 border-[#f3e3aa] p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px] sm:min-h-[370px] shadow-inner relative">
-              <div class="absolute top-5 right-6 w-9 h-9 rounded-full bg-amber-300/90 border-2 border-amber-500/40 text-amber-950 font-black text-xl flex items-center justify-center shadow-sm">?</div>
-              <div id="hero-mascot-wrap" class="w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center"></div>
-              <div class="mt-4 px-5 py-2 rounded-full bg-white border border-amber-200 shadow-sm text-xs sm:text-sm font-extrabold text-amber-900">
+          <!-- Columna Derecha: Mascota + Botón Paola -->
+          <div class="lg:col-span-4 flex flex-col gap-3.5 justify-between">
+            <div class="rounded-[28px] bg-gradient-to-b from-[#fffbf0] to-[#fff4d4] border border-amber-200/70 p-6 flex flex-col items-center justify-center flex-1 min-h-[300px] shadow-inner relative">
+              <div class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/90 border border-amber-200 text-amber-700 font-black text-lg flex items-center justify-center shadow-sm">?</div>
+              <div id="hero-mascot-wrap" class="w-44 h-44 sm:w-52 sm:h-52 flex items-center justify-center drop-shadow-md"></div>
+              <div class="mt-4 px-5 py-2 rounded-full bg-white/95 border border-amber-200/80 shadow-sm text-xs sm:text-sm font-extrabold text-slate-700">
                 ¿Te sabes la respuesta?
               </div>
             </div>
+            <button onclick="playPaolaFartSound()"
+              class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 active:scale-95 text-white font-black text-sm sm:text-base shadow-lg shadow-red-600/20 transition cursor-pointer">
+              callate el osico paola
+            </button>
           </div>
         </div>
       </div>
@@ -555,6 +652,67 @@
   <!-- Toast de notificaciones -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-slate-900 text-white text-sm font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-200"></div>
 
+  <!-- Pantalla rápida de punto ganado o perdido -->
+  <div id="point-feedback-overlay" class="fixed inset-0 z-[60] hidden items-center justify-center pointer-events-none p-4">
+    <div id="point-feedback-card" class="rounded-3xl px-8 py-6 text-center shadow-2xl border-4 animate-pop max-w-xs w-full bg-white">
+      <div id="point-feedback-icon" class="text-5xl mb-1">🎉</div>
+      <div id="point-feedback-points" class="text-4xl font-black tracking-tight mb-1">+1 pt</div>
+      <div id="point-feedback-title" class="text-base font-black text-slate-900">¡Ganaste un punto!</div>
+      <div id="point-feedback-sub" class="text-xs font-bold text-slate-500 mt-0.5">Jugador 1</div>
+    </div>
+  </div>
+
+  <!-- MODAL PROGRESO, RECOMPENSA DIARIA Y LOGROS (ESTILO APP STORE) -->
+  <div id="modal-rewards" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-5 sm:p-7 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto animate-pop">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-black text-slate-900">Progreso y Logros</h3>
+          <p class="text-xs sm:text-sm text-slate-500 font-semibold mt-0.5">
+            Sube de nivel jugando cualquier minijuego, gana monedas y reclama tu bonus diario.
+          </p>
+        </div>
+        <button onclick="closeRewardsModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-black text-slate-600 flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- Tarjeta de Nivel y XP -->
+      <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-indigo-950 text-white p-4 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <div class="text-[11px] font-black uppercase tracking-wider text-amber-300">Tu Perfil</div>
+            <div class="text-2xl font-black">Nivel <span id="rew-level">1</span></div>
+          </div>
+          <div class="text-right">
+            <div class="text-xl font-black text-amber-300">🪙 <span id="rew-coins">100</span></div>
+            <div class="text-xs font-bold text-slate-300">🔥 Racha: <span id="rew-streak">1</span> días</div>
+          </div>
+        </div>
+        <div class="w-full h-3 rounded-full bg-white/15 overflow-hidden">
+          <div id="rew-xp-bar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] font-bold text-slate-300 mt-1.5">
+          <span id="rew-xp-text">0 / 100 XP</span>
+          <span id="rew-games-played">0 partidas jugadas</span>
+        </div>
+      </div>
+
+      <!-- Recompensa diaria -->
+      <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 mb-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="text-xs font-black uppercase text-amber-800">Bonus Diario</div>
+          <div class="text-sm font-extrabold text-amber-950">+50 monedas y +30 XP cada día</div>
+        </div>
+        <button id="btn-claim-daily" onclick="claimDailyReward()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow transition active:scale-95 shrink-0">
+          Reclamar
+        </button>
+      </div>
+
+      <!-- Lista de logros -->
+      <div class="text-xs font-black uppercase text-slate-400 mb-2">Logros</div>
+      <div id="rewards-achievements-list" class="space-y-2"></div>
+    </div>
+  </div>
+
   <script>
     /* =========================================================================
        CATÁLOGOS DE AVATARES, COLORES, TEMAS Y MODOS POR MINIJUEGO
@@ -663,47 +821,85 @@
 
     /* BANCOS DE CONTENIDO FILTRABLES POR TEMA */
     const QUIZ_BANK = [
+      // Fútbol
       { theme: 'Fútbol', q: '¿Qué selección ha ganado más Copas del Mundo?', opts: ['Alemania', 'Argentina', 'Brasil', 'Italia'], ans: 2 },
       { theme: 'Fútbol', q: '¿Qué club tiene más títulos de la UEFA Champions League?', opts: ['AC Milan', 'Real Madrid', 'Barcelona', 'Bayern Múnich'], ans: 1 },
       { theme: 'Fútbol', q: '¿En qué país se jugó el Mundial de Fútbol 2022?', opts: ['Rusia', 'Brasil', 'Catar', 'Sudáfrica'], ans: 2 },
       { theme: 'Fútbol', q: '¿Quién es el máximo goleador histórico de los Mundiales masculinos?', opts: ['Pelé', 'Miroslav Klose', 'Ronaldo Nazário', 'Lionel Messi'], ans: 1 },
       { theme: 'Fútbol', q: '¿Qué jugador ganó el Balón de Oro 2023?', opts: ['Erling Haaland', 'Kylian Mbappé', 'Lionel Messi', 'Karim Benzema'], ans: 2 },
       { theme: 'Fútbol', q: '¿Cómo se le conoce al estadio del FC Barcelona?', opts: ['Santiago Bernabéu', 'Camp Nou', 'Anfield', 'Old Trafford'], ans: 1 },
+      { theme: 'Fútbol', q: '¿Qué selección ganó la Eurocopa 2024?', opts: ['Inglaterra', 'Francia', 'España', 'Alemania'], ans: 2 },
+      { theme: 'Fútbol', q: '¿Cuántos jugadores por equipo hay en la cancha en fútbol 11?', opts: ['9', '10', '11', '12'], ans: 2 },
+      { theme: 'Fútbol', q: '¿Qué club mexicano es conocido como "Las Águilas"?', opts: ['Chivas', 'Cruz Azul', 'América', 'Pumas'], ans: 2 },
+      { theme: 'Fútbol', q: '¿En qué año ganó Argentina su tercera Copa del Mundo?', opts: ['2014', '2018', '2022', '2026'], ans: 2 },
+      // Ciencia
       { theme: 'Ciencia', q: '¿Cuál es el planeta más grande del Sistema Solar?', opts: ['Marte', 'Júpiter', 'Saturno', 'Neptuno'], ans: 1 },
       { theme: 'Ciencia', q: '¿Qué elemento químico tiene el símbolo Au?', opts: ['Plata', 'Oro', 'Argón', 'Aluminio'], ans: 1 },
       { theme: 'Ciencia', q: '¿Cuál es el órgano más grande del cuerpo humano?', opts: ['Hígado', 'Corazón', 'La piel', 'Pulmón'], ans: 2 },
+      { theme: 'Ciencia', q: '¿Qué gas necesitan las plantas para hacer la fotosíntesis?', opts: ['Oxígeno', 'Nitrógeno', 'Dióxido de carbono', 'Helio'], ans: 2 },
+      { theme: 'Ciencia', q: '¿Cuántos huesos tiene aproximadamente el cuerpo humano adulto?', opts: ['186', '206', '226', '250'], ans: 1 },
+      { theme: 'Ciencia', q: '¿A qué temperatura hierve el agua a nivel del mar?', opts: ['90 °C', '95 °C', '100 °C', '110 °C'], ans: 2 },
+      { theme: 'Ciencia', q: '¿Cuál es el planeta más cercano al Sol?', opts: ['Venus', 'Mercurio', 'Marte', 'Tierra'], ans: 1 },
+      // Geografía
       { theme: 'Geografía', q: '¿En qué continente está Egipto?', opts: ['Asia', 'Europa', 'África', 'Oceanía'], ans: 2 },
       { theme: 'Geografía', q: '¿Cuál es el océano más grande del mundo?', opts: ['Atlántico', 'Índico', 'Ártico', 'Pacífico'], ans: 3 },
       { theme: 'Geografía', q: '¿Cuál es la capital de Japón?', opts: ['Kioto', 'Osaka', 'Tokio', 'Seúl'], ans: 2 },
+      { theme: 'Geografía', q: '¿Cuál es el río más caudaloso del mundo?', opts: ['Nilo', 'Amazonas', 'Misisipi', 'Yangtsé'], ans: 1 },
+      { theme: 'Geografía', q: '¿En qué país se encuentra la Torre Eiffel?', opts: ['Italia', 'España', 'Francia', 'Bélgica'], ans: 2 },
+      { theme: 'Geografía', q: '¿Cuál es el país más grande del mundo en superficie?', opts: ['Canadá', 'China', 'Estados Unidos', 'Rusia'], ans: 3 },
+      { theme: 'Geografía', q: '¿Cuál es la capital de Argentina?', opts: ['Córdoba', 'Rosario', 'Buenos Aires', 'Mendoza'], ans: 2 },
+      // Historia
       { theme: 'Historia', q: '¿En qué año llegó el ser humano a la Luna?', opts: ['1965', '1969', '1972', '1959'], ans: 1 },
       { theme: 'Historia', q: '¿Qué civilización construyó Machu Picchu?', opts: ['Maya', 'Azteca', 'Inca', 'Olmeca'], ans: 2 },
+      { theme: 'Historia', q: '¿En qué año terminó la Segunda Guerra Mundial?', opts: ['1943', '1945', '1947', '1950'], ans: 1 },
+      { theme: 'Historia', q: '¿Quién pintó la Mona Lisa?', opts: ['Miguel Ángel', 'Leonardo da Vinci', 'Rafael', 'Donatello'], ans: 1 },
+      { theme: 'Historia', q: '¿En qué año cayó el Muro de Berlín?', opts: ['1985', '1989', '1991', '1993'], ans: 1 },
+      { theme: 'Historia', q: '¿Qué antigua ciudad fue sepultada por el volcán Vesubio?', opts: ['Atenas', 'Esparta', 'Pompeya', 'Cartago'], ans: 2 },
+      // Cine y TV
       { theme: 'Cine y TV', q: '¿Quién dirigió Jurassic Park y E.T.?', opts: ['James Cameron', 'Steven Spielberg', 'Christopher Nolan', 'Tarantino'], ans: 1 },
-      { theme: 'Cine y TV', q: '¿Cuántos lados tiene un hexágono?', opts: ['5', '6', '7', '8'], ans: 1 }
+      { theme: 'Cine y TV', q: '¿Cuántos lados tiene un hexágono?', opts: ['5', '6', '7', '8'], ans: 1 },
+      { theme: 'Cine y TV', q: '¿En qué película aparece el personaje Jack Sparrow?', opts: ['Avatar', 'Piratas del Caribe', 'Indiana Jones', 'Shrek'], ans: 1 },
+      { theme: 'Cine y TV', q: '¿Cómo se llama el león protagonista de "El Rey León"?', opts: ['Mufasa', 'Scar', 'Simba', 'Timón'], ans: 2 },
+      { theme: 'Cine y TV', q: '¿Qué estudio creó la película Toy Story?', opts: ['DreamWorks', 'Pixar', 'Sony', 'Illumination'], ans: 1 },
+      { theme: 'Cine y TV', q: '¿Cuántas películas principales hay en la trilogía original de Star Wars?', opts: ['2', '3', '4', '6'], ans: 1 }
     ];
 
-    const VERDAD_BANK = {
+    var VERDAD_BANK = {
       Normal: [
         { theme: 'Amigos', type: 'verdad', text: '¿Cuál es tu mayor miedo absurdo?' },
         { theme: 'Amigos', type: 'verdad', text: '¿Qué mentira piadosa dijiste esta semana?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿Cuál es la app que te da más pena que vean en tu cel?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿Qué es lo más raro que has buscado en Google?' },
         { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es tu peor hábito al despertar?' },
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es la canción que cantas a todo pulmón cuando estás solo?' },
         { theme: 'Parejas', type: 'verdad', text: '¿Qué es lo primero que notas en una persona?' },
+        { theme: 'Parejas', type: 'verdad', text: '¿Cuál es tu cita ideal sin gastar mucho dinero?' },
         { theme: 'Amigos', type: 'reto', text: 'Deja que alguien revise tus últimas 3 fotos de la galería.' },
+        { theme: 'Amigos', type: 'reto', text: 'Imita la voz de tu personaje favorito por 20 segundos.' },
         { theme: 'Fiesta', type: 'reto', text: 'Baila 15 segundos sin música frente a todos.' },
+        { theme: 'Fiesta', type: 'reto', text: 'Cuenta un chiste malo intentando no reírte.' },
         { theme: 'Parejas', type: 'reto', text: 'Haz un cumplido súper exagerado al jugador de tu derecha.' },
         { theme: 'Amigos', type: 'reto', text: 'Habla con voz aguda hasta tu próximo turno.' }
       ],
       Picante: [
         { theme: 'Amigos', type: 'verdad', text: '¿Quién de aquí te parece más atractivo?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿A quién de este grupo besarías si tuvieras que elegir?' },
         { theme: 'Parejas', type: 'verdad', text: '¿Cuál es tu crush secreto actual?' },
+        { theme: 'Parejas', type: 'verdad', text: '¿Qué es lo más atrevido que has hecho por alguien que te gusta?' },
         { theme: 'Fiesta', type: 'verdad', text: '¿Alguna vez leíste un chat que no era tuyo?' },
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál fue tu peor cita y por qué?' },
         { theme: 'Amigos', type: 'reto', text: 'Manda un emoji de fuego al último chat que abriste.' },
+        { theme: 'Amigos', type: 'reto', text: 'Di 3 cosas que te gustan del jugador de tu izquierda.' },
         { theme: 'Parejas', type: 'reto', text: 'Mira fijamente a los ojos del jugador de enfrente por 20 segundos sin reírte.' },
         { theme: 'Fiesta', type: 'reto', text: 'Susurra algo atrevido al oído del jugador de tu izquierda.' }
       ],
       Fiesta: [
         { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es la historia más vergonzosa que te pasó en una fiesta?' },
+        { theme: 'Fiesta', type: 'verdad', text: '¿Cuál ha sido tu peor decisión estando de fiesta?' },
         { theme: 'Amigos', type: 'verdad', text: '¿A quién del grupo no le confiarías un secreto importante?' },
+        { theme: 'Amigos', type: 'verdad', text: '¿Quién de aquí es el más dramático?' },
         { theme: 'Fiesta', type: 'reto', text: 'Imita a alguien del grupo durante 15 segundos.' },
+        { theme: 'Fiesta', type: 'reto', text: 'Haz una pasarela de modelo de un lado a otro del cuarto.' },
         { theme: 'Amigos', type: 'reto', text: 'Canta el coro de tu canción favorita con dramatismo.' },
         { theme: 'Parejas', type: 'reto', text: 'Haz tu mejor pose de portada de revista.' }
       ],
@@ -713,32 +909,58 @@
         { theme: 'Parejas', type: 'verdad', text: 'Cuenta tu fantasía sexual más intensa que todavía no te has atrevido a cumplir.' },
         { theme: 'Fiesta', type: 'verdad', text: '¿Cuál es la posición sexual que más te gusta o la que más ganas tienes de probar?' },
         { theme: 'Amigos', type: 'verdad', text: '¿Alguna vez has mandado nudes o sexting a la persona equivocada? Cuenta cómo pasó.' },
+        { theme: 'Parejas', type: 'verdad', text: '¿Qué es lo más loco que has hecho en la cama?' },
         { theme: 'Fiesta', type: 'reto', text: 'Haz una demostración de tu mejor beso usando tu propia mano durante 10 segundos.' },
         { theme: 'Amigos', type: 'reto', text: 'Deja que el grupo elija el texto de un mensaje coqueto y envíalo a quien te digan.' },
-        { theme: 'Parejas', type: 'reto', text: 'Siéntate en las piernas del jugador que el grupo elija durante 2 rondas.' }
+        { theme: 'Parejas', type: 'reto', text: 'Siéntate en las piernas del jugador que el grupo elija durante 2 rondas.' },
+        { theme: 'Fiesta', type: 'reto', text: 'Lee en voz alta el último mensaje coqueto que enviaste.' }
       ]
     };
 
     const AHORCADO_WORDS = [
       { word: 'MURCIELAGO', hint: 'Animales' },
       { word: 'COCODRILO', hint: 'Animales' },
+      { word: 'ELEFANTE', hint: 'Animales' },
+      { word: 'PINGUINO', hint: 'Animales' },
+      { word: 'MARIPOSA', hint: 'Animales' },
       { word: 'CHOCOLATE', hint: 'Comida' },
       { word: 'AGUACATE', hint: 'Comida' },
+      { word: 'HAMBURGUESA', hint: 'Comida' },
+      { word: 'ESPAGUETI', hint: 'Comida' },
+      { word: 'QUESADILLA', hint: 'Comida' },
       { word: 'PROGRAMAR', hint: 'Tecnología' },
       { word: 'ASTRONAUTA', hint: 'Tecnología' },
+      { word: 'COMPUTADORA', hint: 'Tecnología' },
+      { word: 'ALGORITMO', hint: 'Tecnología' },
+      { word: 'INTERNET', hint: 'Tecnología' },
       { word: 'PIRAMIDE', hint: 'Geografía' },
-      { word: 'VOLCAN', hint: 'Geografía' }
+      { word: 'VOLCAN', hint: 'Geografía' },
+      { word: 'CONTINENTE', hint: 'Geografía' },
+      { word: 'PENINSULA', hint: 'Geografía' },
+      { word: 'AMAZONIA', hint: 'Geografía' }
     ];
 
     const IMPOSTOR_BANK = [
       { word: 'Pizza', hint: 'Comida' },
       { word: 'Tacos', hint: 'Comida' },
+      { word: 'Sushi', hint: 'Comida' },
+      { word: 'Hamburguesa', hint: 'Comida' },
+      { word: 'Helado', hint: 'Comida' },
       { word: 'Playa', hint: 'Lugares' },
       { word: 'Aeropuerto', hint: 'Lugares' },
+      { word: 'Cine', hint: 'Lugares' },
+      { word: 'Hospital', hint: 'Lugares' },
+      { word: 'Escuela', hint: 'Lugares' },
       { word: 'Estadio', hint: 'Deportes' },
       { word: 'Basquetbol', hint: 'Deportes' },
+      { word: 'Natación', hint: 'Deportes' },
+      { word: 'Boxeo', hint: 'Deportes' },
+      { word: 'Tenis', hint: 'Deportes' },
       { word: 'Guitarra', hint: 'Objetos' },
-      { word: 'Lentes', hint: 'Objetos' }
+      { word: 'Lentes', hint: 'Objetos' },
+      { word: 'Mochila', hint: 'Objetos' },
+      { word: 'Reloj', hint: 'Objetos' },
+      { word: 'Audífonos', hint: 'Objetos' }
     ];
 
     const PREFIERES_BANK = [
@@ -866,7 +1088,13 @@
       { title: 'Un viaje sorpresa a Japón', cat: 'Viajes' },
       { title: 'Una consola retro de colección', cat: 'Gaming' },
       { title: 'Un pase de por vida al cine', cat: 'Eventos' },
-      { title: 'Crucero por el Caribe todo pagado', cat: 'Viajes' }
+      { title: 'Crucero por el Caribe todo pagado', cat: 'Viajes' },
+      { title: 'Asado premium para 15 amigos', cat: 'Gastronomía' },
+      { title: 'PC Gamer de última generación', cat: 'Gaming' },
+      { title: 'Concierto en primera fila con backstage', cat: 'Eventos' },
+      { title: 'Fin de semana en cabaña de lujo', cat: 'Viajes' },
+      { title: 'Suscripción infinita de postres', cat: 'Gastronomía' },
+      { title: 'Silla gamer profesional y monitor 4K', cat: 'Gaming' }
     ];
 
     const CONOCEN_BANK = {
@@ -980,7 +1208,8 @@
           subasta: 'Normal',
           conocen: 'Normal'
         },
-        lastQuestionSigs: {}
+        lastQuestionSigs: {},
+        seenQuestions: {}
       },
       account: null,
       friends: [],
@@ -988,7 +1217,18 @@
       friendsTab: 'list',
       roomCode: null,
       roomPlayers: [],
-      authTab: 'login'
+      authTab: 'login',
+      progress: {
+        level: 1,
+        xp: 0,
+        coins: 100,
+        streak: 1,
+        lastDailyClaim: null,
+        gamesPlayed: 0,
+        wins: 0,
+        correctAnswers: 0,
+        unlockedAchievements: []
+      }
     };
 
     let state = loadState();
@@ -1014,8 +1254,10 @@
             selectedTheme: { ...defaultState.setup.selectedTheme, ...((parsed.setup && parsed.setup.selectedTheme) || {}) },
             selectedMode: { ...defaultState.setup.selectedMode, ...((parsed.setup && parsed.setup.selectedMode) || {}) },
             selectedDifficulty: { ...defaultState.setup.selectedDifficulty, ...((parsed.setup && parsed.setup.selectedDifficulty) || {}) },
-            lastQuestionSigs: (parsed.setup && parsed.setup.lastQuestionSigs) ? parsed.setup.lastQuestionSigs : {}
-          }
+            lastQuestionSigs: (parsed.setup && parsed.setup.lastQuestionSigs) ? parsed.setup.lastQuestionSigs : {},
+            seenQuestions: (parsed.setup && parsed.setup.seenQuestions) ? parsed.setup.seenQuestions : {}
+          },
+          progress: { ...structuredClone(defaultState.progress), ...(parsed.progress || {}) }
         };
       } catch {
         return structuredClone(defaultState);
@@ -1039,6 +1281,42 @@
         el.classList.remove('opacity-100');
         el.classList.add('opacity-0', 'pointer-events-none');
       }, 2200);
+    }
+
+    /* Muestra una pequeña pantalla centrada cuando un jugador gana o pierde puntos */
+    function showPointFeedback(delta, playerName = '', reason = '') {
+      if (!delta) return;
+      const overlay = document.getElementById('point-feedback-overlay');
+      const card = document.getElementById('point-feedback-card');
+      const icon = document.getElementById('point-feedback-icon');
+      const ptsEl = document.getElementById('point-feedback-points');
+      const titleEl = document.getElementById('point-feedback-title');
+      const subEl = document.getElementById('point-feedback-sub');
+      if (!overlay || !card) return;
+
+      const isWin = delta > 0;
+      const absPts = Math.abs(delta);
+      const label = absPts === 1 ? 'pt' : 'pts';
+
+      icon.textContent = isWin ? '🎉' : '❌';
+      ptsEl.textContent = `${isWin ? '+' : '-'}${absPts} ${label}`;
+      ptsEl.className = `text-4xl font-black tracking-tight mb-1 ${isWin ? 'text-emerald-600' : 'text-rose-600'}`;
+      titleEl.textContent = isWin
+        ? (absPts === 1 ? '¡Ganaste un punto!' : `¡Ganaste ${absPts} puntos!`)
+        : (absPts === 1 ? 'Perdiste un punto' : `Perdiste ${absPts} puntos`);
+      subEl.textContent = [playerName, reason].filter(Boolean).join(' · ');
+
+      card.className = `rounded-3xl px-8 py-6 text-center shadow-2xl border-4 animate-pop max-w-xs w-full ${
+        isWin ? 'bg-emerald-50 border-emerald-400' : 'bg-rose-50 border-rose-400'
+      }`;
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      clearTimeout(showPointFeedback._t);
+      showPointFeedback._t = setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }, 1100);
     }
 
     function escapeHtml(str) {
@@ -1146,6 +1424,12 @@
       document.getElementById('nav-active-name').textContent = sub.name;
       document.getElementById('btn-sound').textContent = state.soundEnabled ? '🔊 Sonido' : '🔇 Silencio';
       document.getElementById('nav-friends-badge').textContent = state.friends.length + (state.friendRequests ? state.friendRequests.length : 0);
+
+      const prog = state.progress || defaultState.progress;
+      const lvlEl = document.getElementById('nav-level-badge');
+      const coinEl = document.getElementById('nav-coins-badge');
+      if (lvlEl) lvlEl.textContent = `Nv.${prog.level}`;
+      if (coinEl) coinEl.textContent = `🪙 ${prog.coins}`;
 
       const accBtn = document.getElementById('btn-account-auth');
       accBtn.textContent = state.account ? `@${state.account.username}` : 'Cuenta / En línea';
@@ -1680,11 +1964,12 @@
       saveState();
       renderSetupPlayers();
     }
-    function stopGameAndSetup() { clearInterval(gameRuntime.timer); navigateTo('screen-setup'); }
-
-    /* Barajado aleatorio Fisher-Yates para que cualquier modo/tema salga en orden aleatorio */
+    function stopGameAndSetup() {
+      clearInterval(gameRuntime.timer);
+      navigateTo('screen-setup');
+    }
     function shuffleArray(arr) {
-      const copy = [...arr];
+      const copy = [...(arr || [])];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -1692,33 +1977,58 @@
       return copy;
     }
 
-    /* Garantiza que al volver a jugar, la primera y la segunda pregunta nunca sean iguales a las de la partida anterior */
+    /* Garantiza que al volver a jugar, no se repitan preguntas ya vistas ni salgan en el mismo orden */
     function shuffleAvoidingLastStart(arr, key) {
       if (!Array.isArray(arr) || arr.length <= 1) return [...(arr || [])];
       if (!state.setup.lastQuestionSigs) state.setup.lastQuestionSigs = {};
-      const last = state.setup.lastQuestionSigs[key] || [];
+      if (!state.setup.seenQuestions) state.setup.seenQuestions = {};
+
       const sigOf = item => {
         if (!item) return '';
         if (typeof item === 'string') return item;
         return item.q || item.text || item.word || (item.a ? `${item.a}||${item.b}` : '') || item.title || JSON.stringify(item);
       };
-      let shuffled = shuffleArray(arr);
-      for (let tries = 0; tries < 8; tries++) {
-        const s0 = sigOf(shuffled[0]);
-        const s1 = shuffled[1] ? sigOf(shuffled[1]) : '';
+
+      const seenSet = new Set(state.setup.seenQuestions[key] || []);
+      let unseen = arr.filter(item => !seenSet.has(sigOf(item)));
+      let seen = arr.filter(item => seenSet.has(sigOf(item)));
+
+      // Si ya se vieron casi todas las preguntas del mazo, reiniciar el historial para volver a barajar todo
+      if (unseen.length === 0) {
+        state.setup.seenQuestions[key] = [];
+        unseen = [...arr];
+        seen = [];
+      }
+
+      const last = state.setup.lastQuestionSigs[key] || [];
+      let shuffledUnseen = shuffleArray(unseen);
+      for (let tries = 0; tries < 10; tries++) {
+        const s0 = sigOf(shuffledUnseen[0]);
+        const s1 = shuffledUnseen[1] ? sigOf(shuffledUnseen[1]) : '';
         if (s0 !== last[0] && (!s1 || (s1 !== last[1] && s1 !== s0))) break;
-        shuffled = shuffleArray(arr);
+        shuffledUnseen = shuffleArray(unseen);
       }
-      if (sigOf(shuffled[0]) === last[0] && shuffled.length > 1) {
-        [shuffled[0], shuffled[shuffled.length - 1]] = [shuffled[shuffled.length - 1], shuffled[0]];
+
+      const shuffled = [...shuffledUnseen, ...shuffleArray(seen)];
+
+      // Si por coincidencia quedó la misma primera pregunta, moverla al final
+      if (shuffled.length > 1 && sigOf(shuffled[0]) === last[0]) {
+        const first = shuffled.shift();
+        shuffled.push(first);
       }
+
       state.setup.lastQuestionSigs[key] = [sigOf(shuffled[0]), shuffled[1] ? sigOf(shuffled[1]) : ''];
+      // Marcar las primeras preguntas como vistas para que la próxima partida traiga otras distintas
+      const newSeen = new Set(state.setup.seenQuestions[key] || []);
+      shuffled.slice(0, Math.min(3, shuffled.length)).forEach(item => newSeen.add(sigOf(item)));
+      state.setup.seenQuestions[key] = Array.from(newSeen).slice(-Math.max(10, arr.length));
       saveState();
       return shuffled;
     }
 
     function startGame() {
       clearInterval(gameRuntime.timer);
+      addGameProgress(10, 5, 'play');
       const key = state.currentGame;
       const theme = state.setup.selectedTheme[key];
       const mode = state.setup.selectedMode[key];
@@ -1863,6 +2173,7 @@
               clearInterval(gameRuntime.timer);
               current.score = Math.max(0, current.score - 1);
               playTone(200, 0.2, 'sawtooth');
+              showPointFeedback(-1, current.name, 'Tiempo agotado');
               showToast('¡Tiempo agotado! -1 pt');
               nextTurnQuiz();
             }
@@ -2086,11 +2397,18 @@
       if (idx === item.ans) {
         current.score += 1;
         playTone(660, 0.16, 'triangle');
-        showToast('¡Correcto! +1 pt');
-        if (gameRuntime.mode === 'Meta 15 pts' && current.score >= 15) gameRuntime.winner = current;
+        addGameProgress(15, 5, 'correct');
+        showPointFeedback(1, current.name, '+15 XP');
+        showToast('¡Correcto! +1 pt · +15 XP');
+        if (gameRuntime.mode === 'Meta 15 pts' && current.score >= 15) {
+          gameRuntime.winner = current;
+          addGameProgress(50, 25, 'win');
+          launchConfetti();
+        }
       } else {
         current.score = Math.max(0, current.score - 1);
         playTone(210, 0.2, 'sawtooth');
+        showPointFeedback(-1, current.name, 'Respuesta incorrecta');
         showToast('Incorrecto · -1 pt');
       }
       nextTurnQuiz();
@@ -2101,8 +2419,10 @@
       renderGameplay();
     }
     function scoreAndNext(pts) {
-      gameRuntime.players[gameRuntime.turn].score += pts;
+      const current = gameRuntime.players[gameRuntime.turn];
+      current.score += pts;
       playTone(pts > 0 ? 580 : 350, 0.14);
+      if (pts !== 0) showPointFeedback(pts, current.name);
       gameRuntime.qIndex++;
       gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       renderGameplay();
@@ -2169,7 +2489,9 @@
       renderGameplay();
     }
     function resetAhorcado(pts) {
-      gameRuntime.players[gameRuntime.turn].score += pts;
+      const current = gameRuntime.players[gameRuntime.turn];
+      current.score += pts;
+      if (pts !== 0) showPointFeedback(pts, current.name, 'Palabra adivinada');
       gameRuntime.guessed = [];
       gameRuntime.wrong = 0;
       const pool = gameRuntime.ahorcadoPool.length ? gameRuntime.ahorcadoPool : AHORCADO_WORDS;
@@ -2236,6 +2558,7 @@
         winner.cash = Math.max(0, winner.cash - gameRuntime.highestBid);
         winner.score += 1;
         playTone(640, 0.18, 'triangle');
+        showPointFeedback(1, winner.name, `Lote ganado (-$${gameRuntime.highestBid})`);
         showToast(`Lote para ${winner.name} (-$${gameRuntime.highestBid}, +1 pt)`);
       } else {
         showToast('Nadie pujó en este lote');
@@ -2254,13 +2577,139 @@
       const current = gameRuntime.players[gameRuntime.turn];
       current.score = Math.max(0, current.score + delta);
       playTone(delta > 0 ? 640 : 220, 0.16);
+      showPointFeedback(delta, current.name);
       if (current.score >= gameRuntime.goal) {
         gameRuntime.winner = current;
+        addGameProgress(50, 25, 'win');
+        launchConfetti();
       } else {
         gameRuntime.qIndex++;
         gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
       }
       renderGameplay();
+    }
+
+    /* =========================================================================
+       SISTEMA DE PROGRESO, XP, MONEDAS, LOGROS Y CONFETI (ESTILO APP STORE)
+       ========================================================================= */
+    const ACHIEVEMENTS = [
+      { id: 'first_play', icon: '🎮', title: 'Primera partida', desc: 'Inicia tu primer minijuego en Slash Games.', check: p => p.gamesPlayed >= 1, reward: 25 },
+      { id: 'five_plays', icon: '🔥', title: 'Jugador frecuente', desc: 'Juega 5 partidas en total.', check: p => p.gamesPlayed >= 5, reward: 50 },
+      { id: 'first_win', icon: '🏆', title: 'Campeón del grupo', desc: 'Gana tu primera partida.', check: p => p.wins >= 1, reward: 60 },
+      { id: 'quiz_master', icon: '🧠', title: 'Mente brillante', desc: 'Responde 10 preguntas correctas en Quiz.', check: p => p.correctAnswers >= 10, reward: 80 },
+      { id: 'rich_player', icon: '💰', title: 'Millonario', desc: 'Acumula 300 monedas.', check: p => p.coins >= 300, reward: 100 }
+    ];
+
+    function addGameProgress(xpGain, coinGain, eventType) {
+      if (!state.progress) state.progress = structuredClone(defaultState.progress);
+      const p = state.progress;
+      p.xp += xpGain;
+      p.coins += coinGain;
+      if (eventType === 'play') p.gamesPlayed++;
+      if (eventType === 'win') p.wins++;
+      if (eventType === 'correct') p.correctAnswers++;
+
+      let need = p.level * 100;
+      while (p.xp >= need) {
+        p.xp -= need;
+        p.level++;
+        p.coins += 40;
+        need = p.level * 100;
+        showToast(`🎉 ¡Subiste al Nivel ${p.level}! +40 monedas`);
+        launchConfetti();
+      }
+
+      ACHIEVEMENTS.forEach(a => {
+        if (!p.unlockedAchievements.includes(a.id) && a.check(p)) {
+          p.unlockedAchievements.push(a.id);
+          p.coins += a.reward;
+          showToast(`🏅 Logro: ${a.title} (+${a.reward}🪙)`);
+        }
+      });
+
+      saveState();
+      updateHeaderUI();
+    }
+
+    function launchConfetti() {
+      const colors = ['#f59e0b', '#ef4444', '#3b82f6', '#10b981', '#a855f7', '#ec4899'];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.width = `${6 + Math.random() * 7}px`;
+        el.style.height = `${8 + Math.random() * 10}px`;
+        el.style.backgroundColor = colors[i % colors.length];
+        el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        el.style.animationDuration = `${1.8 + Math.random() * 1.4}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+      }
+    }
+
+    function openRewardsModal() {
+      renderRewardsModal();
+      const modal = document.getElementById('modal-rewards');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeRewardsModal() {
+      const modal = document.getElementById('modal-rewards');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function claimDailyReward() {
+      if (!state.progress) state.progress = structuredClone(defaultState.progress);
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.progress.lastDailyClaim === today) {
+        return showToast('Ya reclamaste tu bonus diario hoy');
+      }
+      state.progress.lastDailyClaim = today;
+      state.progress.streak = (state.progress.streak || 0) + 1;
+      addGameProgress(30, 50, 'daily');
+      launchConfetti();
+      playTone(680, 0.2, 'triangle');
+      showToast('🎁 Bonus diario: +50 monedas y +30 XP');
+      renderRewardsModal();
+    }
+    function renderRewardsModal() {
+      const p = state.progress || defaultState.progress;
+      const need = p.level * 100;
+      const pct = Math.min(100, Math.round((p.xp / need) * 100));
+      document.getElementById('rew-level').textContent = p.level;
+      document.getElementById('rew-coins').textContent = p.coins;
+      document.getElementById('rew-streak').textContent = p.streak || 1;
+      document.getElementById('rew-xp-bar').style.width = `${pct}%`;
+      document.getElementById('rew-xp-text').textContent = `${p.xp} / ${need} XP`;
+      document.getElementById('rew-games-played').textContent = `${p.gamesPlayed} partidas jugadas`;
+
+      const today = new Date().toISOString().slice(0, 10);
+      const btn = document.getElementById('btn-claim-daily');
+      if (p.lastDailyClaim === today) {
+        btn.textContent = 'Reclamado ✓';
+        btn.className = 'px-4 py-2 rounded-xl bg-slate-200 text-slate-500 font-black text-xs sm:text-sm shrink-0 cursor-not-allowed';
+      } else {
+        btn.textContent = 'Reclamar';
+        btn.className = 'px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-black text-xs sm:text-sm shadow transition active:scale-95 shrink-0';
+      }
+
+      document.getElementById('rewards-achievements-list').innerHTML = ACHIEVEMENTS.map(a => {
+        const unlocked = (p.unlockedAchievements || []).includes(a.id);
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border ${unlocked ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200 opacity-75'}">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${a.icon}</span>
+              <div>
+                <div class="text-sm font-black text-slate-900">${a.title}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${a.desc}</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-black shrink-0 ${unlocked ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600'}">
+              ${unlocked ? 'Completado' : `+${a.reward}🪙`}
+            </span>
+          </div>
+        `;
+      }).join('');
     }
 
     /* Inicialización */
