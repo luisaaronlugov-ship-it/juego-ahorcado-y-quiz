@@ -365,11 +365,66 @@
           </div>
         </div>
 
-        <div class="mb-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-            <div class="text-xs font-black uppercase text-slate-400">
-              Jugadores en la sala <span id="lobby-players-count" class="ml-1 px-2 py-0.5 rounded-full bg-slate-900 text-white">0 / 10</span>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="text-xs font-black uppercase text-slate-400">
+                Integrantes en la sala <span id="lobby-players-count" class="ml-1 px-2 py-0.5 rounded-full bg-slate-900 text-white">0 / 10</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openFriendsModal()" class="px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-extrabold">+ Invitar amigo</button>
+                <button onclick="addSimulatedRoomPlayer()" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-extrabold">+ Simular jugador</button>
+              </div>
             </div>
+            <div id="lobby-players-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <!-- Chat de sala en tiempo real (local/simulado) -->
+          <div class="lg:col-span-5 flex flex-col rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-900 text-white flex items-center justify-between">
+              <span class="text-xs font-black uppercase tracking-wider">💬 Chat de la sala</span>
+              <span id="lobby-chat-count" class="text-[11px] text-slate-300 font-bold">0 msgs</span>
+            </div>
+            <div id="lobby-chat-messages" class="p-3 space-y-2 h-52 overflow-y-auto text-xs"></div>
+            <form onsubmit="sendRoomChatMessage(event, 'lobby-chat-input')" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+              <input id="lobby-chat-input" type="text" maxlength="160" placeholder="Escribe un mensaje a la sala..."
+                class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-emerald-500" />
+              <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shrink-0">Enviar</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="text-xs font-black uppercase text-slate-400 mb-3">Elige un juego para lanzar en la sala</div>
+        <div id="lobby-games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- Cajón flotante de Chat e Integrantes para usar en cualquier pantalla dentro de una sala -->
+    <div id="room-drawer" class="fixed bottom-4 right-4 z-50 hidden flex-col items-end">
+      <div id="room-drawer-panel" class="hidden mb-2 w-80 sm:w-96 rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden animate-pop">
+        <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between">
+          <div class="text-xs font-black">Sala <span id="drawer-room-code" class="text-amber-300">------</span></div>
+          <div class="flex gap-1">
+            <button id="drawer-tab-chat" onclick="switchRoomDrawerTab('chat')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-black">Chat</button>
+            <button id="drawer-tab-members" onclick="switchRoomDrawerTab('members')" class="px-2.5 py-1 rounded-lg bg-slate-700 text-slate-200 text-[11px] font-black">Integrantes</button>
+            <button onclick="toggleRoomDrawer(false)" class="px-2 py-1 rounded-lg text-slate-300 hover:text-white text-xs font-black">✕</button>
+          </div>
+        </div>
+        <div id="drawer-body-chat">
+          <div id="drawer-chat-messages" class="p-3 space-y-2 h-56 overflow-y-auto bg-slate-50 text-xs"></div>
+          <form onsubmit="sendRoomChatMessage(event, 'drawer-chat-input')" class="p-2.5 border-t border-slate-200 flex gap-2 bg-white">
+            <input id="drawer-chat-input" type="text" maxlength="160" placeholder="Mensaje en sala..."
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-emerald-500" />
+            <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black">Enviar</button>
+          </form>
+        </div>
+        <div id="drawer-body-members" class="hidden p-3 space-y-2 max-h-72 overflow-y-auto bg-slate-50 text-xs"></div>
+      </div>
+      <button onclick="toggleRoomDrawer()" class="px-4 py-2.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white font-black text-xs shadow-xl flex items-center gap-2 border border-slate-700">
+        <span>💬 Sala</span>
+        <span id="drawer-unread-badge" class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-white text-[10px]">0</span>
+      </button>
+    </div>
             <div class="flex items-center gap-1.5">
               <button onclick="openFriendsModal()" class="px-3 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 text-xs font-extrabold">+ Invitar amigo</button>
               <button onclick="addSimulatedRoomPlayer()" class="px-3 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-extrabold">+ Simular jugador</button>
@@ -1217,6 +1272,7 @@
       friendsTab: 'list',
       roomCode: null,
       roomPlayers: [],
+      roomMessages: [],
       authTab: 'login',
       progress: {
         level: 1,
@@ -1242,8 +1298,9 @@
         const parsed = JSON.parse(raw);
         return {
           ...structuredClone(defaultState),
-          ...parsed,
-          friends: Array.isArray(parsed.friends) ? parsed.friends : [],
+        roomPlayers: Array.isArray(parsed.roomPlayers) ? parsed.roomPlayers : [],
+        roomMessages: Array.isArray(parsed.roomMessages) ? parsed.roomMessages : [],
+        friends: Array.isArray(parsed.friends) ? parsed.friends : [],
           friendRequests: Array.isArray(parsed.friendRequests) ? parsed.friendRequests : [],
           subaccounts: Array.isArray(parsed.subaccounts) && parsed.subaccounts.length === 10
             ? parsed.subaccounts
@@ -1435,13 +1492,24 @@
       accBtn.textContent = state.account ? `@${state.account.username}` : 'Cuenta / En línea';
 
       const roomBar = document.getElementById('online-room-bar');
+      const drawer = document.getElementById('room-drawer');
       if (state.roomCode) {
         roomBar.classList.remove('hidden');
         document.getElementById('room-code-label').textContent = state.roomCode;
         const pCount = (state.roomPlayers && state.roomPlayers.length) ? state.roomPlayers.length : state.setup.playersCount;
         document.getElementById('room-players-label').textContent = `${pCount} / 10 conectados`;
+        if (drawer) {
+          drawer.classList.remove('hidden');
+          drawer.classList.add('flex');
+          const dCode = document.getElementById('drawer-room-code');
+          if (dCode) dCode.textContent = state.roomCode;
+        }
       } else {
         roomBar.classList.add('hidden');
+        if (drawer) {
+          drawer.classList.add('hidden');
+          drawer.classList.remove('flex');
+        }
       }
     }
 
@@ -1804,6 +1872,8 @@
         return `<div class="p-3 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50/40 flex items-center justify-center text-[11px] font-bold text-slate-400 min-h-[64px]">Espacio ${i + 1} libre</div>`;
       }).join('');
 
+      renderRoomChat();
+      renderRoomDrawerMembers();
       const gameStyles = {
         quiz: 'from-blue-600 to-blue-700',
         verdad: 'from-rose-500 to-red-600',
@@ -2107,7 +2177,12 @@
       document.getElementById('gp-icon').textContent = meta.icon;
       document.getElementById('gp-title').textContent = meta.title;
       const showDiff = ['quiz', 'verdad', 'ahorcado', 'prefieres', 'conocen'].includes(key);
-      document.getElementById('gp-meta').textContent = `Tema: ${theme} · Modo: ${mode}${showDiff ? ` · Dificultad: ${difficulty}` : ''}`;
+      document.getElementById('gp-meta').textContent = `Tema: ${theme} · Modo: ${mode}${showDiff ? ` · Dificultad: ${difficulty}` : ''}${state.roomCode ? ` · Sala ${state.roomCode}` : ''}`;
+
+      gameRuntime.roomVotes = {};
+      gameRuntime.votingPhase = false;
+      gameRuntime.voteResult = null;
+      gameRuntime.viewedRoles = {};
 
       navigateTo('screen-gameplay');
       renderGameplay();
@@ -2183,20 +2258,31 @@
         const themePool = (gameRuntime.verdadPool && gameRuntime.verdadPool.length)
           ? gameRuntime.verdadPool
           : (VERDAD_BANK[gameRuntime.mode] || VERDAD_BANK.Normal);
+        const meName = getMyRoomPlayerName();
+        const isMyTurnInRoom = !state.roomCode || current.name.toLowerCase() === meName.toLowerCase() || gameRuntime.turn === 0;
 
         if (!gameRuntime.verdadChoice) {
           body.innerHTML = `
             <div class="text-center py-6">
               <span class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-black">Turno de ${escapeHtml(current.name)} · ${gameRuntime.theme} · ${gameRuntime.mode}</span>
-              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-4 mb-6">¿Qué eliges?</h3>
-              <div class="flex flex-wrap justify-center gap-4">
-                <button onclick="chooseVerdadReto('verdad')" class="px-10 py-5 rounded-3xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xl shadow-lg transition active:scale-95">
-                  Verdad
-                </button>
-                <button onclick="chooseVerdadReto('reto')" class="px-10 py-5 rounded-3xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xl shadow-lg transition active:scale-95">
-                  Reto
-                </button>
-              </div>
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mt-4 mb-6">
+                ${isMyTurnInRoom ? '¿Qué eliges?' : `Esperando a que ${escapeHtml(current.name)} elija Verdad o Reto...`}
+              </h3>
+              ${isMyTurnInRoom ? `
+                <div class="flex flex-wrap justify-center gap-4">
+                  <button onclick="chooseVerdadReto('verdad')" class="px-10 py-5 rounded-3xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xl shadow-lg transition active:scale-95">
+                    Verdad
+                  </button>
+                  <button onclick="chooseVerdadReto('reto')" class="px-10 py-5 rounded-3xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xl shadow-lg transition active:scale-95">
+                    Reto
+                  </button>
+                </div>
+              ` : `
+                <div class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping"></span>
+                  Solo ${escapeHtml(current.name)} puede clickear en este turno
+                </div>
+              `}
             </div>
           `;
         } else {
@@ -2209,11 +2295,15 @@
                 ${gameRuntime.verdadChoice} · ${escapeHtml(current.name)} · ${gameRuntime.mode}
               </span>
               <h3 class="text-2xl font-black text-slate-900 mt-4 mb-6 max-w-xl mx-auto">${escapeHtml(prompt.text)}</h3>
-              <div class="flex flex-wrap justify-center gap-3">
-                <button onclick="scoreVerdadAndNext(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Cumplido (+1 pt)</button>
-                <button onclick="scoreVerdadAndNext(0)" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente turno</button>
-                <button onclick="gameRuntime.verdadChoice = null; renderGameplay()" class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black">Cambiar</button>
-              </div>
+              ${isMyTurnInRoom ? `
+                <div class="flex flex-wrap justify-center gap-3">
+                  <button onclick="scoreVerdadAndNext(1)" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Cumplido (+1 pt)</button>
+                  <button onclick="scoreVerdadAndNext(0)" class="px-6 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente turno</button>
+                  <button onclick="gameRuntime.verdadChoice = null; renderGameplay()" class="px-5 py-3 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-black">Cambiar</button>
+                </div>
+              ` : `
+                <div class="text-sm font-bold text-slate-500">Solo ${escapeHtml(current.name)} puede completar o pasar este turno.</div>
+              `}
             </div>
           `;
         }
@@ -2268,21 +2358,59 @@
         const bank = gameRuntime.impostorPool[gameRuntime.qIndex % gameRuntime.impostorPool.length];
         const isImpostor = gameRuntime.impostorIdxs.includes(gameRuntime.turn);
         const showHint = gameRuntime.mode === 'Con pista';
+
+        if (gameRuntime.votingPhase) {
+          const votes = gameRuntime.roomVotes || {};
+          const totalVotes = Object.keys(votes).length;
+          body.innerHTML = `
+            <div class="text-center py-3">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black uppercase">Fase de Debate y Votación</span>
+              <h3 class="text-2xl font-black text-slate-900 mt-3 mb-2">¿Quién es el impostor?</h3>
+              <p class="text-xs sm:text-sm text-slate-500 font-semibold mb-4">Debatan en el chat de la sala y voten por el sospechoso (${totalVotes}/${gameRuntime.players.length} votos).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-xl mx-auto mb-5">
+                ${gameRuntime.players.map((p, idx) => {
+                  const count = Object.values(votes).filter(v => v === idx).length;
+                  return `
+                    <button onclick="castImpostorVote(${idx})" class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 bg-slate-50 hover:bg-indigo-50 flex items-center justify-between transition">
+                      <div class="flex items-center gap-2.5">
+                        ${renderMonkeySVG(p.sub.monkeyId, p.sub.colorId, 34)}
+                        <span class="font-black text-sm text-slate-900">${escapeHtml(p.name)}</span>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white text-xs font-black">${count} voto${count === 1 ? '' : 's'}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${gameRuntime.voteResult ? `
+                <div class="rounded-2xl p-4 max-w-md mx-auto mb-4 ${gameRuntime.voteResult.caught ? 'bg-emerald-50 border border-emerald-300 text-emerald-900' : 'bg-rose-50 border border-rose-300 text-rose-900'}">
+                  <div class="font-black text-base">${gameRuntime.voteResult.title}</div>
+                  <div class="text-xs font-semibold mt-0.5">${gameRuntime.voteResult.desc}</div>
+                </div>
+              ` : ''}
+              <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="finishImpostorVote()" class="px-6 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black">Revelar votación</button>
+                <button onclick="newImpostorRound()" class="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Nueva ronda</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
         body.innerHTML = `
           <div class="text-center py-4">
-            <div class="text-xs font-black uppercase text-indigo-700 mb-2">Jugador actual: ${escapeHtml(current.name)} · Modo: ${gameRuntime.mode}</div>
+            <div class="text-xs font-black uppercase text-indigo-700 mb-2">Tu turno privado: ${escapeHtml(current.name)} · Modo: ${gameRuntime.mode}</div>
             <div class="rounded-3xl bg-slate-900 text-white p-6 max-w-md mx-auto mb-5">
               ${gameRuntime.revealImpostor
                 ? (isImpostor
-                    ? `<div class="text-rose-400 font-black text-2xl mb-1">¡ERES EL IMPOSTOR!</div><div class="text-slate-300 text-sm">${showHint ? `Pista: ${bank.hint}` : 'Disimula y descubre la palabra'}</div>`
+                    ? `<div class="text-rose-400 font-black text-2xl mb-1">¡ERES EL IMPOSTOR!</div><div class="text-slate-300 text-sm">${showHint ? `Pista: ${bank.hint}` : 'Disimula en el debate y no te descubran'}</div>`
                     : `<div class="text-emerald-400 font-black text-2xl mb-1">${bank.word}</div><div class="text-slate-300 text-sm">Categoría: ${bank.hint}</div>`)
-                : `<div class="text-slate-400 font-bold">Toca revelar en secreto para ver tu rol</div>`
+                : `<div class="text-slate-400 font-bold">Solo tú debes ver esto: toca revelar tu rol en secreto</div>`
               }
             </div>
             <div class="flex flex-wrap justify-center gap-3">
-              <button onclick="toggleRevealImpostor()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">${gameRuntime.revealImpostor ? 'Ocultar' : 'Revelar secreto'}</button>
+              <button onclick="toggleRevealImpostor()" class="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black">${gameRuntime.revealImpostor ? 'Ocultar mi rol' : 'Ver solo mi rol'}</button>
               <button onclick="nextImpostorTurn()" class="px-5 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-black">Siguiente jugador</button>
-              <button onclick="newImpostorRound()" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black">Nueva ronda</button>
+              <button onclick="startImpostorVoting()" class="px-5 py-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-black">🗳 Debate y Votar</button>
             </div>
           </div>
         `;
@@ -2515,8 +2643,138 @@
       while (impSet.size < targetImpostors) impSet.add(Math.floor(Math.random() * gameRuntime.players.length));
       gameRuntime.impostorIdxs = Array.from(impSet);
       gameRuntime.revealImpostor = false;
+      gameRuntime.votingPhase = false;
+      gameRuntime.roomVotes = {};
+      gameRuntime.voteResult = null;
       gameRuntime.turn = 0;
       renderGameplay();
+    }
+    function startImpostorVoting() {
+      gameRuntime.revealImpostor = false;
+      gameRuntime.votingPhase = true;
+      gameRuntime.roomVotes = {};
+      gameRuntime.voteResult = null;
+      pushRoomSystemMessage('🗳 Comenzó el debate y la votación para encontrar al impostor.');
+      renderGameplay();
+    }
+    function castImpostorVote(targetIdx) {
+      const voterKey = `voter_${gameRuntime.turn}`;
+      gameRuntime.roomVotes[voterKey] = targetIdx;
+      gameRuntime.turn = (gameRuntime.turn + 1) % gameRuntime.players.length;
+      playTone(480, 0.1);
+      renderGameplay();
+    }
+    function finishImpostorVote() {
+      const tally = {};
+      Object.values(gameRuntime.roomVotes || {}).forEach(v => { tally[v] = (tally[v] || 0) + 1; });
+      let topIdx = 0;
+      let topVotes = -1;
+      Object.entries(tally).forEach(([idx, c]) => {
+        if (c > topVotes) { topVotes = c; topIdx = Number(idx); }
+      });
+      const caught = gameRuntime.impostorIdxs.includes(topIdx);
+      const accused = gameRuntime.players[topIdx];
+      const impostorNames = gameRuntime.impostorIdxs.map(i => gameRuntime.players[i].name).join(', ');
+      if (caught) {
+        accused.score = Math.max(0, accused.score - 1);
+        gameRuntime.players.forEach((p, i) => { if (!gameRuntime.impostorIdxs.includes(i)) p.score += 1; });
+        gameRuntime.voteResult = { caught: true, title: `¡Atraparon a ${accused.name}!`, desc: 'Los tripulantes ganan +1 pt.' };
+        pushRoomSystemMessage(`🎉 Votación cerrada: atraparon al impostor (${accused.name}).`);
+      } else {
+        gameRuntime.impostorIdxs.forEach(i => { gameRuntime.players[i].score += 2; });
+        gameRuntime.voteResult = { caught: false, title: `¡El impostor se escapó!`, desc: `Era(n): ${impostorNames} (+2 pts).` };
+        pushRoomSystemMessage(`🕵️ Votación cerrada: el impostor (${impostorNames}) engañó al grupo.`);
+      }
+      renderGameplay();
+    }
+    function getMyRoomPlayerName() {
+      const sub = state.subaccounts[state.activeSubaccountIndex];
+      return state.account ? `@${state.account.username}` : sub.name;
+    }
+    function toggleRoomDrawer(forceOpen) {
+      const panel = document.getElementById('room-drawer-panel');
+      if (!panel) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !shouldOpen);
+      if (shouldOpen) {
+        renderRoomChat();
+        renderRoomDrawerMembers();
+      }
+    }
+    function switchRoomDrawerTab(tab) {
+      const isChat = tab === 'chat';
+      document.getElementById('drawer-body-chat').classList.toggle('hidden', !isChat);
+      document.getElementById('drawer-body-members').classList.toggle('hidden', isChat);
+      document.getElementById('drawer-tab-chat').className = `px-2.5 py-1 rounded-lg text-[11px] font-black ${isChat ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}`;
+      document.getElementById('drawer-tab-members').className = `px-2.5 py-1 rounded-lg text-[11px] font-black ${!isChat ? 'bg-emerald-600 text-white' : 'bg-slate-700 text-slate-200'}`;
+    }
+    function pushRoomSystemMessage(text) {
+      if (!state.roomCode) return;
+      if (!Array.isArray(state.roomMessages)) state.roomMessages = [];
+      state.roomMessages.push({ sender: 'Sistema', text, system: true, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      state.roomMessages = state.roomMessages.slice(-60);
+      saveState();
+      renderRoomChat();
+    }
+    function sendRoomChatMessage(e, inputId) {
+      e.preventDefault();
+      const input = document.getElementById(inputId);
+      const text = (input?.value || '').trim();
+      if (!text) return;
+      if (!Array.isArray(state.roomMessages)) state.roomMessages = [];
+      state.roomMessages.push({
+        sender: getMyRoomPlayerName(),
+        text,
+        system: false,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      state.roomMessages = state.roomMessages.slice(-60);
+      input.value = '';
+      saveState();
+      renderRoomChat();
+    }
+    function renderRoomChat() {
+      const msgs = state.roomMessages || [];
+      const countEl = document.getElementById('lobby-chat-count');
+      const badgeEl = document.getElementById('drawer-unread-badge');
+      if (countEl) countEl.textContent = `${msgs.length} msgs`;
+      if (badgeEl) badgeEl.textContent = String(msgs.length);
+
+      const html = msgs.length
+        ? msgs.map(m => m.system
+            ? `<div class="text-center py-1 px-2 rounded-lg bg-amber-100/80 text-amber-900 font-bold text-[11px]">${escapeHtml(m.text)}</div>`
+            : `<div class="p-2 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                 <div class="flex items-center justify-between gap-2 mb-0.5">
+                   <span class="font-black text-slate-900">${escapeHtml(m.sender)}</span>
+                   <span class="text-[10px] text-slate-400">${escapeHtml(m.time || '')}</span>
+                 </div>
+                 <div class="text-slate-700 font-medium break-words">${escapeHtml(m.text)}</div>
+               </div>`).join('')
+        : '<div class="text-center text-slate-400 py-8 font-semibold">Aún no hay mensajes en la sala. ¡Saluda!</div>';
+
+      ['lobby-chat-messages', 'drawer-chat-messages'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.innerHTML = html;
+          el.scrollTop = el.scrollHeight;
+        }
+      });
+    }
+    function renderRoomDrawerMembers() {
+      const el = document.getElementById('drawer-body-members');
+      if (!el) return;
+      const players = state.roomPlayers || [];
+      el.innerHTML = players.length
+        ? players.map(p => `
+            <div class="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-slate-200">
+              ${renderMonkeySVG(p.monkeyId, p.colorId, 32)}
+              <div class="min-w-0 flex-1">
+                <div class="font-black text-slate-900 truncate">${escapeHtml(p.name)}</div>
+                <div class="text-[10px] font-bold text-emerald-600">${p.host ? 'Anfitrión' : 'Conectado'}</div>
+              </div>
+            </div>
+          `).join('')
+        : '<div class="text-center text-slate-400 py-6">Sin integrantes</div>';
     }
     function syncAuctionBidInput(val) {
       const current = gameRuntime.players[gameRuntime.turn];
@@ -2718,13 +2976,13 @@
         if (typeof state === 'undefined' || !state) {
           state = typeof loadState === 'function' ? loadState() : structuredClone(defaultState);
         }
-        updateHeaderUI();
+        if (typeof updateHeaderUI === 'function') updateHeaderUI();
       });
     } else {
       if (typeof state === 'undefined' || !state) {
         state = typeof loadState === 'function' ? loadState() : structuredClone(defaultState);
       }
-      updateHeaderUI();
+      if (typeof updateHeaderUI === 'function') updateHeaderUI();
     }
   </script>
 </body>
